@@ -129,6 +129,7 @@ Luego vuelve a exportar `docs/corridas.csv`. No entrena ni toca la prueba:
 docker compose exec jupyter-gpu python scripts/marcar_finales_reemplazadas.py
 python scripts/tabla_resultados.py   # docs/tabla_resultados.{csv,md}: tabla del memo (solo corridas vigentes)
 python scripts/tabla_pareada.py      # docs/comparacion_pareada.csv: diferencias por pliegue entre pares de modelos
+python scripts/figura_ahorro.py      # docs/figuras/05_ahorro_vs_k.png: figura de la sección 7 del memo (solo lee docs/costo_por_k.csv)
 ```
 
 La lógica vive en `src/` y los notebooks la importan:

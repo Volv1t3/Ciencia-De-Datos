@@ -1,4 +1,6 @@
-"""Tuning de hiperparámetros (notebook 04): Optuna TPE + poda por mediana, corridas anidadas en MLflow.
+"""Tuning de hiperparámetros (notebook 04): Optuna TPE, corridas anidadas en MLflow.
+
+La poda por mediana es opcional (`podar`): solo se usó en la primera ronda; la ronda final corre la CV completa.
 
 - Un estudio de Optuna por familia, guardado en SQLite junto a los datos: si el proceso se corta,
   `tunear` retoma donde quedó (mismas configuraciones ya evaluadas, misma corrida padre).
