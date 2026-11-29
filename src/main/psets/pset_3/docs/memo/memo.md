@@ -108,7 +108,7 @@ entrenamiento, CV media, desviación y valor por pliegue, brecha, AP por fila y 
 `Pipeline` entrenado con firma y ejemplo de entrada. Las corridas que una ronda posterior dejó obsoletas no se borran:
 llevan `estado=reemplazada` (sección 8). El LLM se registra como modelo `pyfunc`, con el prompt y su SHA-256.
 
-![Vista *Compare* de la UI de MLflow: baselines, candidatos y las tres configuraciones optimizadas, con su PR-AUC por evento por pliegue y sus tags.](figuras/05_mlflow_comparacion.png){width=66%}
+![Vista *Compare* de la UI de MLflow: baselines, candidatos y las tres configuraciones optimizadas, con su PR-AUC por evento por pliegue y sus tags (versión legible en el Anexo D).](figuras/05_mlflow_comparacion.png){width=66%}
 
 # 5. Resultados: baselines y candidatos
 
@@ -131,7 +131,7 @@ resultados (`src/experimentos.py`). La logística corrió antes del preprocesami
 
 ![PR-AUC por evento: CV (barra, media ± std) y entrenamiento (punto). La línea es la regla R_198.](figuras/03_comparacion_cv.png){width=60%}
 
-**Diagnóstico.** Los árboles, la MLP y TabPFN **sobreajustan con fuerza**: su brecha train−CV equivale a entre 13 y
+**Diagnóstico.** El random forest es `XGBRFClassifier` (bagging de árboles sin boosting, en GPU). Los árboles, la MLP y TabPFN **sobreajustan con fuerza**: su brecha train−CV equivale a entre 13 y
 54 veces su PR-AUC de CV. TabPFN es el caso extremo, porque con un contexto de 20.000 filas "memoriza" su muestra. La
 logística tiene una brecha pequeña pero una CV baja, es decir, subajusta. Todos los candidatos superan al dummy
 (entre 2,6× y 3,9×).
@@ -217,9 +217,9 @@ el challenger queda primero (0,0153; champion 0,0147; regla 0,0118). La regla de
 | k de equilibrio frente a la regla | 9 | 9 | — |
 | Entrenamiento final (18,5 M filas) / inferencia | 362 s / 4,2 s por M filas | 393 s / 4,0 s por M filas | 47 s / — |
 
-![Costo esperado en la prueba por 1.000 SSD-mes según k, con el presupuesto de alertas que la CV eligió para cada k.](figuras/05_costo_vs_k.png){width=54%}
+![Ahorro en la prueba por 1.000 SSD-mes frente a no alertar nunca, según k (presupuesto de alertas elegido en la CV).](figuras/05_ahorro_vs_k.png){width=50%}
 
-**Métrica de negocio.** Con k ≤ 8 nadie mejora a "no alertar nunca". **Entre k = 12 y 26 el champion es la opción más barata** (k = 20: 135,6 contra 138,3 de la regla y 139,3 sin
+**Métrica de negocio.** Con k ≤ 8 nadie mejora a "no alertar nunca"; con k de 9 a 11 el más barato es el challenger, por menos de 0,9. **Entre k = 12 y 26 el champion es la opción más barata** (k = 20: 135,6 contra 138,3 de la regla y 139,3 sin
 modelo, un 2,7 % menos). **Desde k = 27 vuelve a ganar la regla** (k = 50: 327,1 contra 333,4 del champion y 348,2
 sin modelo). **No fijamos un k** (el PSet #1 lo dejó como rango): el champion solo conviene si una falla no anticipada
 cuesta entre 12 y 26 alertas inútiles. En la tabla por presupuesto, este es una **cota superior**: la regla, de
