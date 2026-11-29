@@ -151,7 +151,7 @@ pset_3/
 
 ## Documento técnico
 
-El memo (`docs/PSet3_memo_Arellano_Guaman_Perla_Teran.pdf`) se genera desde `docs/memo/memo.md` con
+El [memo](docs/memo/memo.md) se genera desde `docs/memo/memo.md` con
 pandoc + xelatex (MiKTeX o TeX Live). Todos sus números salen de las salidas guardadas de los notebooks y de los
 archivos de `docs/`. `docs/memo/encabezado.tex` define el formato y `docs/memo/cortes.lua` evita que los
 identificadores largos desborden las tablas.
