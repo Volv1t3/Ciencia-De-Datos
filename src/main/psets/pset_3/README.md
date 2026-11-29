@@ -95,6 +95,9 @@ corrida de MLflow lo registra (`datos_sha256`, `datos_fecha_corte`, `datos_tabla
 ## 3. Orden de ejecución de los notebooks
 
 Ejecutar en Jupyter (contenedor `jupyter-gpu`) con **Restart & Run All**; la salida queda guardada.
+Los notebooks 03 y 04 no vuelven a entrenar lo que ya corrió: si el resultado de una corrida con ese nombre está en
+`$DATOS_DIR/oof/` (`src/experimentos.py`), lo reutilizan ("ya registrado, se reutiliza"). Por eso la salida guardada del 03 tarda minutos y sus corridas llevan el
+commit con que se entrenaron, no el de la última ejecución.
 
 | # | Notebook | Produce |
 |---|---|---|
@@ -125,6 +128,7 @@ Luego vuelve a exportar `docs/corridas.csv`. No entrena ni toca la prueba:
 ```bash
 docker compose exec jupyter-gpu python scripts/marcar_finales_reemplazadas.py
 python scripts/tabla_resultados.py   # docs/tabla_resultados.{csv,md}: tabla del memo (solo corridas vigentes)
+python scripts/tabla_pareada.py      # docs/comparacion_pareada.csv: diferencias por pliegue entre pares de modelos
 ```
 
 La lógica vive en `src/` y los notebooks la importan:
@@ -161,5 +165,5 @@ bash docs/memo/construir.sh                      # pandoc + xelatex (por defecto
 MOTOR=weasyprint bash docs/memo/construir.sh     # alternativa sin LaTeX (pip install weasyprint)
 ```
 
-Las capturas de la UI de MLflow (sección 4 y anexo C) son `docs/figuras/05_mlflow_comparacion.png` y
+Las capturas de la UI de MLflow (sección 4 y anexo D) son `docs/figuras/05_mlflow_comparacion.png` y
 `docs/figuras/05_mlflow_comparacion_completa.png`. Si falta alguna figura, el PDF muestra un recuadro "pendiente" en su lugar.

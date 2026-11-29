@@ -56,9 +56,11 @@ dentro del modelo no queda demostrado. Se mantiene porque no empeora nada y es i
 # 3. Preparación y validación
 
 **Pipeline.** `src/pipeline.py` define `construir_modelo(familia)` = `Pipeline([prep, modelo])`, que es lo que se
-registra en MLflow. Para la logística, la MLP y TabPFN, `prep` es `FeaturesDerivadas` → `ColumnTransformer`
-(`log1p` con signo → `SimpleImputer(median, add_indicator=True)` → `StandardScaler`). Los árboles reciben la matriz
-`float32` cruda más la feature derivada, porque aceptan NaN y no dependen de la escala. El `Pipeline` completo se
+registra en MLflow. Para la logística, la MLP y TabPFN, `prep` es `FeaturesDerivadas` → `ColumnTransformer` con
+`PreprocesadorNumerico` (`log1p` con signo → mediana con indicador de faltante → escala estándar). Es una
+implementación propia en numba, porque `SimpleImputer` + `StandardScaler` tardaban decenas de minutos por pliegue; una
+prueba en `tests/` comprueba que da el mismo resultado. Los árboles reciben la matriz `float32` cruda más la feature
+derivada (sin `ColumnTransformer`), porque aceptan NaN y no dependen de la escala. El `Pipeline` completo se
 ajusta dentro de cada pliegue, solo con los datos de entrenamiento. Los notebooks importan `src/` y no copian código.
 
 | Conjunto | Período | Filas | Uso |
@@ -80,10 +82,11 @@ validación usa **todas** sus filas.
 **F0,5 por evento**. *De negocio*: **costo esperado por 1.000 SSD-mes**, con C_FP = 1 por alerta inútil y C_FN = k por
 falla no anticipada, para k ∈ [1, 50]. Se reporta además el **k de equilibrio** frente a la regla.
 *Cambios justificados*: (i) episodios repetibles en lugar de uno por disco (hallazgo 6); (ii) en la prueba, el umbral
-se elige como **presupuesto de alertas** (alertas por 1.000 SSD-mes, elegido con las predicciones OOF de la CV). En una
-primera versión se trasladó el valor de τ de la CV al modelo final, que reparte sus scores de otra forma: el champion
-casi no alertaba y el challenger emitía 35.093 alertas con k = 50. El umbral por presupuesto se busca **sin etiquetas**
-(solo cuenta episodios), así que no introduce fuga.
+se elige como **presupuesto de alertas** (alertas por 1.000 SSD-mes, elegido con las predicciones OOF de la CV). Trasladar
+el valor de τ de la CV no sirve: el modelo final reparte sus scores de otra forma (el challenger llegó a emitir 35.093
+alertas con k = 50). El umbral por presupuesto se busca **sin etiquetas** (solo cuenta episodios), así que no introduce
+fuga; (iii) **no se usa τ\* = 1/(1+k)** del PSet #1, que supone probabilidades calibradas por fila: los scores están
+inflados por el submuestreo y los pesos de clase, y el costo se cuenta por episodio.
 
 # 4. Diseño experimental y tracking
 
@@ -110,7 +113,9 @@ llevan `estado=reemplazada` (sección 8). El LLM se registra como modelo `pyfunc
 # 5. Resultados: baselines y candidatos
 
 Todos los modelos usan el mismo protocolo (sección 3), con hiperparámetros por defecto. El tiempo es el de la CV
-completa (4 ajustes más la evaluación por evento).
+completa (4 ajustes más la evaluación por evento). Cada modelo se entrenó una sola vez (commits `62bbb20` a `493d836`;
+la métrica por evento y el muestreo no cambiaron entre ellos) y el notebook 03 guardado reutiliza esos
+resultados (`src/experimentos.py`). La logística corrió antes del preprocesamiento en numba: su tiempo no es comparable con el resto.
 
 | Modelo | Fase | Train | CV (media ± std) | Brecha | *Learning rate* | Tiempo CV (min) |
 |---|---|---:|---:|---:|---:|---:|
@@ -176,7 +181,12 @@ tras el submuestreo.
 
 Según la regla del enunciado, **solo la mejora de XGBoost cuenta**, y solo frente a la desviación del modelo por
 defecto: la desviación del optimizado crece con su media, y contra la mayor de las dos ninguna mejora pasa. La lectura
-pareada es más favorable (los dos árboles mejoran en los 4 pliegues), pero con 4 pliegues es un indicio, no una prueba.
+**pareada** (diferencias por pliegue, sin la deriva común; `docs/comparacion_pareada.csv`) la matiza: la mejora de
+XGBoost se concentra en el pliegue 1 (+0,036; ≤ 0,003 en los otros tres; t = 1,2), la del bosque es más pareja
+(+0,0082 ± 0,0078; t = 2,1) y la de la MLP no se distingue (t = 1,1).
+**Los óptimos de los árboles caen en el borde inferior del espacio** (`max_depth` 3 y `learning_rate` 0,010 en
+XGBoost; `max_depth` 6 en el bosque), igual que sus 10 mejores configuraciones (profundidad 3–4 y 6–8): el óptimo
+puede estar fuera del rango explorado.
 El tuning sí redujo el sobreajuste de los árboles (brecha train−CV: XGBoost 0,209 → 0,050; random forest 0,178 →
 0,070), no el de la MLP (0,142 → 0,168). Ganan árboles poco profundos (`max_depth` 3 y 6), `min_child_weight` alto y,
 en XGBoost, `learning_rate` 0,010 con `reg_alpha` 8,4 y `gamma` 3,1: el tuning eligió regularizar. fANOVA confirma que
@@ -188,8 +198,11 @@ Hiperparámetros óptimos en el Anexo B.
 **Champion y challenger según la CV.** XGBoost optimizado (0,0205 ± 0,0192) y random forest optimizado
 (0,0203 ± 0,0174). La diferencia, 0,0003, es **unas 60 veces menor que la desviación entre pliegues**: la CV no los
 separa, y por pliegue empatan 2 a 2 (XGBoost 0,0053 / 0,0486 / 0,0136 / 0,0144; bosque 0,0027 / 0,0442 / 0,0162 /
-0,0178). Los dos superan a la regla en los **4 pliegues** (0,0011 / 0,0418 / 0,0124 / 0,0066), aunque en media la
-ventaja (0,005) queda dentro de una desviación. La regla de selección quedó escrita **antes** de la evaluación final
+0,0178). Los dos superan a la regla en los **4 pliegues** (0,0011 / 0,0418 / 0,0124 / 0,0066). La ventaja media
+(0,005) queda dentro de una desviación entre pliegues, pero pareada es consistente: XGBoost +0,0050 ± 0,0029 (t = 3,4
+con 3 g.l.) y bosque +0,0048 ± 0,0044 (t = 2,2). **En el punto de operación, en cambio, la CV favorece a la regla:**
+con las predicciones OOF su mejor F0,5 por evento es 0,097, contra 0,070 de los dos modelos; y en la PR-AUC OOF agrupada
+el challenger queda primero (0,0153; champion 0,0147; regla 0,0118). La regla de selección quedó escrita **antes** de la evaluación final
 (`docs/plan_evaluacion_final.md`, commit `493d836`): champion = mayor media de CV. Por eso XGBoost es `champion`.
 
 | | Champion: XGBoost optimizado | Challenger: random forest optimizado | Regla R_198 |
@@ -206,22 +219,23 @@ ventaja (0,005) queda dentro de una desviación. La regla de selección quedó e
 
 ![Costo esperado en la prueba por 1.000 SSD-mes según k, con el presupuesto de alertas que la CV eligió para cada k.](figuras/05_costo_vs_k.png){width=54%}
 
-**Métrica de negocio.** Con k ≤ 8 nadie mejora a "no alertar nunca". Entre k = 9 y 11 el challenger es apenas más
-barato. **Entre k = 12 y 26 el champion es la opción más barata** (k = 20: 135,6 contra 138,3 de la regla y 139,3 sin
+**Métrica de negocio.** Con k ≤ 8 nadie mejora a "no alertar nunca". **Entre k = 12 y 26 el champion es la opción más barata** (k = 20: 135,6 contra 138,3 de la regla y 139,3 sin
 modelo, un 2,7 % menos). **Desde k = 27 vuelve a ganar la regla** (k = 50: 327,1 contra 333,4 del champion y 348,2
-sin modelo). Lo mismo dice la tabla a igual presupuesto: hasta ~4 alertas por 1.000 SSD-mes acierta más el champion
-(42 contra 18 con 2,55); con 5 o más, la regla (70 en 564 contra 54 en 676). Como los scores de los árboles tienen
-muchos empates, para el champion "mismo presupuesto" es una cota superior (462 alertas con 3,46 y con 3,94).
+sin modelo). **No fijamos un k** (el PSet #1 lo dejó como rango): el champion solo conviene si una falla no anticipada
+cuesta entre 12 y 26 alertas inútiles. En la tabla por presupuesto, este es una **cota superior**: la regla, de
+score discreto, solo puede emitir 89, 230 o 564 alertas en la prueba, y el champion salta de 462 a 676. Aun así, el
+champion acierta más con menos alertas (33 en 142 y 42 en 354, contra 18 en 230); con 564 la regla acierta 70 y lo
+supera (54 en 676).
 
 **Explicabilidad.** Los dos modelos son ensambles de árboles y XGBoost entrega valores SHAP exactos con
 `pred_contribs`. En el champion domina `DAYS_SINCE_FIRST_SEEN` (\|SHAP\| medio 0,57, más del triple que la siguiente),
-seguida de R_173 (borrados), su tendencia a 7 días, y R_12 y R_9 con sus ventanas (Anexo A). En una alerta acertada
+seguida de R_173 (borrados), su tendencia a 7 días, y R_12 y R_9 (Anexo A). En una alerta acertada
 (falla 12 días después), las mayores contribuciones fueron la edad (535 días), `R_198_MEAN_30D`, `R_198_MEAN_7D` y
-`N_CRITICAL_DEGRADING_30D`. El costo de cómputo de los dos modelos es equivalente (± 10 %).
+`N_CRITICAL_DEGRADING_30D`.
 
 **Decisión (confirmada por el equipo).** XGBoost optimizado queda como `@champion` (v5) y el bosque optimizado como
-`@challenger` (v6). En la prueba el champion supera a la regla en PR-AUC, en su punto de operación, con presupuestos
-bajos y en costo para k de 12 a 26; la regla gana con presupuestos altos y k ≥ 27. **Esa ventaja no es robusta:** la configuración anterior de XGBoost (CV 0,0192 ±
+`@challenger` (v6). En la prueba el champion supera a la regla con presupuestos bajos y k de 12 a 26; la regla gana con
+presupuestos altos y k ≥ 27. **Esa ventaja no es robusta:** la configuración anterior de XGBoost (CV 0,0192 ±
 0,0186, indistinguible de la actual) sacó 0,0075 en la misma prueba, por debajo de la regla. La selección se apoya
 en la CV y en la regla fijada de antemano; 0,0194 es un buen resultado de esta configuración en este mes, no una
 superioridad demostrada. Se opera el champion **con un presupuesto bajo** (≤ 2,5 alertas por 1.000
@@ -231,23 +245,24 @@ exactamente** la PR-AUC de prueba registrada (0,019378, `np.isclose` con rtol = 
 
 # 8. Limitaciones
 
-1. **La varianza entre pliegues domina todas las comparaciones.** La desviación iguala a la media en los mejores
-   modelos: el pliegue 1 (abril–mayo de 2019) da 0,042–0,049 cuando los otros dan 0,003–0,018. Ninguna diferencia
-   entre los tres mejores ni frente a la regla supera una desviación; con 4 pliegues no hay potencia para separarlos.
+1. **La varianza entre pliegues domina las comparaciones.** La desviación iguala a la media en los mejores modelos
+   (el pliegue 1, abril–mayo de 2019, da 0,042–0,049 y los otros 0,003–0,018). Ninguna diferencia entre los tres
+   mejores ni frente a la regla supera una desviación; pareada, solo XGBoost contra la regla pasa t = 3,18, y los
+   pliegues expansivos no son independientes.
 2. **La prueba se evaluó tres veces:** con el τ de la CV (commit `a367744`), con presupuestos de alertas (`6cb8588`) y
    en la ronda final (`493d836`), cuyas reglas quedaron escritas antes de correrla. El tuning se rehízo para completar
    el protocolo, no por lo que mostró la prueba, pero la PR-AUC de prueba del champion pasó de 0,0075 a 0,0194: los
-   números de prueba deben leerse como optimistas. Diciembre de 2019 no sirve como prueba de reemplazo (168 mil filas
-   etiquetadas contra 4,3 M, por la censura de la etiqueta de 30 días).
+   números de prueba deben leerse como optimistas.
 3. **Un solo mes de prueba** (990 eventos) en un parque con deriva, y **ningún disco que falla en la prueba era nuevo**
-   (0 eventos en discos no vistos): no se evaluó la generalización a discos desconocidos.
+   (0 eventos en discos no vistos): no se evaluó la generalización a discos desconocidos. El F0,5 de operación (0,087)
+   queda muy por debajo del 49 % de [1] citado en el PSet #1; no se replicó su protocolo: la distancia no está explicada.
 4. **El submuestreo cambia el valor del óptimo.** La búsqueda usó el 5 % de los sanos y el reentrenamiento el 15 %:
-   bosque 0,0184 → 0,0203, XGBoost 0,0177 → 0,0205, MLP 0,0144 → 0,0152. El orden entre familias no cambió.
-5. **Cobertura del "estado del arte".** TabPFN (contexto de 20.000 filas) no se ajustó: una CV completa toma ~7 h. El
-   LLM se evaluó con métricas por fila sobre 500 filas: su comparación es solo indicativa.
-6. **Corridas reemplazadas.** 72 de las 192 corridas llevan `estado=reemplazada`: los estudios originales del bosque y
-   la MLP (con poda y commits `-dirty`), repeticiones y las 4 finales de las rondas anteriores. **Ninguna de las 120
-   vigentes tiene commit `-dirty`.** Reproducir todo exige una GPU de ≥ 80 GB y ≥ 512 GB de RAM (se usó un H200).
+   bosque 0,0184 → 0,0203, XGBoost 0,0177 → 0,0205, MLP 0,0144 → 0,0152. El orden entre familias no cambió, y
+   **los óptimos de los árboles están en el borde del espacio** de búsqueda (sección 6).
+5. **Cobertura del "estado del arte".** TabPFN no se ajustó (una CV completa toma ~7 h) y el LLM se evaluó por fila
+   sobre 500 filas: su comparación es solo indicativa.
+6. **Corridas reemplazadas.** 72 de las 192 llevan `estado=reemplazada`; **ninguna de las 120 vigentes tiene commit
+   `-dirty`.**
 
 # Anexos
 
@@ -277,13 +292,14 @@ exactamente** la PR-AUC de prueba registrada (0,019378, `np.isclose` con rtol = 
 
 Corridas padre: `tuning_xgboost` (`0de3c60d…`), `tuning_bosque-v2` (`a7cf30b4…`), `tuning_mlp-v2` (`31470838…`).
 
-## C. Comparación completa en la interfaz de MLflow
+## C. Reproducibilidad
 
-![Vista *Compare* completa: gráfico de coordenadas paralelas, parámetros, métricas por pliegue y tags de las 8 corridas.](figuras/05_mlflow_comparacion_completa.png){width=78%}
-
-## D. Reproducibilidad
-
+- **Hardware:** reproducir todo exige una GPU de ≥ 80 GB y ≥ 512 GB de RAM (se usó un H200).
 - **Entorno:** imágenes fijadas por digest (`docker/Dockerfile.gpu`, `docker/Dockerfile.mlflow`), `requirements.txt` + `constraints.txt` y `requirements.lock.txt` (`pip freeze` del contenedor). Pesos de TabPFN fijados por SHA-256 (README).
 - **Datos:** `src/datos.py` extrae la OBT de Snowflake a Parquet y escribe `manifiesto.json` (tabla, fecha de corte, conteos, SHA-256 del SQL y del dataset). `cargar_dataset` y `cargar_cache` verifican el hash antes de entrenar.
 - **Pruebas:** `python -m pytest -q tests`: 34 pruebas. Entre ellas, la métrica por evento contra una implementación de fuerza bruta, el embargo del splitter y entre entrenamiento y prueba, la exclusión de columnas prohibidas, que el SQL de la edad solo mire al pasado, que el umbral por presupuesto no use etiquetas, las corridas anidadas del tuning y que el modelo supere al dummy.
-- **Orden:** notebooks `01` → `06` con *Restart & Run All* (instrucciones en el `README.md`). Plan de la evaluación final: `docs/plan_evaluacion_final.md`. Evidencia exportada: `docs/corridas.csv`, `docs/registro.json`, `docs/tuning_resultado.json`, `docs/tabla_resultados.md`, `docs/costo_por_k.csv` y `docs/prueba_mismo_presupuesto.csv`.
+- **Orden:** notebooks `01` → `06` con *Restart & Run All* (instrucciones en el `README.md`). Plan de la evaluación final: `docs/plan_evaluacion_final.md`. Evidencia exportada: `docs/corridas.csv`, `docs/registro.json`, `docs/tuning_resultado.json`, `docs/tabla_resultados.md`, `docs/comparacion_pareada.csv` (`scripts/tabla_pareada.py`), `docs/costo_por_k.csv` y `docs/prueba_mismo_presupuesto.csv`.
+
+## D. Comparación completa en la interfaz de MLflow
+
+![Vista *Compare* completa: gráfico de coordenadas paralelas, parámetros, métricas por pliegue y tags de las 8 corridas.](figuras/05_mlflow_comparacion_completa.png){width=78%}
