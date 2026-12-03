@@ -1,0 +1,21 @@
+# Registro de cambios
+
+| Origen | Cambio | Archivos | Validación / pendiente |
+|---|---|---|---|
+| Solicitud del equipo 2026-12-02 | Estructura src/main por tecnología y src/res como PSet 2 | README, árbol local | Matriz cubre las 12 páginas |
+| Integración PSet 2 | Copiar ingesta, dbt, Spark jobs/lib y configuraciones; excluir secretos/logs/datasets | src/main, src/res | Inventario y hashes en requisitos/importaciones.json |
+| Integración PSet 3 | Conservar paquete src, notebooks, tests, locks y evidencia dentro de training | src/main/python/training | Copia inicial sin cambiar lógica |
+| Compatibilidad | MLflow servidor/cliente Spark 3.1.1; almacenamiento local separado de PSet 2 | Compose, config/spark/requirements.txt | Build/runtime pendientes |
+| Observabilidad | Base FastAPI, Prometheus y Grafana, puertos separados de PSet 2/3 | API, Compose, provisioning | No equivale a inferencia o monitoreo por lote |
+| Documento vs solicitud | Equivalencia proyecto_final y carpeta pset_4; recursos bajo src/res | docs/01_requisitos.md | Mantener equivalencia al empaquetar entrega |
+
+Pendiente recibir/localizar observaciones docentes PSet 1–3 y memo/pitch PSet 1.
+No se inventan correcciones ni se cambian target, horizonte, métricas o umbral.
+La matriz identifica explícitamente la incompatibilidad del logger histórico con fase=reentrenamiento.
+Los scripts H200 heredados son referencias históricas; sus rutas/servicios aún deben adaptarse.
+
+2026-12-02: registro decisional live. Se aprovisionaron PREDICCIONES/CLASIFICACIONES y la vista AUDITORIA_CLASIFICACIONES; se preservó deduplicación por hash y se añadió historial por UUID. Worker transaccional, tests de rollback, linaje del snapshot y rebuild del API verificados mediante una petición HTTP real y lectura Snowflake. Evidencia: docs/evidencia/registro_clasificaciones.md.
+
+2026-12-02: separación solicitada: API sin Snowflake/credenciales/uploader, transacciones host en src/res/operational/transactions, runtime de ingesta exclusivo de Kestra con DDL previo y deduplicación, archivo de confirmados y logs MDC persistidos para ambos servicios. Se corrigió también el ciclo periódico de recarga del modelo al eliminar inicialización duplicada del uploader antiguo. Ver docs/evidencia/separacion_api_kestra.md.
+
+2026-12-02: CI en raíz Git .github/workflows/pset4-ci.yml (push/PR/manual), grupo pset4-ci, Python 3.12, builds API/ingesta sin cache, suite completa host y Docker sin red, fixtures locales y reportes JUnit. La capa de tests enlaza el baseline incluido en la imagen productiva. Validación: docs/evidencia/pset4_ci.md.

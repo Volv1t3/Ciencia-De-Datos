@@ -1,0 +1,9 @@
+{
+  "source_commit": "37d69c69ea11d583d63817835d768b6d70ef657e",
+  "csv_sha256": "76cb4b0efc4a55b8b3e085ee5ed8f1da63b1bb546d190348fcc0c1f1b3b5485a",
+  "cv_runs": {
+    "xgboost_optimizado": "01d872ac943c4a82803021a442e6a852",
+    "bosque_optimizado": "94c701b0979c4571af4090652eff8861"
+  },
+  "binding_method": "Reviewed CSV model/cache names linked to final MLflow origen and corrida_cv tags; CSV itself has no run IDs"
+}

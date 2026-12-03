@@ -1,0 +1,178 @@
+{
+  "simulation_id": "nov2019_2048ssd_20261202",
+  "batch_comparison": [
+    {
+      "batch": 1,
+      "rows_per_scenario": 7431,
+      "clean_alerts": 32,
+      "drift_alerts": 32,
+      "clean_age_psi": 2.932289842549699,
+      "drift_age_psi": 2.932289842549699,
+      "added_alert_features": [],
+      "same_alert_features": true
+    },
+    {
+      "batch": 2,
+      "rows_per_scenario": 7674,
+      "clean_alerts": 30,
+      "drift_alerts": 30,
+      "clean_age_psi": 2.8613396486818656,
+      "drift_age_psi": 2.8613396486818656,
+      "added_alert_features": [],
+      "same_alert_features": true
+    },
+    {
+      "batch": 3,
+      "rows_per_scenario": 5787,
+      "clean_alerts": 75,
+      "drift_alerts": 75,
+      "clean_age_psi": 2.873394199203337,
+      "drift_age_psi": 2.873394199203337,
+      "added_alert_features": [],
+      "same_alert_features": true
+    },
+    {
+      "batch": 4,
+      "rows_per_scenario": 5804,
+      "clean_alerts": 96,
+      "drift_alerts": 96,
+      "clean_age_psi": 2.923615885786435,
+      "drift_age_psi": 2.923615885786435,
+      "added_alert_features": [],
+      "same_alert_features": true
+    },
+    {
+      "batch": 5,
+      "rows_per_scenario": 5823,
+      "clean_alerts": 75,
+      "drift_alerts": 75,
+      "clean_age_psi": 2.972104502487221,
+      "drift_age_psi": 6.8265428432113575,
+      "added_alert_features": [],
+      "same_alert_features": true
+    },
+    {
+      "batch": 6,
+      "rows_per_scenario": 5819,
+      "clean_alerts": 96,
+      "drift_alerts": 96,
+      "clean_age_psi": 2.9877243303335295,
+      "drift_age_psi": 2.9877243303335295,
+      "added_alert_features": [],
+      "same_alert_features": true
+    },
+    {
+      "batch": 7,
+      "rows_per_scenario": 5848,
+      "clean_alerts": 96,
+      "drift_alerts": 96,
+      "clean_age_psi": 3.0099057077175955,
+      "drift_age_psi": 3.0099057077175955,
+      "added_alert_features": [],
+      "same_alert_features": true
+    },
+    {
+      "batch": 8,
+      "rows_per_scenario": 6018,
+      "clean_alerts": 57,
+      "drift_alerts": 57,
+      "clean_age_psi": 2.9989603659658166,
+      "drift_age_psi": 2.9989603659658166,
+      "added_alert_features": [],
+      "same_alert_features": true
+    }
+  ],
+  "clean_batches_alerting": 8,
+  "clean_feature_alerts": 557,
+  "drift_feature_alerts": 557,
+  "all_batches_have_support": true,
+  "selective_alert_acceptance_passed": false,
+  "interpretation": "All eight unmodified batches alert. This is not a statistical false-positive-rate estimate: unmodified does not establish distributional stability.",
+  "max_clean_psi": 10.967926002290058,
+  "max_clean_psi_batch": 5,
+  "max_clean_psi_feature": "R_180_PREV_COUNT_7D",
+  "induced_age_psi": 6.8265428432113575,
+  "single_global_threshold_can_separate": false,
+  "runtime_checks": {
+    "checked_at_utc": "2026-12-03T01:06:37.546488+00:00",
+    "validation_scope": "API, query results and configuration; dashboard visual rendering not inspected",
+    "prometheus_monitoring_up": [
+      {
+        "metric": {
+          "__name__": "up",
+          "instance": "monitoring-exporter:9108",
+          "job": "monitoring"
+        },
+        "value": [
+          1796259997.55,
+          "1"
+        ]
+      }
+    ],
+    "live_batch_1_rows": [
+      {
+        "metric": {
+          "__name__": "pset4_batch_rows",
+          "batch": "1",
+          "instance": "monitoring-exporter:9108",
+          "job": "monitoring",
+          "scenario": "clean",
+          "simulation": "nov2019_2048ssd_20261202"
+        },
+        "value": [
+          1796259997.552,
+          "7431"
+        ]
+      }
+    ],
+    "dashboard_panels": 20,
+    "annotation_queries": [
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "pset4-prometheus"
+        },
+        "enable": true,
+        "expr": "pset4_batch_alerts > 0",
+        "name": "Batch alerts",
+        "textFormat": "{{scenario}} batch {{batch}}",
+        "titleFormat": "Monitoring alert"
+      }
+    ],
+    "cv_selector_check": [
+      {
+        "query": "pset4_batch_cv_mean{scenario=~\"clean\",batch=~\"1\"}",
+        "series_returned": 1
+      },
+      {
+        "query": "pset4_batch_cv_std",
+        "series_returned": 16
+      }
+    ],
+    "alert_log_file": "kestra.jsonl.2026-12-02",
+    "alert_log_mdc_keys": [
+      "execution_id",
+      "flow_id",
+      "simulation_id",
+      "task_id"
+    ],
+    "alert_log_example_mdc": {
+      "execution_id": "4ch5ilfyIhMDi0BgLyFPxg",
+      "flow_id": "monitoreo",
+      "task_id": "all",
+      "simulation_id": "nov2019_2048ssd_20261202"
+    },
+    "alert_log_payload_keys": [
+      "action",
+      "feature",
+      "metric",
+      "receiver",
+      "severity",
+      "threshold",
+      "value",
+      "window"
+    ],
+    "alert_log_has_batch_context": false,
+    "alert_log_has_scenario_context": false
+  }
+}

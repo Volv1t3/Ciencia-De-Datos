@@ -1,0 +1,27 @@
+# Test-only layer over the exact production API image built by CI.
+ARG API_IMAGE=pset4-api:ci
+FROM ${API_IMAGE}
+USER root
+WORKDIR /app
+COPY requirements.txt /tmp/ci/requirements.txt
+COPY src/res/config/api/requirements.txt /tmp/ci/src/res/config/api/requirements.txt
+COPY src/res/config/kestra/requirements-ingestion.txt /tmp/ci/src/res/config/kestra/requirements-ingestion.txt
+RUN pip install --no-cache-dir -r /tmp/ci/requirements.txt
+COPY tests /app/tests
+COPY src/main/grafana/dashboards/batch-monitoring.json /app/dashboard.json
+COPY src/main/python/kestra_ingestion /app/kestra_ingestion
+COPY src/main/python/simulacion /app/simulacion
+COPY src/main/python/monitoreo /app/monitoreo
+COPY src/main/python/retraining /app/retraining
+COPY src/main/python/registry /app/registry
+COPY src/res/config/registry /app/registry-config
+ENV REGISTRY_CONFIG_DIR=/app/registry-config
+COPY src/res/config/monitoreo /app/monitoring-config
+COPY src/main/python/training/src /app/src/main/python/training/src
+# Tests use repository-relative fixture paths; point to the production artifact itself.
+RUN mkdir -p /app/src/res/models && ln -s /app/fallback /app/src/res/models/fallback && ln -s /app/src/main/python/training /app/training
+ENV PYTHONPATH=/app \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTEST_ADDOPTS="-o cache_dir=/tmp/pset4-pytest-cache"
+USER api
+CMD ["python", "-m", "pytest", "tests/", "-ra"]

@@ -1,0 +1,126 @@
+{
+  "alias": "pset4_rollback_demo_20261202",
+  "model": "ssd-failure-modelo",
+  "steps": [
+    {
+      "registry_version": "5",
+      "modelo": {
+        "nombre": "ssd-failure-modelo",
+        "version": "5",
+        "alias": "pset4_rollback_demo_20261202",
+        "run_id": "ee39486d8f394a31898a059488f704eb",
+        "umbral": 0.8350576162338257,
+        "fallback": false
+      },
+      "prediction": {
+        "id_prediccion": "c6a0c109-efbf-4062-b74e-16a4089e6a92",
+        "probabilidad": 0.6781356334686279,
+        "decision": false,
+        "accion": "operacion_normal",
+        "version_modelo": "5",
+        "run_id": "ee39486d8f394a31898a059488f704eb",
+        "umbral": 0.8350576162338257,
+        "fallback": false
+      }
+    },
+    {
+      "registry_version": "6",
+      "modelo": {
+        "nombre": "ssd-failure-modelo",
+        "version": "6",
+        "alias": "pset4_rollback_demo_20261202",
+        "run_id": "b69b085d65324ddb8a6b11aa65e7c5e8",
+        "umbral": 0.7778916954994202,
+        "fallback": false
+      },
+      "prediction": {
+        "id_prediccion": "18c4745a-4123-471c-8f93-1fc13ee75333",
+        "probabilidad": 0.5979853868484497,
+        "decision": false,
+        "accion": "operacion_normal",
+        "version_modelo": "6",
+        "run_id": "b69b085d65324ddb8a6b11aa65e7c5e8",
+        "umbral": 0.7778916954994202,
+        "fallback": false
+      }
+    },
+    {
+      "registry_version": "5",
+      "modelo": {
+        "nombre": "ssd-failure-modelo",
+        "version": "5",
+        "alias": "pset4_rollback_demo_20261202",
+        "run_id": "ee39486d8f394a31898a059488f704eb",
+        "umbral": 0.8350576162338257,
+        "fallback": false
+      },
+      "prediction": {
+        "id_prediccion": "4d3590b2-fdb4-4198-ab3c-83fd06ed94b0",
+        "probabilidad": 0.6781356334686279,
+        "decision": false,
+        "accion": "operacion_normal",
+        "version_modelo": "5",
+        "run_id": "ee39486d8f394a31898a059488f704eb",
+        "umbral": 0.8350576162338257,
+        "fallback": false
+      }
+    }
+  ],
+  "production_champion_before": "5",
+  "image_before": "sha256:14fd762b14e4687fb57ca9e283d47f4c1a8503bc52175586c47a62309f9f90d8",
+  "forward_transition": {
+    "id": "cc266d61-4bb1-44db-9b60-c4cb390804f0",
+    "timestamp": "2026-12-03T00:13:01.179672+00:00",
+    "model_name": "ssd-failure-modelo",
+    "alias": "pset4_rollback_demo_20261202",
+    "previous_version": "5",
+    "previous_run_id": "ee39486d8f394a31898a059488f704eb",
+    "target_version": "6",
+    "target_run_id": "b69b085d65324ddb8a6b11aa65e7c5e8",
+    "purpose": "rollback_demonstration",
+    "evidence": {}
+  },
+  "rollback_transition": {
+    "id": "91d7f345-b108-491b-a3ae-8650f153c2c7",
+    "timestamp": "2026-12-03T00:13:03.424175+00:00",
+    "model_name": "ssd-failure-modelo",
+    "alias": "pset4_rollback_demo_20261202",
+    "previous_version": "6",
+    "previous_run_id": "b69b085d65324ddb8a6b11aa65e7c5e8",
+    "target_version": "5",
+    "target_run_id": "ee39486d8f394a31898a059488f704eb",
+    "purpose": "rollback",
+    "evidence": {
+      "reverts_transition": "cc266d61-4bb1-44db-9b60-c4cb390804f0"
+    }
+  },
+  "production_champion_after": "5",
+  "image_after": "sha256:14fd762b14e4687fb57ca9e283d47f4c1a8503bc52175586c47a62309f9f90d8",
+  "snowflake_trace_verified": true,
+  "audited_predictions": [
+    [
+      "c6a0c109-efbf-4062-b74e-16a4089e6a92",
+      "5",
+      "ee39486d8f394a31898a059488f704eb",
+      "pset4_rollback_demo_20261202",
+      "5",
+      "ee39486d8f394a31898a059488f704eb"
+    ],
+    [
+      "18c4745a-4123-471c-8f93-1fc13ee75333",
+      "6",
+      "b69b085d65324ddb8a6b11aa65e7c5e8",
+      "pset4_rollback_demo_20261202",
+      "5",
+      "ee39486d8f394a31898a059488f704eb"
+    ],
+    [
+      "4d3590b2-fdb4-4198-ab3c-83fd06ed94b0",
+      "5",
+      "ee39486d8f394a31898a059488f704eb",
+      "pset4_rollback_demo_20261202",
+      "5",
+      "ee39486d8f394a31898a059488f704eb"
+    ]
+  ]
+}

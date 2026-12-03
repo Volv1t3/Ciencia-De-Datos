@@ -1,0 +1,33 @@
+{
+  "fixture_only": true,
+  "grafana_version": "11.6.0",
+  "source": "https://raw.githubusercontent.com/grafana/grafana/v11.6.0/packages/grafana-prometheus/src/datasource.ts",
+  "durable_events": 4,
+  "markers_after_repeated_scrapes": 4,
+  "exporter_restart_preserves_ids_and_times": true,
+  "all_markers_match_original_milliseconds": true,
+  "all_markers_are_points": true,
+  "logical_2019_window_does_not_relocate_real_events": true,
+  "markers": [
+    {
+      "time": 1796263762297,
+      "timeEnd": 1796263762297,
+      "title": "alert.detected \u00b7 batch 1 \u00b7 age"
+    },
+    {
+      "time": 1796263762297,
+      "timeEnd": 1796263762297,
+      "title": "alert.resolved \u00b7 batch 1 \u00b7 age"
+    },
+    {
+      "time": 1796263762334,
+      "timeEnd": 1796263762334,
+      "title": "training.completed \u00b7 batch 1 \u00b7 "
+    },
+    {
+      "time": 1796263762299,
+      "timeEnd": 1796263762299,
+      "title": "training.started \u00b7 batch 1 \u00b7 "
+    }
+  ]
+}

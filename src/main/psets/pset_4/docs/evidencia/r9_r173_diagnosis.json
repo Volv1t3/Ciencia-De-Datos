@@ -1,0 +1,213 @@
+{
+  "source": "frozen Snowflake extraction psi_controls.parquet",
+  "rows": 31644,
+  "ssds": 512,
+  "features": {
+    "R_9": {
+      "reference_median": 9567.5,
+      "monthly": [
+        {
+          "month": "2019-01",
+          "rows": 3966,
+          "median": 10404.0,
+          "p10": 3980.0,
+          "p90": 15069.0,
+          "psi_against_pooled_reference": 0.3763862852464342
+        },
+        {
+          "month": "2019-02",
+          "rows": 3595,
+          "median": 11201.0,
+          "p10": 4735.0,
+          "p90": 15786.8,
+          "psi_against_pooled_reference": 0.37994936247424527
+        },
+        {
+          "month": "2019-03",
+          "rows": 3962,
+          "median": 11846.5,
+          "p10": 5394.6,
+          "p90": 16458.0,
+          "psi_against_pooled_reference": 0.37425280713357895
+        },
+        {
+          "month": "2019-04",
+          "rows": 3837,
+          "median": 12385.0,
+          "p10": 6010.6,
+          "p90": 17141.2,
+          "psi_against_pooled_reference": 0.4788188564286374
+        },
+        {
+          "month": "2019-05",
+          "rows": 3970,
+          "median": 13149.5,
+          "p10": 6764.400000000001,
+          "p90": 17951.6,
+          "psi_against_pooled_reference": 0.6309813043466626
+        },
+        {
+          "month": "2019-06",
+          "rows": 4170,
+          "median": 13888.0,
+          "p10": 7342.5,
+          "p90": 18729.3,
+          "psi_against_pooled_reference": 0.7589345456374168
+        },
+        {
+          "month": "2019-08",
+          "rows": 3963,
+          "median": 15405.0,
+          "p10": 8934.6,
+          "p90": 20111.8,
+          "psi_against_pooled_reference": 1.3222523158471402
+        },
+        {
+          "month": "2019-09",
+          "rows": 4179,
+          "median": 16055.0,
+          "p10": 9497.4,
+          "p90": 20812.4,
+          "psi_against_pooled_reference": 1.4754316299046972
+        }
+      ],
+      "within_ssd_intervals": 31130,
+      "within_ssd_nonnegative_fraction": 1.0,
+      "within_ssd_daily_rate_quantiles": [
+        1.6538461538461537,
+        24.0,
+        24.0,
+        24.0,
+        28.0
+      ],
+      "spearman_with_observed_age": 0.7898943248531072,
+      "paired_jan_september_ssds": 460,
+      "paired_increased_fraction": 1.0,
+      "paired_median_jan": 10602.5,
+      "paired_median_sep": 16408.5,
+      "paired_median_change": 5831.0,
+      "paired_median_daily_rate": 23.99173553719008,
+      "threshold": {
+        "alert": 0.9246794254307621,
+        "fit_windows": 46,
+        "warning": 0.8310150840797303
+      }
+    },
+    "R_173": {
+      "reference_median": 66.0,
+      "monthly": [
+        {
+          "month": "2019-01",
+          "rows": 3966,
+          "median": 87.5,
+          "p10": 2.0,
+          "p90": 289.0,
+          "psi_against_pooled_reference": 0.11864909600493824
+        },
+        {
+          "month": "2019-02",
+          "rows": 3595,
+          "median": 92.0,
+          "p10": 2.0,
+          "p90": 304.0,
+          "psi_against_pooled_reference": 0.13040180858887254
+        },
+        {
+          "month": "2019-03",
+          "rows": 3962,
+          "median": 109.5,
+          "p10": 2.0,
+          "p90": 325.0,
+          "psi_against_pooled_reference": 0.14250948201252836
+        },
+        {
+          "month": "2019-04",
+          "rows": 3837,
+          "median": 125.0,
+          "p10": 2.0,
+          "p90": 363.0,
+          "psi_against_pooled_reference": 0.16874025500892606
+        },
+        {
+          "month": "2019-05",
+          "rows": 3970,
+          "median": 137.0,
+          "p10": 2.0,
+          "p90": 406.0999999999999,
+          "psi_against_pooled_reference": 0.2319017661466191
+        },
+        {
+          "month": "2019-06",
+          "rows": 4171,
+          "median": 163.0,
+          "p10": 2.0,
+          "p90": 440.0,
+          "psi_against_pooled_reference": 0.31829958191193275
+        },
+        {
+          "month": "2019-08",
+          "rows": 3963,
+          "median": 217.0,
+          "p10": 3.0,
+          "p90": 519.8000000000002,
+          "psi_against_pooled_reference": 0.6088843518893056
+        },
+        {
+          "month": "2019-09",
+          "rows": 4179,
+          "median": 227.0,
+          "p10": 3.0,
+          "p90": 552.0,
+          "psi_against_pooled_reference": 0.6774302157438669
+        }
+      ],
+      "within_ssd_intervals": 31131,
+      "within_ssd_nonnegative_fraction": 1.0,
+      "within_ssd_daily_rate_quantiles": [
+        0.0,
+        0.0,
+        0.3333333333333333,
+        1.3333333333333333,
+        7.0
+      ],
+      "spearman_with_observed_age": 0.41818322235499933,
+      "paired_jan_september_ssds": 460,
+      "paired_increased_fraction": 0.8847826086956522,
+      "paired_median_jan": 91.5,
+      "paired_median_sep": 261.0,
+      "paired_median_change": 119.0,
+      "paired_median_daily_rate": 0.4948559670781893,
+      "threshold": {
+        "alert": 0.39219068052480355,
+        "fit_windows": 46,
+        "warning": 0.3831473626460003
+      }
+    }
+  },
+  "rolling_mean_relationship": {
+    "R_9": 0.9999994068832573,
+    "R_173": 0.9999614152594112
+  },
+  "interpretation": {
+    "training_corruption_proven": false,
+    "model_performance_degradation_proven": false,
+    "expected_temporal_accumulation_supported": true,
+    "monitoring_reference": "pooled Jan 2018 through Sep 2019; 2048 SSD-days from 128 SSDs",
+    "threshold_fit": "Jan-Jun 2019 compared to pooled reference",
+    "threshold_validation": "Aug-Sep 2019, same feature formula but later counter levels",
+    "limitation": "Sampled SSD-days and potentially overlapping reference/control cohorts; not a full training-data audit"
+  },
+  "same_period_diagnostic": {
+    "reference_rows": 107,
+    "bins": "unchanged original pooled-reference edges",
+    "R_9": {
+      "pooled_reference_psi": 1.4754316299046972,
+      "september_reference_psi": 0.20237783198920054
+    },
+    "R_173": {
+      "pooled_reference_psi": 0.6774302157438669,
+      "september_reference_psi": 0.18472682629826548
+    },
+    "limitation": "Same-period descriptive comparison, not independent calibration or deployment approval"
+  }
+}

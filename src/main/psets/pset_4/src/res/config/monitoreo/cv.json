@@ -1,0 +1,8 @@
+{
+  "run_id": "ee39486d8f394a31898a059488f704eb",
+  "mean": 0.020527451659881665,
+  "std": 0.019181570445262218,
+  "same_window": false,
+  "window": "two-month CV vs cumulative mature prefix",
+  "training_protocol_warning": "July included in fitted model"
+}

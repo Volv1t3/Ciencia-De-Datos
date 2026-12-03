@@ -1,0 +1,18 @@
+FROM python:3.12-slim-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+ENV NUMBA_CACHE_DIR=/tmp/numba-cache
+WORKDIR /app
+COPY src/res/config/kestra/requirements-ingestion.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+COPY src/main/python/kestra_ingestion /app/kestra_ingestion
+COPY src/main/python/operational /app/operational
+COPY src/main/python/simulacion /app/simulacion
+COPY src/main/python/monitoreo /app/monitoreo
+COPY src/main/python/retraining /app/retraining
+COPY src/main/python/registry /app/registry
+COPY src/res/config/registry /app/registry-config
+ENV REGISTRY_CONFIG_DIR=/app/registry-config
+COPY src/res/config/monitoreo /app/monitoring-config
+COPY src/main/python/training/src /app/training/src
+COPY src/res/config/snowflake/operacion /app/sql
+CMD ["sleep", "infinity"]

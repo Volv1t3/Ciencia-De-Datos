@@ -1,0 +1,7 @@
+# Desarrollo de la API; no sustituye el entorno RAPIDS del entrenamiento.
+-r src/res/config/api/requirements.txt
+pytest==9.1.1
+httpx==0.29.0
+PyYAML==6.0.3
+
+-r src/res/config/kestra/requirements-ingestion.txt

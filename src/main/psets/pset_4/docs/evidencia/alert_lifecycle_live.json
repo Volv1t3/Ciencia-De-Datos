@@ -1,0 +1,131 @@
+{
+  "checked_at": "2026-12-03T01:54:12.807696+00:00",
+  "simulation_id": "nov2019_2048ssd_20261202",
+  "executions": [
+    {
+      "execution_id": "MVDt6JoPg5EobT1Vv2qx",
+      "state": "SUCCESS"
+    },
+    {
+      "execution_id": "2i4Y0IsmziL9PzLSZurIA2",
+      "state": "SUCCESS"
+    }
+  ],
+  "ledger_rows": 1114,
+  "event_counts": {
+    "legacy_import": 1114
+  },
+  "warning_count": 0,
+  "reports": [
+    {
+      "scenario": "clean",
+      "batch_id": 1,
+      "active": 32,
+      "notifications": 0,
+      "context": {
+        "batch_id": 1,
+        "model_version": "5",
+        "run_id": "ee39486d8f394a31898a059488f704eb",
+        "scenario": "clean",
+        "simulation_id": "nov2019_2048ssd_20261202"
+      }
+    },
+    {
+      "scenario": "drift",
+      "batch_id": 1,
+      "active": 32,
+      "notifications": 0,
+      "context": {
+        "batch_id": 1,
+        "model_version": "5",
+        "run_id": "ee39486d8f394a31898a059488f704eb",
+        "scenario": "drift",
+        "simulation_id": "nov2019_2048ssd_20261202"
+      }
+    }
+  ],
+  "batch_logs": [
+    {
+      "timestamp": "2026-12-03T01:53:16.687250+00:00",
+      "level": "INFO",
+      "service": "kestra",
+      "logger": "pset4.kestra.monitoring",
+      "event": "batch_monitored",
+      "mdc": {
+        "execution_id": "MVDt6JoPg5EobT1Vv2qx",
+        "flow_id": "monitoreo",
+        "task_id": "monitor_batch",
+        "simulation_id": "nov2019_2048ssd_20261202",
+        "scenario": "clean",
+        "batch_id": 1,
+        "model_version": "5",
+        "run_id": "ee39486d8f394a31898a059488f704eb"
+      },
+      "rows": 7431
+    },
+    {
+      "timestamp": "2026-12-03T01:53:25.391881+00:00",
+      "level": "INFO",
+      "service": "kestra",
+      "logger": "pset4.kestra.monitoring",
+      "event": "batch_monitored",
+      "mdc": {
+        "execution_id": "MVDt6JoPg5EobT1Vv2qx",
+        "flow_id": "monitoreo",
+        "task_id": "monitor_batch",
+        "simulation_id": "nov2019_2048ssd_20261202",
+        "scenario": "drift",
+        "batch_id": 1,
+        "model_version": "5",
+        "run_id": "ee39486d8f394a31898a059488f704eb"
+      },
+      "rows": 7431
+    },
+    {
+      "timestamp": "2026-12-03T01:53:44.332074+00:00",
+      "level": "INFO",
+      "service": "kestra",
+      "logger": "pset4.kestra.monitoring",
+      "event": "batch_monitored",
+      "mdc": {
+        "execution_id": "2i4Y0IsmziL9PzLSZurIA2",
+        "flow_id": "monitoreo",
+        "task_id": "monitor_batch",
+        "simulation_id": "nov2019_2048ssd_20261202",
+        "scenario": "clean",
+        "batch_id": 1,
+        "model_version": "5",
+        "run_id": "ee39486d8f394a31898a059488f704eb"
+      },
+      "rows": 7431
+    },
+    {
+      "timestamp": "2026-12-03T01:53:51.500123+00:00",
+      "level": "INFO",
+      "service": "kestra",
+      "logger": "pset4.kestra.monitoring",
+      "event": "batch_monitored",
+      "mdc": {
+        "execution_id": "2i4Y0IsmziL9PzLSZurIA2",
+        "flow_id": "monitoreo",
+        "task_id": "monitor_batch",
+        "simulation_id": "nov2019_2048ssd_20261202",
+        "scenario": "drift",
+        "batch_id": 1,
+        "model_version": "5",
+        "run_id": "ee39486d8f394a31898a059488f704eb"
+      },
+      "rows": 7431
+    }
+  ],
+  "migration_policy": "assume previously notified; unknown first detection remains null",
+  "new_notification_delivery": "verified with isolated tests, no artificial operational alerts",
+  "tests": {
+    "host": 70,
+    "offline_python312": 70
+  },
+  "grafana_cv": {
+    "clean_batch_1_mean_series": 1,
+    "clean_batch_1_std_series": 1
+  }
+}

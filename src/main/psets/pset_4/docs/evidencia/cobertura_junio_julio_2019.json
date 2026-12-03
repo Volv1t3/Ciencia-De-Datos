@@ -1,0 +1,235 @@
+{
+  "checked_at": "2026-12-02T22:07:25.765262+00:00",
+  "source": "S_CDATOS_PSET2.S_CDATOS_PSET2_OBT.OBT_MC1_RN",
+  "query_ids": [
+    "01c8cf4f-0004-efbe-0000-7599002ca1a6",
+    "01c8cf4f-0004-efaa-0000-7599002c1266"
+  ],
+  "monthly": [
+    {
+      "MONTH_START": "2019-06-01",
+      "ROW_COUNT": 5066277,
+      "NEGATIVE_ROWS": 4984518,
+      "POSITIVE_ROWS": 27319,
+      "UNKNOWN_ROWS": 54440,
+      "OBSERVED_DAYS": 29,
+      "SSDS": 180519,
+      "POSITIVE_SSDS": 1778,
+      "ANTICIPATABLE_SSDS": 1675,
+      "positive_prevalence_labeled": 0.005450895549875225
+    },
+    {
+      "MONTH_START": "2019-07-01",
+      "ROW_COUNT": 5284228,
+      "NEGATIVE_ROWS": 5184427,
+      "POSITIVE_ROWS": 29660,
+      "UNKNOWN_ROWS": 70141,
+      "OBSERVED_DAYS": 31,
+      "SSDS": 179234,
+      "POSITIVE_SSDS": 2085,
+      "ANTICIPATABLE_SSDS": 1882,
+      "positive_prevalence_labeled": 0.005688435962038991
+    }
+  ],
+  "batches": [
+    {
+      "MONTH_START": "2019-06-01",
+      "BATCH_ID": 1,
+      "FIRST_OBSERVATION": "2019-06-01",
+      "LAST_OBSERVATION": "2019-06-04",
+      "ROW_COUNT": 708703,
+      "NEGATIVE_ROWS": 698639,
+      "POSITIVE_ROWS": 3373,
+      "UNKNOWN_ROWS": 6691,
+      "POSITIVE_SSDS": 918,
+      "ANTICIPATABLE_SSDS": 827
+    },
+    {
+      "MONTH_START": "2019-06-01",
+      "BATCH_ID": 2,
+      "FIRST_OBSERVATION": "2019-06-05",
+      "LAST_OBSERVATION": "2019-06-08",
+      "ROW_COUNT": 702574,
+      "NEGATIVE_ROWS": 692282,
+      "POSITIVE_ROWS": 3615,
+      "UNKNOWN_ROWS": 6677,
+      "POSITIVE_SSDS": 985,
+      "ANTICIPATABLE_SSDS": 906
+    },
+    {
+      "MONTH_START": "2019-06-01",
+      "BATCH_ID": 3,
+      "FIRST_OBSERVATION": "2019-06-09",
+      "LAST_OBSERVATION": "2019-06-12",
+      "ROW_COUNT": 701455,
+      "NEGATIVE_ROWS": 690710,
+      "POSITIVE_ROWS": 3910,
+      "UNKNOWN_ROWS": 6835,
+      "POSITIVE_SSDS": 1063,
+      "ANTICIPATABLE_SSDS": 811
+    },
+    {
+      "MONTH_START": "2019-06-01",
+      "BATCH_ID": 4,
+      "FIRST_OBSERVATION": "2019-06-14",
+      "LAST_OBSERVATION": "2019-06-17",
+      "ROW_COUNT": 700317,
+      "NEGATIVE_ROWS": 689347,
+      "POSITIVE_ROWS": 3753,
+      "UNKNOWN_ROWS": 7217,
+      "POSITIVE_SSDS": 1137,
+      "ANTICIPATABLE_SSDS": 872
+    },
+    {
+      "MONTH_START": "2019-06-01",
+      "BATCH_ID": 5,
+      "FIRST_OBSERVATION": "2019-06-18",
+      "LAST_OBSERVATION": "2019-06-21",
+      "ROW_COUNT": 696245,
+      "NEGATIVE_ROWS": 684398,
+      "POSITIVE_ROWS": 3808,
+      "UNKNOWN_ROWS": 8039,
+      "POSITIVE_SSDS": 1042,
+      "ANTICIPATABLE_SSDS": 892
+    },
+    {
+      "MONTH_START": "2019-06-01",
+      "BATCH_ID": 6,
+      "FIRST_OBSERVATION": "2019-06-22",
+      "LAST_OBSERVATION": "2019-06-24",
+      "ROW_COUNT": 523473,
+      "NEGATIVE_ROWS": 514102,
+      "POSITIVE_ROWS": 2989,
+      "UNKNOWN_ROWS": 6382,
+      "POSITIVE_SSDS": 1081,
+      "ANTICIPATABLE_SSDS": 875
+    },
+    {
+      "MONTH_START": "2019-06-01",
+      "BATCH_ID": 7,
+      "FIRST_OBSERVATION": "2019-06-25",
+      "LAST_OBSERVATION": "2019-06-27",
+      "ROW_COUNT": 515832,
+      "NEGATIVE_ROWS": 506545,
+      "POSITIVE_ROWS": 2953,
+      "UNKNOWN_ROWS": 6334,
+      "POSITIVE_SSDS": 1058,
+      "ANTICIPATABLE_SSDS": 872
+    },
+    {
+      "MONTH_START": "2019-06-01",
+      "BATCH_ID": 8,
+      "FIRST_OBSERVATION": "2019-06-28",
+      "LAST_OBSERVATION": "2019-06-30",
+      "ROW_COUNT": 517678,
+      "NEGATIVE_ROWS": 508495,
+      "POSITIVE_ROWS": 2918,
+      "UNKNOWN_ROWS": 6265,
+      "POSITIVE_SSDS": 1029,
+      "ANTICIPATABLE_SSDS": 835
+    },
+    {
+      "MONTH_START": "2019-07-01",
+      "BATCH_ID": 1,
+      "FIRST_OBSERVATION": "2019-07-01",
+      "LAST_OBSERVATION": "2019-07-04",
+      "ROW_COUNT": 690362,
+      "NEGATIVE_ROWS": 677628,
+      "POSITIVE_ROWS": 3816,
+      "UNKNOWN_ROWS": 8918,
+      "POSITIVE_SSDS": 1052,
+      "ANTICIPATABLE_SSDS": 856
+    },
+    {
+      "MONTH_START": "2019-07-01",
+      "BATCH_ID": 2,
+      "FIRST_OBSERVATION": "2019-07-05",
+      "LAST_OBSERVATION": "2019-07-08",
+      "ROW_COUNT": 686899,
+      "NEGATIVE_ROWS": 674169,
+      "POSITIVE_ROWS": 3746,
+      "UNKNOWN_ROWS": 8984,
+      "POSITIVE_SSDS": 1028,
+      "ANTICIPATABLE_SSDS": 843
+    },
+    {
+      "MONTH_START": "2019-07-01",
+      "BATCH_ID": 3,
+      "FIRST_OBSERVATION": "2019-07-09",
+      "LAST_OBSERVATION": "2019-07-12",
+      "ROW_COUNT": 683447,
+      "NEGATIVE_ROWS": 670609,
+      "POSITIVE_ROWS": 3637,
+      "UNKNOWN_ROWS": 9201,
+      "POSITIVE_SSDS": 1006,
+      "ANTICIPATABLE_SSDS": 808
+    },
+    {
+      "MONTH_START": "2019-07-01",
+      "BATCH_ID": 4,
+      "FIRST_OBSERVATION": "2019-07-13",
+      "LAST_OBSERVATION": "2019-07-16",
+      "ROW_COUNT": 682253,
+      "NEGATIVE_ROWS": 669668,
+      "POSITIVE_ROWS": 3592,
+      "UNKNOWN_ROWS": 8993,
+      "POSITIVE_SSDS": 1007,
+      "ANTICIPATABLE_SSDS": 801
+    },
+    {
+      "MONTH_START": "2019-07-01",
+      "BATCH_ID": 5,
+      "FIRST_OBSERVATION": "2019-07-17",
+      "LAST_OBSERVATION": "2019-07-20",
+      "ROW_COUNT": 678552,
+      "NEGATIVE_ROWS": 665567,
+      "POSITIVE_ROWS": 3507,
+      "UNKNOWN_ROWS": 9478,
+      "POSITIVE_SSDS": 999,
+      "ANTICIPATABLE_SSDS": 814
+    },
+    {
+      "MONTH_START": "2019-07-01",
+      "BATCH_ID": 6,
+      "FIRST_OBSERVATION": "2019-07-21",
+      "LAST_OBSERVATION": "2019-07-24",
+      "ROW_COUNT": 674234,
+      "NEGATIVE_ROWS": 661292,
+      "POSITIVE_ROWS": 3885,
+      "UNKNOWN_ROWS": 9057,
+      "POSITIVE_SSDS": 1106,
+      "ANTICIPATABLE_SSDS": 924
+    },
+    {
+      "MONTH_START": "2019-07-01",
+      "BATCH_ID": 7,
+      "FIRST_OBSERVATION": "2019-07-25",
+      "LAST_OBSERVATION": "2019-07-28",
+      "ROW_COUNT": 678875,
+      "NEGATIVE_ROWS": 665715,
+      "POSITIVE_ROWS": 4203,
+      "UNKNOWN_ROWS": 8957,
+      "POSITIVE_SSDS": 1155,
+      "ANTICIPATABLE_SSDS": 1006
+    },
+    {
+      "MONTH_START": "2019-07-01",
+      "BATCH_ID": 8,
+      "FIRST_OBSERVATION": "2019-07-29",
+      "LAST_OBSERVATION": "2019-07-31",
+      "ROW_COUNT": 509606,
+      "NEGATIVE_ROWS": 499779,
+      "POSITIVE_ROWS": 3274,
+      "UNKNOWN_ROWS": 6553,
+      "POSITIVE_SSDS": 1158,
+      "ANTICIPATABLE_SSDS": 982
+    }
+  ],
+  "champion": {
+    "version": "5",
+    "run_id": "ee39486d8f394a31898a059488f704eb",
+    "training_end_from_pset3_code": "2019-09-30",
+    "independent_holdout": false
+  },
+  "interpretation": "June and July have positive support but overlap final training. Keep November as Step 5 performance holdout."
+}

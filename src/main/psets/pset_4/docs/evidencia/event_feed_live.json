@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-03T02:11:52.147073+00:00",
+  "simulation_id": "nov2019_2048ssd_20261202",
+  "grafana_version": "11.6.0",
+  "annotation_sources": [
+    "Alert lifecycle (real UTC)",
+    "Training lifecycle (real UTC)"
+  ],
+  "event_metric_exposed": true,
+  "event_samples": 0,
+  "active_alert_conditions": 1114,
+  "legacy_events": {
+    "legacy_import": 1114
+  },
+  "operational_training_events": 0,
+  "monitoring_scrape_up": true,
+  "explanation": "Legacy imports are not new detections; no operational training was executed",
+  "fixture_transport_evidence": "event_transport_fixture.json",
+  "visual_render_checked": false
+}

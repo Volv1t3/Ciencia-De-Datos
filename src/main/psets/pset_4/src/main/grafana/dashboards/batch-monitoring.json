@@ -1,0 +1,590 @@
+{
+  "uid": "pset4-batch-monitoring",
+  "title": "PSet 4 \u00b7 Batch monitoring",
+  "schemaVersion": 40,
+  "version": 1,
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "simulation",
+        "type": "query",
+        "label": "Simulation",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "pset4-prometheus"
+        },
+        "query": "label_values(pset4_batch_rows, simulation)",
+        "refresh": 1,
+        "includeAll": false,
+        "sort": 1
+      },
+      {
+        "name": "scenario",
+        "type": "custom",
+        "query": "clean,drift",
+        "current": {
+          "text": "clean",
+          "value": "clean"
+        }
+      },
+      {
+        "name": "batch",
+        "type": "custom",
+        "query": "1,2,3,4,5,6,7,8",
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Request volume",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(pset4_http_requests_total[5m]))",
+          "instant": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "HTTP latency p50 / p95",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by(le)(rate(pset4_http_request_duration_seconds_bucket[5m])))",
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.50, sum by(le)(rate(pset4_http_request_duration_seconds_bucket[5m])))"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "4xx / 5xx rates",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(status)(rate(pset4_http_requests_total{status=~\"4..|5..\"}[5m]))",
+          "instant": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Score distribution",
+      "type": "barchart",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_score_bin_count{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Positive decision rate",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_decision_rate{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Raw training PSI per feature",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_psi{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Missing fraction",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_missing_fraction{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Outside sampled training range",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_outside_reference_range_fraction{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Rejected input fields",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(feature,reason)(increase(pset4_input_rejections_total[1h]))",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Mature cumulative event PR-AUC",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_pr_auc_evento{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Business cost sensitivity k=1..50",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_business_cost{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Active high alerts and low warnings",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_high_alert_count{simulation=~\"$simulation\",scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true,
+          "legendFormat": "high {{batch}}"
+        },
+        {
+          "refId": "B",
+          "expr": "pset4_batch_warning_count{simulation=~\"$simulation\",scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true,
+          "legendFormat": "warning {{batch}}"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "KS supporting p-values",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_ks_pvalue{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Unknown categories (numeric signature: N/A)",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_unknown_fraction{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Negative decision rate",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 56,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_negative_decision_rate{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "CV mean / std (window comparability required)",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 56,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_cv_mean{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        },
+        {
+          "refId": "B",
+          "expr": "pset4_batch_cv_std{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "CV comparison eligible",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 64,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_cv_comparable{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Concept alert threshold (comparison eligibility required)",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 64,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_cv_lower_bound{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "title": "Anticipatable failure events in mature prefix",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 72,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_failure_events{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Historical CV cost mean/std \u00b7 budget policy, different window",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 72,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_business_cv_mean{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        },
+        {
+          "refId": "B",
+          "expr": "pset4_batch_business_cv_std{scenario=~\"$scenario\",batch=~\"$batch\"}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Age PSI: raw evidence, calendar-adjusted decision and thresholds",
+      "description": "Calendar adjustment removes deterministic elapsed days only for the monitoring diagnostic. Model inputs and raw training PSI are unchanged. Other features remain uncalibrated.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pset4-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 80,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pset4_batch_psi{simulation=~\"$simulation\",scenario=~\"$scenario\",batch=~\"$batch\",feature=\"DAYS_SINCE_FIRST_SEEN\"}",
+          "instant": false,
+          "legendFormat": "raw PSI batch {{batch}}"
+        },
+        {
+          "refId": "B",
+          "expr": "pset4_batch_decision_psi{simulation=~\"$simulation\",scenario=~\"$scenario\",batch=~\"$batch\",feature=\"DAYS_SINCE_FIRST_SEEN\"}",
+          "instant": false,
+          "legendFormat": "decision PSI batch {{batch}}"
+        },
+        {
+          "refId": "C",
+          "expr": "pset4_batch_psi_warning_threshold{simulation=~\"$simulation\",scenario=~\"$scenario\",batch=~\"$batch\",feature=\"DAYS_SINCE_FIRST_SEEN\"}",
+          "instant": false,
+          "legendFormat": "warning threshold batch {{batch}}"
+        },
+        {
+          "refId": "D",
+          "expr": "pset4_batch_psi_alert_threshold{simulation=~\"$simulation\",scenario=~\"$scenario\",batch=~\"$batch\",feature=\"DAYS_SINCE_FIRST_SEEN\"}",
+          "instant": false,
+          "legendFormat": "high threshold batch {{batch}}"
+        }
+      ]
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "name": "Alert lifecycle (real UTC)",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "pset4-prometheus"
+        },
+        "enable": true,
+        "hide": false,
+        "iconColor": "#E02F44",
+        "expr": "((pset4_event_timestamp_seconds{simulation=~\"$simulation\",kind=~\"alert[.](detected|updated|resolved|reopened)\",scenario=~\"$scenario\",batch=~\"$batch\"} >= (${__from} / 1000)) <= (${__to} / 1000)) * 1000",
+        "step": "60s",
+        "useValueForTime": true,
+        "titleFormat": "{{kind}} \u00b7 batch {{batch}} \u00b7 {{feature}}",
+        "textFormat": "event={{event_id}} | alert={{alert_id}} | simulation={{simulation}} | scenario={{scenario}} | model={{model_version}} | run={{run_id}} | training={{training_execution_id}} | training_run={{training_run_id}} | logical_at={{logical_at}} | execution={{execution_id}} | flow={{flow_id}} | task={{task_id}}",
+        "tagKeys": "kind,simulation,scenario,batch,severity"
+      },
+      {
+        "name": "Training lifecycle (real UTC)",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "pset4-prometheus"
+        },
+        "enable": true,
+        "hide": false,
+        "iconColor": "#73BF69",
+        "expr": "((pset4_event_timestamp_seconds{simulation=~\"$simulation\",kind=~\"training[.](started|completed|failed)\",scenario=~\"$scenario|\",batch=~\"$batch|\"} >= (${__from} / 1000)) <= (${__to} / 1000)) * 1000",
+        "step": "60s",
+        "useValueForTime": true,
+        "titleFormat": "{{kind}} \u00b7 batch {{batch}} \u00b7 {{feature}}",
+        "textFormat": "event={{event_id}} | alert={{alert_id}} | simulation={{simulation}} | scenario={{scenario}} | model={{model_version}} | run={{run_id}} | training={{training_execution_id}} | training_run={{training_run_id}} | logical_at={{logical_at}} | execution={{execution_id}} | flow={{flow_id}} | task={{task_id}}",
+        "tagKeys": "kind,simulation,scenario,batch,severity"
+      }
+    ]
+  },
+  "description": "Batch metrics with durable lifecycle markers. Marker position uses real UTC execution time; logical_at describes the simulated date. Training markers exist only for real instrumented attempts."
+}

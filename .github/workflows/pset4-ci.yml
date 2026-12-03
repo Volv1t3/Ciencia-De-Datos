@@ -1,0 +1,95 @@
+name: PSET 4 CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pset4-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pset4-ci:
+    name: PSET 4 / build and offline tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: src/main/psets/pset_4
+        shell: bash
+    env:
+      PYTHONPATH: src/main/python
+      PYTHONDONTWRITEBYTECODE: "1"
+      NUMBA_CACHE_DIR: /tmp/pset4-numba-ci
+      # MLflow SDK loads committed artifacts locally; no server is started or contacted.
+      MLFLOW_TRACKING_URI: http://127.0.0.1:1
+      MLFLOW_REGISTRY_URI: http://127.0.0.1:1
+      MLFLOW_HTTP_REQUEST_TIMEOUT: "2"
+      MLFLOW_HTTP_REQUEST_MAX_RETRIES: "0"
+
+    steps:
+      - name: Check out repository and committed fixtures
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+
+      - name: Install API, ingestion and test dependencies
+        run: python -m pip install --no-cache-dir -r requirements.txt
+
+      - name: Run every PSET 4 test with local model fixtures
+        run: |
+          mkdir -p reports
+          python -m pytest tests/ -ra --junitxml=reports/pytest-python.xml
+
+      - name: Build API image from scratch
+        run: >-
+          docker build --pull --no-cache
+          --file src/res/docker/custom-images/Dockerfile.pset4.api
+          --tag pset4-api:ci .
+
+      - name: Build Kestra ingestion image from scratch
+        run: >-
+          docker build --pull --no-cache
+          --file src/res/docker/custom-images/Dockerfile.pset4.ingestion
+          --tag pset4-ingestion:ci .
+
+      - name: Verify production images import offline and remain separated
+        run: |
+          docker run --rm --network none pset4-api:ci python -c \
+            'import importlib.util; from api.main import app; assert importlib.util.find_spec("snowflake") is None; assert importlib.util.find_spec("kestra_ingestion") is None'
+          docker run --rm --network none pset4-ingestion:ci python -c \
+            'import importlib.util; import kestra_ingestion.cli; assert importlib.util.find_spec("api") is None'
+
+      - name: Build offline test image from the API image
+        run: >-
+          docker build --no-cache
+          --file src/res/docker/custom-images/Dockerfile.pset4.ci
+          --tag pset4-tests:ci .
+
+      - name: Run every test in the built image with networking disabled
+        run: |
+          docker run --rm --network none \
+            --user "$(id -u):$(id -g)" \
+            --volume "$PWD/reports:/reports" \
+            --env MLFLOW_TRACKING_URI --env MLFLOW_REGISTRY_URI \
+            --env MLFLOW_HTTP_REQUEST_TIMEOUT --env MLFLOW_HTTP_REQUEST_MAX_RETRIES \
+            pset4-tests:ci \
+            python -m pytest tests/ -ra --junitxml=/reports/pytest-container.xml
+
+      - name: Upload PSET 4 test reports
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: pset4-pytest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: src/main/psets/pset_4/reports/*.xml
+          if-no-files-found: warn
+          retention-days: 14

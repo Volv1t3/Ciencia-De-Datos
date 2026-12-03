@@ -1,0 +1,16 @@
+**/.env
+**/.env.*
+**/__pycache__
+**/.pytest_cache
+src/res/data
+src/res/logs
+src/main/mlflow
+src/main/python/training/*
+!src/main/python/training/src/
+!src/main/python/training/src/**
+docs
+.git
+
+src/res/operational
+
+reports

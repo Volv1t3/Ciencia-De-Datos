@@ -1,0 +1,162 @@
+id: produccion_lotes
+namespace: ssd_failure_prediction.pset4
+description: Eight chronological November holdout batches, clean/drift pairs and targets
+  released only after a 30-day simulated horizon.
+concurrency:
+  limit: 1
+inputs:
+- id: simulation_id
+  type: STRING
+  defaults: pset4_nov2019
+- id: disk_limit
+  type: INT
+  defaults: 2048
+  description: Hash-selected SSDs, independent of labels. 0 explicitly opts into the
+    full holdout.
+- id: runtime_container
+  type: STRING
+  defaults: pset_4-transactions-ingestion-1
+- id: prediction_api_url
+  type: STRING
+  defaults: http://api:8000
+  description: Production API by default; a separate fixture API may be selected for
+    integration validation.
+- id: prediction_workers
+  type: INT
+  defaults: 4
+  description: Bounded concurrent API calls, 1..16; chronology remains sequential
+    by batch.
+tasks:
+- id: initialize
+  type: io.kestra.plugin.scripts.shell.Commands
+  taskRunner:
+    type: io.kestra.plugin.scripts.runner.docker.Docker
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+  containerImage: docker:27-cli
+  env:
+    RUNTIME_CONTAINER: '{{ inputs.runtime_container }}'
+    SIMULATION_ID: '{{ inputs.simulation_id }}'
+    SIMULATION_DISK_LIMIT: '{{ inputs.disk_limit }}'
+    KESTRA_EXECUTION_ID: '{{ execution.id }}'
+    KESTRA_FLOW_ID: '{{ flow.id }}'
+    KESTRA_TASK_ID: initialize
+    PREDICTION_API_URL: '{{ inputs.prediction_api_url }}'
+  commands:
+  - docker exec -e PREDICTION_API_URL -e SIMULATION_ID -e SIMULATION_DISK_LIMIT -e
+    KESTRA_EXECUTION_ID -e KESTRA_FLOW_ID -e KESTRA_TASK_ID "$RUNTIME_CONTAINER" python
+    -m simulacion.cli init
+  - docker exec -e SIMULATION_ID -e KESTRA_EXECUTION_ID -e KESTRA_FLOW_ID -e KESTRA_TASK_ID "$RUNTIME_CONTAINER" python -m monitoreo.cli reference
+  retry:
+    type: exponential
+    interval: PT10S
+    maxInterval: PT1M
+    maxAttempt: 3
+- id: chronological_batches
+  type: io.kestra.plugin.core.flow.ForEach
+  values:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  concurrencyLimit: 1
+  tasks:
+  - id: predict_batch
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    containerImage: docker:27-cli
+    env:
+      RUNTIME_CONTAINER: '{{ inputs.runtime_container }}'
+      SIMULATION_ID: '{{ inputs.simulation_id }}'
+      SIMULATION_DISK_LIMIT: '{{ inputs.disk_limit }}'
+      KESTRA_EXECUTION_ID: '{{ execution.id }}'
+      KESTRA_FLOW_ID: '{{ flow.id }}'
+      KESTRA_TASK_ID: predict_batch
+      SIMULATION_BATCH_ID: '{{ taskrun.value }}'
+      PREDICTION_API_URL: '{{ inputs.prediction_api_url }}'
+      SIMULATION_PREDICTION_WORKERS: '{{ inputs.prediction_workers }}'
+    commands:
+    - docker exec -e SIMULATION_PREDICTION_WORKERS -e PREDICTION_API_URL -e SIMULATION_ID
+      -e SIMULATION_DISK_LIMIT -e KESTRA_EXECUTION_ID -e KESTRA_FLOW_ID -e KESTRA_TASK_ID
+      -e SIMULATION_BATCH_ID "$RUNTIME_CONTAINER" python -m simulacion.cli predict
+    retry:
+      type: exponential
+      interval: PT10S
+      maxInterval: PT1M
+      maxAttempt: 3
+  - id: persist_predictions
+    type: io.kestra.plugin.core.flow.Subflow
+    namespace: ssd_failure_prediction.pset4
+    flowId: predicciones_replay
+    wait: true
+    transmitFailed: true
+    inputs:
+      ingestion_container: '{{ inputs.runtime_container }}'
+  - id: evaluate_mature_targets
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    containerImage: docker:27-cli
+    env:
+      RUNTIME_CONTAINER: '{{ inputs.runtime_container }}'
+      SIMULATION_ID: '{{ inputs.simulation_id }}'
+      SIMULATION_DISK_LIMIT: '{{ inputs.disk_limit }}'
+      KESTRA_EXECUTION_ID: '{{ execution.id }}'
+      KESTRA_FLOW_ID: '{{ flow.id }}'
+      KESTRA_TASK_ID: evaluate_mature_targets
+      SIMULATION_BATCH_ID: '{{ taskrun.value }}'
+      PREDICTION_API_URL: '{{ inputs.prediction_api_url }}'
+    commands:
+    - docker exec -e PREDICTION_API_URL -e SIMULATION_ID -e SIMULATION_DISK_LIMIT
+      -e KESTRA_EXECUTION_ID -e KESTRA_FLOW_ID -e KESTRA_TASK_ID -e SIMULATION_BATCH_ID
+      "$RUNTIME_CONTAINER" python -m simulacion.cli evaluate
+    retry:
+      type: exponential
+      interval: PT10S
+      maxInterval: PT1M
+      maxAttempt: 3
+  - id: monitor_batch
+    type: io.kestra.plugin.core.flow.Subflow
+    namespace: ssd_failure_prediction.pset4
+    flowId: monitoreo
+    wait: true
+    transmitFailed: true
+    inputs:
+      simulation_id: '{{ inputs.simulation_id }}'
+      batch_id: '{{ taskrun.value }}'
+      runtime_container: '{{ inputs.runtime_container }}'
+- id: advance_beyond_horizon
+  type: io.kestra.plugin.scripts.shell.Commands
+  taskRunner:
+    type: io.kestra.plugin.scripts.runner.docker.Docker
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+  containerImage: docker:27-cli
+  env:
+    RUNTIME_CONTAINER: '{{ inputs.runtime_container }}'
+    SIMULATION_ID: '{{ inputs.simulation_id }}'
+    SIMULATION_DISK_LIMIT: '{{ inputs.disk_limit }}'
+    KESTRA_EXECUTION_ID: '{{ execution.id }}'
+    KESTRA_FLOW_ID: '{{ flow.id }}'
+    KESTRA_TASK_ID: advance_beyond_horizon
+    PREDICTION_API_URL: '{{ inputs.prediction_api_url }}'
+  commands:
+  - docker exec -e PREDICTION_API_URL -e SIMULATION_ID -e SIMULATION_DISK_LIMIT -e
+    KESTRA_EXECUTION_ID -e KESTRA_FLOW_ID -e KESTRA_TASK_ID "$RUNTIME_CONTAINER" python
+    -m simulacion.cli finish
+  - docker exec -e SIMULATION_ID -e KESTRA_EXECUTION_ID -e KESTRA_FLOW_ID -e KESTRA_TASK_ID "$RUNTIME_CONTAINER" python
+    -m monitoreo.cli all
+  retry:
+    type: exponential
+    interval: PT10S
+    maxInterval: PT1M
+    maxAttempt: 3
