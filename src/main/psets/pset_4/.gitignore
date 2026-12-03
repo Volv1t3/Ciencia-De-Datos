@@ -1,0 +1,37 @@
+# Entorno privado y estado local
+src/res/env/.env*
+!src/res/env/.env.example
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+src/res/data/**
+!src/res/data/**/
+!src/res/data/**/.gitkeep
+!src/res/data/**/README.md
+src/res/logs/**
+!src/res/logs/**/
+!src/res/logs/**/.gitkeep
+src/main/mlflow/*
+!src/main/mlflow/.gitkeep
+!src/main/mlflow/README.md
+src/main/dbt/**/target/
+src/main/dbt/**/dbt_packages/
+src/main/dbt/**/logs/
+
+# Runtime transaction journals: persisted on host, never versioned.
+src/res/operational/transactions/**
+!src/res/operational/transactions/**/
+!src/res/operational/transactions/**/.gitkeep
+
+# Local CI reports
+reports/
+
+src/res/operational/simulations/**
+!src/res/operational/simulations/**/
+!src/res/operational/simulations/**/.gitkeep
+
+src/res/operational/registry/**
+!src/res/operational/registry/**/
+!src/res/operational/registry/**/.gitkeep

@@ -1,0 +1,2104 @@
+{
+  "name": "pset3-dummy-prior",
+  "version": "baseline-bab0adc8",
+  "run_id": "bab0adc8e85941178b24ca9269306ce4",
+  "threshold": 0.5,
+  "signature": [
+    {
+      "type": "float",
+      "name": "DAYS_SINCE_FIRST_SEEN",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_1_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_1_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_1_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_1_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_5_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_5_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_5_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_5_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_9_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_9_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_9_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_9_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_12_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_12_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_12_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_12_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_170_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_170_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_170_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_170_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_171_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_171_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_171_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_171_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_172_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_172_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_172_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_172_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_173_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_173_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_173_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_173_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_174_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_174_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_174_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_174_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_180_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_180_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_180_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_180_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_183_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_183_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_183_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_183_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_184_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_184_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_184_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_184_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_187_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_187_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_187_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_187_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_188_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_188_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_188_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_188_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_194_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_194_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_194_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_194_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_195_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_195_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_195_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_195_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_196_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_196_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_196_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_196_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_197_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_197_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_197_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_197_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_198_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_198_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_198_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_198_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_199_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_199_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_199_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_199_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_MEAN_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_MEAN_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_MEAN_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_206_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_206_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_206_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_206_MEAN_SHIFT_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_211",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_211_MEAN_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_211_MEAN_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_211_MEAN_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_211_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_211_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_211_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_211_PREV_COUNT_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_211_PREV_COUNT_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_211_PREV_COUNT_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_211_MEAN_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_211_MEAN_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_211_MEAN_VALID_30D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_211_MEAN_SHIFT_7D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_211_MEAN_SHIFT_14D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_211_MEAN_SHIFT_30D",
+      "required": false
+    },
+    {
+      "type": "float",
+      "name": "R_211_MEAN_SHIFT_VALID_7D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_211_MEAN_SHIFT_VALID_14D",
+      "required": true
+    },
+    {
+      "type": "float",
+      "name": "R_211_MEAN_SHIFT_VALID_30D",
+      "required": true
+    }
+  ],
+  "threshold_source": "PSet3 DummyClassifier.predict default binary argmax, not a tuned champion threshold"
+}

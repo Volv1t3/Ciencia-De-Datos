@@ -1,0 +1,75 @@
+{
+  "bosque": {
+    "mejores_hiperparametros": {
+      "n_estimators": 331,
+      "max_depth": 6,
+      "subsample": 0.5390296138274847,
+      "colsample_bynode": 0.06257539737805302,
+      "min_child_weight": 35.4327439582121,
+      "reg_lambda": 11.007351643636587
+    },
+    "trial": 21,
+    "run_id_optimizado": "94c701b0979c4571af4090652eff8861",
+    "cv_por_defecto": 0.01203977562618347,
+    "std_por_defecto": 0.009692427592138599,
+    "cv_optimizado": 0.020276485487596235,
+    "std_optimizado": 0.017360796324454326,
+    "mejora": 0.008236709861412764,
+    "mejora_relativa": 0.6841248638803534,
+    "mejora_supera_std": false,
+    "mejora_supera_std_mayor": false,
+    "pliegues_que_mejoran": 4.0,
+    "train_optimizado": 0.09043942818039878,
+    "brecha_optimizado": 0.07016294269280254
+  },
+  "mlp": {
+    "mejores_hiperparametros": {
+      "arquitectura": "512-256",
+      "dropout": 0.08792931519158526,
+      "lr": 0.000256557034746652,
+      "weight_decay": 8.784597669840013e-06,
+      "max_epochs": 8,
+      "batch_size": 16384,
+      "pos_weight": 7.3042228272760825
+    },
+    "trial": 18,
+    "run_id_optimizado": "09b36ca9b33d42c78d5411a81c7decd4",
+    "cv_por_defecto": 0.010929809840163758,
+    "std_por_defecto": 0.006187683897573494,
+    "cv_optimizado": 0.015175938702187633,
+    "std_optimizado": 0.012856356203849206,
+    "mejora": 0.004246128862023874,
+    "mejora_relativa": 0.38849064385554355,
+    "mejora_supera_std": false,
+    "mejora_supera_std_mayor": false,
+    "pliegues_que_mejoran": 3.0,
+    "train_optimizado": 0.1830622723227483,
+    "brecha_optimizado": 0.16788633362056066
+  },
+  "xgboost": {
+    "mejores_hiperparametros": {
+      "n_estimators": 247,
+      "learning_rate": 0.01003162367652223,
+      "max_depth": 3,
+      "min_child_weight": 19.927902775281012,
+      "subsample": 0.6102772814843233,
+      "colsample_bytree": 0.6565427452211394,
+      "reg_lambda": 0.12094490477465647,
+      "reg_alpha": 8.418841767904254,
+      "gamma": 3.099354473124923
+    },
+    "trial": 42,
+    "run_id_optimizado": "01d872ac943c4a82803021a442e6a852",
+    "cv_por_defecto": 0.009861373416357603,
+    "std_por_defecto": 0.004527462978060426,
+    "cv_optimizado": 0.020527451659881665,
+    "std_optimizado": 0.019181570445262218,
+    "mejora": 0.010666078243524063,
+    "mejora_relativa": 1.0816016991945212,
+    "mejora_supera_std": true,
+    "mejora_supera_std_mayor": false,
+    "pliegues_que_mejoran": 4.0,
+    "train_optimizado": 0.07045589201979646,
+    "brecha_optimizado": 0.0499284403599148
+  }
+}

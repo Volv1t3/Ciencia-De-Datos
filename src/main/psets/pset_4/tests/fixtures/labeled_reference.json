@@ -1,0 +1,25 @@
+{
+  "source_table": "S_CDATOS_PSET2.S_CDATOS_PSET2_OBT.OBT_MC1_RN",
+  "snowflake_query_id": "01c8ce71-0004-efab-0000-7599002bf216",
+  "sql_sha256": "0d15e00555b71489ad5333469e26cd818fd5d5df6732e097080b7d03dcd4b9e6",
+  "dataset_sha256": "657a3b8478cf8335fe10cda04eae144ee5168503ffc4b65dca0582d231d9957f",
+  "source_run_id": "ee39486d8f394a31898a059488f704eb",
+  "model_version": "5",
+  "metric": "pr_auc_evento",
+  "value": 0.20944940476190477,
+  "atol": 1e-06,
+  "rtol": 1e-06,
+  "rows": 662,
+  "ssd_count": 32,
+  "events": 16,
+  "window": [
+    "2019-11-01",
+    "2019-11-30"
+  ],
+  "selection": "16 disks per HAS_EVENT stratum ordered by SHA256(SSD_KEY); all labeled November rows",
+  "scope": "Regression fixture, enriched by event stratum; not population performance or the full test metric",
+  "metric_implementation": "PSet3 pipeline.curva_evento, 400 thresholds, 30-day episodes, success 7-30 days",
+  "validation_run_id": "492480fdb2dd4d9fb020aef30cb434d0",
+  "validation_experiment": "ssd-failure-mc1-fixtures",
+  "mlflow_metric": "fixture_pr_auc_evento"
+}

@@ -1,0 +1,16 @@
+#? Ignoramos cualquier archivo con extension .env
+*.*.env
+*.env
+
+#? Ignoramos cualquier dataset en data raw
+*.*.zip
+/src/main/psets/pset_2/src/res/data/raw/*.zip
+
+
+
+*.pem
+*.p8
+*.key
+__pycache__/
+*.pyc
+.DS_Store

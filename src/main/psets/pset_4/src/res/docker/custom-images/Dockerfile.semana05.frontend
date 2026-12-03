@@ -1,0 +1,21 @@
+FROM node:20-bookworm-slim AS build
+
+ARG DBT_UI_REPOSITORY=https://github.com/EricLamphere/dbt-ui.git
+ARG DBT_UI_COMMIT=8697ee3f287a40605accb7e57ca6a1d2e4a9f976
+
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends ca-certificates git \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN git clone "${DBT_UI_REPOSITORY}" /opt/dbt-ui \
+    && git -C /opt/dbt-ui checkout --detach "${DBT_UI_COMMIT}"
+
+WORKDIR /opt/dbt-ui/frontend
+RUN npm ci && npm run build
+
+FROM nginx:1.27-alpine
+
+COPY dbt-ui.nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /opt/dbt-ui/frontend/dist /usr/share/nginx/html
+
+EXPOSE 8080

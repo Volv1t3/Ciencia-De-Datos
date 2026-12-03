@@ -1,0 +1,10 @@
+snowflake-connector-python==3.18.0
+# Production simulation evaluates the unchanged PSet 3 event metric.
+numpy==2.2.6
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.15.2
+numba==0.61.2
+PyYAML==6.0.3
+prometheus-client==0.26.0
+pyarrow==19.0.1

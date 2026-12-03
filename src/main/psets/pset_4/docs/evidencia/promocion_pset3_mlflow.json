@@ -1,0 +1,261 @@
+{
+  "checked_at_utc": "2026-12-02T19:47:49.150323+00:00",
+  "tracking_uri": "http://127.0.0.1:5050",
+  "model_name": "ssd-failure-modelo",
+  "models": {
+    "champion": {
+      "version": "5",
+      "final_run": {
+        "run_id": "ee39486d8f394a31898a059488f704eb",
+        "experiment_id": "2",
+        "name": "final_champion_xgboost",
+        "phase": "final",
+        "family": "xgboost",
+        "metrics": {
+          "cv_pr_auc_evento_media": 0.020527451659881665,
+          "cv_pr_auc_evento_std": 0.019181570445262218,
+          "inferencia_s_por_millon": 4.201903824140421,
+          "k_equilibrio_vs_regla": 9.0,
+          "presupuesto_alertas_por_1000": 2.5457677834526917,
+          "segundos_entrenamiento": 362.00131852086633,
+          "tau_operacion": 0.8350576162338257,
+          "test_alertas_por_1000": 2.4904707834008013,
+          "test_f05_evento": 0.08728179551122195,
+          "test_pr_auc_evento": 0.01937829472098547,
+          "test_precision_evento": 0.11864406779661017,
+          "test_recall_evento": 0.04242424242424243
+        },
+        "params": {
+          "datos_sha256": "c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c",
+          "entrenamiento": "2018-01-03 a 2019-09-30",
+          "prueba": "2019-11-01 a 2019-11-30",
+          "frac_sanos_train": "0.15",
+          "origen": "xgboost_optimizado"
+        },
+        "artifacts": [],
+        "logged_model_ids": [
+          "m-60010a2a564c40dcadda7be1f4aab00c"
+        ],
+        "logged_model_artifact_roots": {
+          "m-60010a2a564c40dcadda7be1f4aab00c": [
+            "MLmodel",
+            "code",
+            "conda.yaml",
+            "environment_variables.txt",
+            "input_example.json",
+            "model.pkl",
+            "python_env.yaml",
+            "requirements.txt",
+            "serving_input_example.json"
+          ]
+        }
+      },
+      "cv_run": {
+        "run_id": "01d872ac943c4a82803021a442e6a852",
+        "experiment_id": "2",
+        "name": "xgboost_optimizado",
+        "phase": "tuning",
+        "family": "xgboost",
+        "metrics": {
+          "brecha_train_cv": 0.0499284403599148,
+          "cv_ap_fila_media": 0.028181428514857637,
+          "cv_pr_auc_evento_media": 0.020527451659881665,
+          "cv_pr_auc_evento_pliegue0": 0.005328788174492157,
+          "cv_pr_auc_evento_pliegue1": 0.04862235119511424,
+          "cv_pr_auc_evento_pliegue2": 0.013680127875913927,
+          "cv_pr_auc_evento_pliegue3": 0.014478539394006347,
+          "cv_pr_auc_evento_std": 0.019181570445262218,
+          "segundos_entrenamiento": 1595.077173665166,
+          "train_pr_auc_evento": 0.07045589201979646
+        },
+        "params": {
+          "cv": "EmbargoTimeSeriesSplit(n_splits=4, meses_validacion=2, embargo_dias=30)",
+          "metrica_seleccion": "pr_auc_evento (episodios de 30 dias, acierto 7-30 d)",
+          "datos_sha256": "c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c",
+          "frac_sanos_train": "0.15"
+        },
+        "artifacts": [],
+        "logged_model_ids": [
+          "m-341839e7edcb42718c44f1a4eaaa1838"
+        ],
+        "logged_model_artifact_roots": {
+          "m-341839e7edcb42718c44f1a4eaaa1838": [
+            "MLmodel",
+            "code",
+            "conda.yaml",
+            "input_example.json",
+            "model.pkl",
+            "python_env.yaml",
+            "requirements.txt",
+            "serving_input_example.json"
+          ]
+        }
+      }
+    },
+    "challenger": {
+      "version": "6",
+      "final_run": {
+        "run_id": "b69b085d65324ddb8a6b11aa65e7c5e8",
+        "experiment_id": "2",
+        "name": "final_challenger_bosque",
+        "phase": "final",
+        "family": "bosque",
+        "metrics": {
+          "cv_pr_auc_evento_media": 0.020276485487596235,
+          "cv_pr_auc_evento_std": 0.017360796324454326,
+          "inferencia_s_por_millon": 4.030075270607774,
+          "k_equilibrio_vs_regla": 9.0,
+          "presupuesto_alertas_por_1000": 3.9396044431711337,
+          "segundos_entrenamiento": 393.23321070801467,
+          "tau_operacion": 0.7778916954994202,
+          "test_alertas_por_1000": 3.9186221083453288,
+          "test_f05_evento": 0.043505282784338094,
+          "test_pr_auc_evento": 0.010644163292223395,
+          "test_precision_evento": 0.05026929982046679,
+          "test_recall_evento": 0.028282828282828285
+        },
+        "params": {
+          "datos_sha256": "c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c",
+          "entrenamiento": "2018-01-03 a 2019-09-30",
+          "prueba": "2019-11-01 a 2019-11-30",
+          "frac_sanos_train": "0.15",
+          "origen": "bosque_optimizado"
+        },
+        "artifacts": [],
+        "logged_model_ids": [
+          "m-be2be2269a634662a1163d5db7645a95"
+        ],
+        "logged_model_artifact_roots": {
+          "m-be2be2269a634662a1163d5db7645a95": [
+            "MLmodel",
+            "code",
+            "conda.yaml",
+            "input_example.json",
+            "model.pkl",
+            "python_env.yaml",
+            "requirements.txt",
+            "serving_input_example.json"
+          ]
+        }
+      },
+      "cv_run": {
+        "run_id": "94c701b0979c4571af4090652eff8861",
+        "experiment_id": "2",
+        "name": "bosque_optimizado",
+        "phase": "tuning",
+        "family": "bosque",
+        "metrics": {
+          "brecha_train_cv": 0.07016294269280254,
+          "cv_ap_fila_media": 0.027996501398389086,
+          "cv_pr_auc_evento_media": 0.020276485487596235,
+          "cv_pr_auc_evento_pliegue0": 0.0027578102102640513,
+          "cv_pr_auc_evento_pliegue1": 0.04425567550953921,
+          "cv_pr_auc_evento_pliegue2": 0.016204478718547792,
+          "cv_pr_auc_evento_pliegue3": 0.017887977512033883,
+          "cv_pr_auc_evento_std": 0.017360796324454326,
+          "segundos_entrenamiento": 1821.917980358936,
+          "train_pr_auc_evento": 0.09043942818039878
+        },
+        "params": {
+          "cv": "EmbargoTimeSeriesSplit(n_splits=4, meses_validacion=2, embargo_dias=30)",
+          "metrica_seleccion": "pr_auc_evento (episodios de 30 dias, acierto 7-30 d)",
+          "datos_sha256": "c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c",
+          "frac_sanos_train": "0.15"
+        },
+        "artifacts": [],
+        "logged_model_ids": [
+          "m-cfc3381f7c3947a9b26ace08a3a94ab1"
+        ],
+        "logged_model_artifact_roots": {
+          "m-cfc3381f7c3947a9b26ace08a3a94ab1": [
+            "MLmodel",
+            "code",
+            "conda.yaml",
+            "environment_variables.txt",
+            "input_example.json",
+            "model.pkl",
+            "python_env.yaml",
+            "requirements.txt",
+            "serving_input_example.json"
+          ]
+        }
+      }
+    }
+  },
+  "experiment_scan": {
+    "experiment_ids": [
+      "2"
+    ],
+    "active_run_count": 192,
+    "metric_keys": [
+      "ap_fila_muestra",
+      "brecha_train_cv",
+      "costo_usd",
+      "cv_ap_fila_media",
+      "cv_pr_auc_evento_acumulado_pliegue0",
+      "cv_pr_auc_evento_acumulado_pliegue1",
+      "cv_pr_auc_evento_media",
+      "cv_pr_auc_evento_pliegue0",
+      "cv_pr_auc_evento_pliegue1",
+      "cv_pr_auc_evento_pliegue2",
+      "cv_pr_auc_evento_pliegue3",
+      "cv_pr_auc_evento_std",
+      "inferencia_s_por_millon",
+      "k_equilibrio_vs_regla",
+      "llamadas_api",
+      "mejor_cv_pr_auc_evento",
+      "presupuesto_alertas_por_1000",
+      "respuestas_validas",
+      "roc_auc_muestra",
+      "segundos_api",
+      "segundos_entrenamiento",
+      "tau_operacion",
+      "test_alertas_por_1000",
+      "test_f05_evento",
+      "test_pr_auc_evento",
+      "test_precision_evento",
+      "test_recall_evento",
+      "tokens_entrada",
+      "tokens_razonamiento",
+      "tokens_salida",
+      "train_pr_auc_evento",
+      "trials_completos",
+      "trials_podados"
+    ],
+    "business_related_metric_keys": [
+      "costo_usd",
+      "k_equilibrio_vs_regla"
+    ],
+    "runs_with_fold_pr_auc": 140,
+    "cost_named_runs": [
+      {
+        "run_id": "f1046c4e86d4440fbbcc64c5ae515ed0",
+        "name": "llm_gemini",
+        "family": "llm",
+        "phase": "candidato",
+        "cost_metrics": {
+          "costo_usd": 0.0
+        }
+      },
+      {
+        "run_id": "f50e295f72a643669a14bf2e019e5fd7",
+        "name": "llm_gemini",
+        "family": "llm",
+        "phase": "candidato",
+        "cost_metrics": {
+          "costo_usd": 0.0
+        }
+      },
+      {
+        "run_id": "b5739bf16c2e49a8ad776f0b1ec6e957",
+        "name": "llm_gemini",
+        "family": "llm",
+        "phase": "candidato",
+        "cost_metrics": {
+          "costo_usd": 0.0
+        }
+      }
+    ],
+    "business_cost_per_fold_metric_keys": []
+  }
+}

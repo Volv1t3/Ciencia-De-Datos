@@ -1,0 +1,39 @@
+id: monitoreo
+namespace: ssd_failure_prediction.pset4
+inputs:
+- id: simulation_id
+  type: STRING
+- id: batch_id
+  type: INT
+- id: runtime_container
+  type: STRING
+  defaults: pset_4-transactions-ingestion-1
+- id: prediction_api_url
+  type: STRING
+  defaults: http://api:8000
+tasks:
+- id: monitor_batch
+  type: io.kestra.plugin.scripts.shell.Commands
+  taskRunner:
+    type: io.kestra.plugin.scripts.runner.docker.Docker
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+  containerImage: docker:27-cli
+  env:
+    RUNTIME_CONTAINER: '{{ inputs.runtime_container }}'
+    SIMULATION_ID: '{{ inputs.simulation_id }}'
+    KESTRA_EXECUTION_ID: '{{ execution.id }}'
+    KESTRA_FLOW_ID: '{{ flow.id }}'
+    KESTRA_TASK_ID: monitor_batch
+    PREDICTION_API_URL: '{{ inputs.prediction_api_url }}'
+    SIMULATION_BATCH_ID: '{{ inputs.batch_id }}'
+  commands:
+  - docker exec -e SIMULATION_ID -e SIMULATION_BATCH_ID -e KESTRA_EXECUTION_ID -e KESTRA_FLOW_ID -e KESTRA_TASK_ID "$RUNTIME_CONTAINER"
+    python -m monitoreo.cli batch
+  retry:
+    type: exponential
+    interval: PT10S
+    maxInterval: PT1M
+    maxAttempt: 3
+concurrency:
+  limit: 1

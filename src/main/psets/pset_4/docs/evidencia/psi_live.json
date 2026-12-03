@@ -1,0 +1,190 @@
+{
+  "simulation_id": "nov2019_2048ssd_20261202",
+  "calibration_status": "partially_validated",
+  "calibrated_features": [
+    "DAYS_SINCE_FIRST_SEEN"
+  ],
+  "uncalibrated_features": 418,
+  "kestra_batch5_execution": "51Nr78fK2jc4Itr8rOeZtF",
+  "kestra_batch5_state": "SUCCESS",
+  "all_snapshots_refreshed": true,
+  "model_inputs_unchanged": true,
+  "monitoring_scrape_up": true,
+  "dashboard_panels": 21,
+  "visual_render_checked": false,
+  "summary": [
+    {
+      "scenario": "clean",
+      "batch_id": 1,
+      "raw_age_psi": 2.932289842549699,
+      "decision_age_psi": 0.061301240598156455,
+      "high": 31,
+      "warnings": 55,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "drift",
+      "batch_id": 1,
+      "raw_age_psi": 2.932289842549699,
+      "decision_age_psi": 0.061301240598156455,
+      "high": 31,
+      "warnings": 55,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "clean",
+      "batch_id": 2,
+      "raw_age_psi": 2.8613396486818656,
+      "decision_age_psi": 0.0642539899991742,
+      "high": 29,
+      "warnings": 39,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "drift",
+      "batch_id": 2,
+      "raw_age_psi": 2.8613396486818656,
+      "decision_age_psi": 0.0642539899991742,
+      "high": 29,
+      "warnings": 39,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "clean",
+      "batch_id": 3,
+      "raw_age_psi": 2.873394199203337,
+      "decision_age_psi": 0.06409432922171752,
+      "high": 74,
+      "warnings": 51,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "drift",
+      "batch_id": 3,
+      "raw_age_psi": 2.873394199203337,
+      "decision_age_psi": 0.06409432922171752,
+      "high": 74,
+      "warnings": 51,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "clean",
+      "batch_id": 4,
+      "raw_age_psi": 2.923615885786435,
+      "decision_age_psi": 0.06170108728164627,
+      "high": 95,
+      "warnings": 17,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "drift",
+      "batch_id": 4,
+      "raw_age_psi": 2.923615885786435,
+      "decision_age_psi": 0.06170108728164627,
+      "high": 95,
+      "warnings": 17,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "clean",
+      "batch_id": 5,
+      "raw_age_psi": 2.972104502487221,
+      "decision_age_psi": 0.06343177496486817,
+      "high": 74,
+      "warnings": 14,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "drift",
+      "batch_id": 5,
+      "raw_age_psi": 6.8265428432113575,
+      "decision_age_psi": 0.6848448607911669,
+      "high": 75,
+      "warnings": 14,
+      "age_alerts": 1,
+      "notifications": 0
+    },
+    {
+      "scenario": "clean",
+      "batch_id": 6,
+      "raw_age_psi": 2.9877243303335295,
+      "decision_age_psi": 0.06398796254976422,
+      "high": 95,
+      "warnings": 16,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "drift",
+      "batch_id": 6,
+      "raw_age_psi": 2.9877243303335295,
+      "decision_age_psi": 0.06398796254976422,
+      "high": 95,
+      "warnings": 16,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "clean",
+      "batch_id": 7,
+      "raw_age_psi": 3.0099057077175955,
+      "decision_age_psi": 0.06051455652400837,
+      "high": 95,
+      "warnings": 14,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "drift",
+      "batch_id": 7,
+      "raw_age_psi": 3.0099057077175955,
+      "decision_age_psi": 0.06051455652400837,
+      "high": 95,
+      "warnings": 14,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "clean",
+      "batch_id": 8,
+      "raw_age_psi": 2.9989603659658166,
+      "decision_age_psi": 0.06376600542385702,
+      "high": 56,
+      "warnings": 10,
+      "age_alerts": 0,
+      "notifications": 0
+    },
+    {
+      "scenario": "drift",
+      "batch_id": 8,
+      "raw_age_psi": 2.9989603659658166,
+      "decision_age_psi": 0.06376600542385702,
+      "high": 56,
+      "warnings": 10,
+      "age_alerts": 0,
+      "notifications": 0
+    }
+  ],
+  "full_selectivity_requirement_satisfied": false,
+  "tests": {
+    "host": 94,
+    "offline_python312": 94
+  },
+  "second_refresh_duplicate_notifications": 0,
+  "eligible_psi_candidates": [
+    {
+      "scenario": "drift",
+      "batch_id": 5,
+      "feature": "DAYS_SINCE_FIRST_SEEN"
+    }
+  ]
+}

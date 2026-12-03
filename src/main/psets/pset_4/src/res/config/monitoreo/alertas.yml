@@ -1,0 +1,14 @@
+notification_policy: never_renotify
+# Per-feature defaults until a validated psi_calibration.json is installed.
+psi_warning: 0.10
+psi_alert: 0.25
+min_batch_rows: 100
+min_reference_rows: 500
+cv_std_multiplier: 2.0
+min_events: 20
+receiver: equipo_datos_modelo
+severity: alta
+window: un_lote
+# PSI is the decision metric. KS/chi-square are supporting diagnostics only.
+# Warnings are low severity and do not request retraining.
+# Conventional floors, not a calibrated false-positive guarantee.

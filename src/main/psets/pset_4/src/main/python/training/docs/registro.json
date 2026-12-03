@@ -1,0 +1,14 @@
+{
+  "modelo": "ssd-failure-modelo",
+  "champion": {
+    "run_id": "ee39486d8f394a31898a059488f704eb",
+    "version": "5",
+    "test_pr_auc_evento": 0.01937829472098547
+  },
+  "challenger": {
+    "run_id": "b69b085d65324ddb8a6b11aa65e7c5e8",
+    "version": "6",
+    "test_pr_auc_evento": 0.010644163292223395
+  },
+  "dataset_sha256": "c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c"
+}

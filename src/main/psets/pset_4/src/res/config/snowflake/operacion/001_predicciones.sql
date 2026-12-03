@@ -1,0 +1,16 @@
+-- Provision explicitly with a role authorized to create the operations database/schema.
+CREATE DATABASE IF NOT EXISTS S_CDATOS_PSET4;
+CREATE SCHEMA IF NOT EXISTS S_CDATOS_PSET4.S_CDATOS_OPERACIONES;
+CREATE TABLE IF NOT EXISTS S_CDATOS_PSET4.S_CDATOS_OPERACIONES.PREDICCIONES (
+    IDEMPOTENCY_KEY VARCHAR(64) NOT NULL,
+    ID_PREDICCION VARCHAR(36) NOT NULL,
+    TIMESTAMP_UTC TIMESTAMP_TZ NOT NULL,
+    ENTRADAS VARIANT NOT NULL,
+    SALIDA VARIANT NOT NULL,
+    VERSION_MODELO VARCHAR NOT NULL,
+    RUN_ID VARCHAR NOT NULL,
+    LATENCIA_MS FLOAT NOT NULL,
+    FALLBACK BOOLEAN NOT NULL
+);
+-- Standard Snowflake UNIQUE/PK constraints do not serialize concurrent MERGEs.
+-- All Kestra ingestion/replay writers must share the outbox filesystem lock; one deployment.

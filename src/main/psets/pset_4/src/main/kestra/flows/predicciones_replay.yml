@@ -1,0 +1,53 @@
+id: predicciones_replay
+namespace: ssd_failure_prediction.pset4
+description: Provision operations tables, then consume durable API transactions in a dedicated ingestion runtime.
+concurrency:
+  limit: 1
+inputs:
+  - id: ingestion_container
+    type: STRING
+    defaults: pset_4-transactions-ingestion-1
+tasks:
+  - id: ensure_tables
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+    containerImage: docker:27-cli
+    env:
+      INGESTION_CONTAINER: "{{ inputs.ingestion_container }}"
+      KESTRA_EXECUTION_ID: "{{ execution.id }}"
+      KESTRA_FLOW_ID: "{{ flow.id }}"
+      KESTRA_TASK_ID: ensure_tables
+    commands:
+      - docker exec -e KESTRA_EXECUTION_ID -e KESTRA_FLOW_ID -e KESTRA_TASK_ID "$INGESTION_CONTAINER" python -m kestra_ingestion.cli provision
+    retry:
+      type: exponential
+      interval: PT10S
+      maxInterval: PT1M
+      maxAttempt: 3
+  - id: ingest_transactions
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+    containerImage: docker:27-cli
+    env:
+      INGESTION_CONTAINER: "{{ inputs.ingestion_container }}"
+      KESTRA_EXECUTION_ID: "{{ execution.id }}"
+      KESTRA_FLOW_ID: "{{ flow.id }}"
+      KESTRA_TASK_ID: ingest_transactions
+    commands:
+      - docker exec -e KESTRA_EXECUTION_ID -e KESTRA_FLOW_ID -e KESTRA_TASK_ID "$INGESTION_CONTAINER" python -m kestra_ingestion.cli ingest
+    retry:
+      type: exponential
+      interval: PT10S
+      maxInterval: PT1M
+      maxAttempt: 3
+triggers:
+  - id: periodic
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "*/5 * * * *"
+    timezone: America/Guayaquil
