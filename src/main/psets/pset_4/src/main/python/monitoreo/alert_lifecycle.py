@@ -13,7 +13,7 @@ from operational.json import canonical_json
 from operational.filesystem import sync_directory
 
 FIELDS=('metric','feature','value','threshold','window','severity','receiver','action','level','raw_train_psi','warning_threshold','alert_threshold',
-        'threshold_source','feature_group','retraining_candidate')
+        'threshold_source','feature_group','retraining_candidate','alert_type')
 
 
 def alert_id(scope: dict, alert: dict) -> str:
