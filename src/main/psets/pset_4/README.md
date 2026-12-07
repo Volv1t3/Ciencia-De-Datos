@@ -5,9 +5,9 @@ FastAPI carga `models:/ssd-failure-modelo@champion` desde el registro H200, con 
 En Docker Desktop, el túnel del host `127.0.0.1:5050` se alcanza por `http://host.docker.internal:5050`.
 El MLflow local es opcional (`--profile local-mlflow`).
 
-La suite actual tiene **94 pruebas**, con fixtures de modelo para CI sin MLflow ni Snowflake.
+CI usa fixtures versionados y un registro MLflow SQLite temporal. Las pruebas se ejecutan sin servicios externos.
 La simulación ejecutada contiene ocho lotes de noviembre y dos escenarios pareados. El monitoreo tiene 21 paneles,
-alertas idempotentes y calibración validada solo para edad. El entrenamiento real de §7, CD, análisis finales y entregables siguen pendientes.
+alertas idempotentes y calibración validada solo para edad. El ciclo de reentrenamiento, la retirada y el análisis de negocio tienen pruebas offline. La ejecución en vivo y los entregables finales siguen en el inventario de pendientes.
 Consultar primero [los pendientes del PDF](docs/05_pendientes.md), [la matriz completa](docs/01_requisitos.md)
 y [la calibración PSI](docs/evidencia/calibracion_psi.md).
 
@@ -32,7 +32,7 @@ pset_4/
 │   │   ├── grafana/dashboards/
 │   │   ├── prometheus/                # futuras reglas de sistema
 │   │   ├── mlflow/                    # estado local privado, como en PSet 2
-│   │   ├── notebooks/                 # simulación 06 y análisis de monitoreo 07
+│   │   ├── notebooks/                 # simulación 06, monitoreo 07 y negocio 08
 │   │   └── github/workflows/          # guía del workflow activo en raíz Git
 │   └── res/
 │       ├── config/                    # api, dbt, kestra, spark, snowflake, grafana, prometheus
@@ -72,6 +72,7 @@ No ejecuta ingestas, entrenamiento, importación de flujos, bootstrap Snowflake 
 | dbt UI | 5174 | proyecto heredado de PSet 2 |
 | Spark/Jupyter | 4050 / 4051 | jobs y librerías PSet 2; notebooks EDA no duplicados |
 | MLflow local opcional | 5051 | servidor **3.1.1**, estado separado del registro H200 |
+| Retraining worker | — | Coordinación de Kestra con H200 por SSH o entrenamiento CPU local |
 | Postgres Kestra | 5434 | estado del orquestador |
 
 Todos los puertos se publican en loopback. La plantilla conserva Snowflake, dbt, Spark y secretos Kestra de PSet 2,
@@ -91,13 +92,24 @@ Los paths de los volúmenes mantienen el estilo PSet 2. No ejecutar `down -v` si
 7. **API:** verificar carga por alias, `/modelo`, firma y predicciones. La API publica JSONL durable y Kestra ingiere Snowflake. Contrato, fallback y CI offline están implementados.
 8. **Simulación:** ejecutar `produccion_lotes.yml`, ocho lotes no vacíos y reloj simulado de 30 días. Notebook de deriva ejecutado y guía en [simulación de producción](docs/evidencia/simulacion_produccion.md).
 9. **Monitoreo:** ejecutar `monitoreo.yml` después de cada lote y refrescar al madurar. Snowflake conserva MONITOREO y Grafana muestra métricas y eventos. La calibración PSI global y la referencia conceptual comparable siguen pendientes.
-10. **Reentrenamiento:** implementar calendario y trigger por desempeño, evaluación separada y aprobación humana antes de promoción.
+10. **Reentrenamiento:** preparar el H200 propio con el snapshot PSet 3, lanzar el flujo por desempeño o calendario y decidir en la pausa. Las instrucciones incluyen un ejecutor CPU local, comprobación CUDA→CPU y exportaciones. [Runbook de reentrenamiento](docs/evidencia/reentrenamiento.md).
 11. **Entrega:** CI/CD, exportaciones, correcciones, memo, presentación y video; checklist en `docs/04_entrega.md`.
 
-Registro, API, simulación ampliada y base de monitoreo tienen implementación y evidencia en sus documentos específicos. Ver `docs/evidencia/promocion_y_rollback.md` para el gate económico y rollback live, y `docs/evidencia/ventanas_cv_comparables.md` para el replay de 2048 SSD. La calibración de alertas y el reentrenamiento conservan trabajo pendiente. Los pasos heredados no se reejecutaron durante esta organización.
+Registro, API, simulación ampliada y base de monitoreo tienen implementación y evidencia en sus documentos específicos. Ver `docs/evidencia/promocion_y_rollback.md` para el gate económico y rollback live, y `docs/evidencia/ventanas_cv_comparables.md` para el replay de 2048 SSD. La calibración de alertas y la demostración del ciclo H200 conservan trabajo pendiente. Los pasos heredados no se reejecutaron durante esta organización.
 Los notebooks históricos usan `../docs` y `from src import ...`; mantener su directorio de ejecución.
 Los scripts de colas H200 conservan rutas de `pset_3` y no son lanzadores de PSet 4: requieren adaptación antes de usarlos aquí.
 Los Dockerfiles GPU se conservan como referencia; no se arranca un entrenador H200 en la máquina local.
+
+## Publicación de la API
+
+GitHub Actions publica en GHCR la imagen de la API del SHA exacto que pasó `PSET 4 CI`, para pushes a la rama por defecto. El workflow reconoce `master` y `main`. Para consumir la imagen, fijar `API_IMAGE=ghcr.io/<owner>/<repo>:<sha-completo>` en `src/res/env/.env` y ejecutar:
+
+```bash
+docker compose --env-file src/res/env/.env pull api
+docker compose --env-file src/res/env/.env up -d --no-build api
+```
+
+La compilación local se conserva con `API_IMAGE=pset4-api:local` y `up -d --build api`. El código se publica después de CI porque reproduce el contrato con artefactos fijos. La versión del modelo cambia mediante Registry tras una comparación económica en datos maduros y el dictamen de una persona. [Resultado de negocio y supervisión](docs/evidencia/etica_y_negocio.md).
 
 ## Validación y desarrollo
 

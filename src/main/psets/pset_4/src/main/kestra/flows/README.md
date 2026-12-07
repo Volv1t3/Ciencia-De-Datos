@@ -86,3 +86,7 @@ register or update a flow in Kestra.
 For environment setup, ports, secrets, and Snowflake bootstrap requirements,
 return to the [project README](../../../../README.md). After Bronze is populated,
 continue with the [dbt project](../../dbt/ssd_failure_prediction/README.md).
+
+## PSet 4
+
+La [guía de flujos del PSet 4](README.pset4.md) describe simulación, monitoreo y reentrenamiento.

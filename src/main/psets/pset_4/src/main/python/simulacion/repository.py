@@ -64,11 +64,20 @@ class Repository:
             with connection.cursor() as c:
                 c.execute(f"UPDATE {self.namespace}.SIMULACION_LOTES SET STATUS='awaiting_labels' WHERE SIMULATION_ID=%s AND BATCH_ID=%s AND STATUS='planned'",(simulation_id,batch_id))
 
-    def labeled_prefix(self, manifest, batch, scenario, as_of):
+    def labeled_prefix(self, manifest, batch, scenario, as_of, *, audit_features=False):
         from datetime import date
         if as_of < date.fromisoformat(batch['available_on']):
             raise ValueError('Target horizon has not elapsed')
         import pandas as pd
+
+        feature_columns = feature_join = ''
+        if audit_features:
+            feature_columns = """, TRY_TO_DOUBLE(f.INPUTS:DAYS_SINCE_FIRST_SEEN::VARCHAR) AS AGE_ORIGINAL,
+                TRY_TO_DOUBLE(f.INPUTS:R_198::VARCHAR) AS R_198,
+                COALESCE(ARRAY_CONTAINS('R_198'::VARIANT, OBJECT_KEYS(f.INPUTS)), FALSE) AS R_198_PRESENT"""
+            feature_join = f"""LEFT JOIN {self.namespace}.SIMULACION_FEATURES f
+                ON f.SIMULATION_ID=p.SIMULATION_ID AND p.SSD_KEY=f.SSD_KEY
+                AND p.OBSERVATION_DATE=f.OBSERVATION_DATE"""
         with connect() as connection:
             with connection.cursor() as c:
                 c.execute(f"""WITH predictions AS (
@@ -77,9 +86,10 @@ class Repository:
                  QUALIFY ROW_NUMBER() OVER (PARTITION BY SSD_KEY,OBSERVATION_DATE ORDER BY TIMESTAMP_UTC,ID_PREDICCION)=1
                 ) SELECT p.SSD_KEY,p.OBSERVATION_DATE,p.BATCH_ID,p.PROBABILIDAD,
                   p.VERSION_MODELO,p.RUN_ID,p.UMBRAL,o.TARGET_30D::FLOAT TARGET_30D,
-                  o.DAYS_TO_FAILURE::FLOAT DAYS_TO_FAILURE
+                  o.DAYS_TO_FAILURE::FLOAT DAYS_TO_FAILURE {feature_columns}
                  FROM predictions p JOIN {self.source} o
                    ON o.SSD_KEY=p.SSD_KEY AND o.OBSERVATION_DATE=p.OBSERVATION_DATE
+                 {feature_join}
                  ORDER BY p.OBSERVATION_DATE,p.SSD_KEY""",(manifest['simulation_id'],scenario,batch['batch_id']))
                 return pd.DataFrame(c.fetchall(),columns=[x[0] for x in c.description])
 

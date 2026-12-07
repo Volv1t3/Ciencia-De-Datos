@@ -1,0 +1,6 @@
+version: 1
+k: 20
+consecutive_batches: 2
+min_events: 20
+calendar_every_batches: 8
+embargo_days: 30

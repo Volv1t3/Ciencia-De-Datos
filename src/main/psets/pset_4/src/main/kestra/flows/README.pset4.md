@@ -1,7 +1,10 @@
 # Flujos PSet 4
 
-`bronze_ingestion.yml` y `prepare_bronze.py` se heredan de PSet 2. Importar el YAML desde la UI de Kestra; montar el directorio no lo registra automaticamente.
+Importar los YAML en Kestra. El montaje del directorio por sí solo no registra flujos. `bronze_ingestion.yml` y `prepare_bronze.py` se heredan de PSet 2.
 
-Los tres `.yml.example` reservan los nombres exigidos. Son plantillas deshabilitadas, incompletas y NO importables como implementaciones. Convertir a `.yml` solo al conectar las tareas Python reales y validarlas. `reentrenamiento` necesita tanto calendario como disparo por desempeño y una pausa de aprobación antes de mover `champion`.
+- `predicciones_replay.yml` persiste transacciones en Snowflake con el worker de ingesta.
+- `produccion_lotes.yml` congela el contrato, puntúa ocho lotes, madura etiquetas y llama `monitoreo.yml`. Pasar el nombre del contenedor de ingesta que muestra Compose.
+- `monitoreo.yml` persiste las métricas por lote y alimenta el diario de alertas.
+- `reentrenamiento.yml` revisa tras éxito de producción, los domingos a las 03:00 en Guayaquil y bajo demanda. Registra la decisión inicial, entrena por SSH en H200 o CPU local, compara y pide dictamen con plazo de 24 horas.
 
-`predicciones_replay.yml` está implementado: ensure_tables -> ingest_transactions en el servicio independiente transactions-ingestion, con schedule de 5 minutos y MDC persistido. El API solo publica documentos durables. Ver docs/evidencia/separacion_api_kestra.md.
+[Preparación H200, parámetros y evidencia](../../../../docs/evidencia/reentrenamiento.md).

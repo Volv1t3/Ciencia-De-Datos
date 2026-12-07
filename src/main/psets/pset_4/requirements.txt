@@ -5,3 +5,4 @@ httpx==0.29.0
 PyYAML==6.0.3
 
 -r src/res/config/kestra/requirements-ingestion.txt
+-r src/res/config/training/requirements.txt

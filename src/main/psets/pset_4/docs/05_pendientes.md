@@ -1,6 +1,6 @@
 # Pendientes frente al PDF PSet 4
 
-Fuente: [CD-PSet-4.pdf](requisitos/CD-PSet-4.pdf), 12 páginas. Estado al preparar el PR de integración. Una implementación parcial o una propuesta no se presenta como criterio de aceptación cumplido.
+Fuente: [CD-PSet-4.pdf](requisitos/CD-PSet-4.pdf), 12 páginas. Estado tras la implementación offline de las secciones 7–9. Una implementación parcial o una propuesta no se presenta como criterio de aceptación cumplido.
 
 | Sección y página | Qué falta para cerrar el requisito |
 |---|---|
@@ -11,11 +11,11 @@ Fuente: [CD-PSet-4.pdf](requisitos/CD-PSet-4.pdf), 12 páginas. Estado al prepar
 | §6.2–6.3, p4 | Calibrar las otras 418 features con referencias temporales apropiadas. Resolver contadores acumulativos R_9/R_173 y cobertura sin silenciar anomalías reales. El candidato completo falló controles y no se activó. Solo edad tiene calibración validada |
 | §6.2, p4 | Obtener OOF fechadas del H200 y construir una referencia de ventanas comparable para deriva conceptual. El adaptador existe, pero la CV original de dos meses y los prefijos maduros no son comparables, y media−2std es negativa. Los CSV de costos no contienen los scores/fechas necesarios |
 | §6.4, p4 | Validar marcadores de un entrenamiento real cuando §7 exista. Feed, wrapper y consultas están implementados y probados con fixtures aislados. No se inventan eventos operacionales de entrenamiento |
-| §7.1–7.2, p5 | Implementar `reentrenamiento.yml`: disparo por desempeño persistente y calendario, labels maduros, ventana justificada, misma preparación/hiperparámetros sin tuning, corrida MLflow fase=reentrenamiento con motivo, versión challenger, holdout compartido nunca visto, gate económico, pausa humana, aprobación/rechazo y cambio de alias. La plantilla sigue deshabilitada. PSI sin caída de desempeño no basta para entrenar |
-| §7.3, p5 y entregables p12 | Implementar CD y publicación GHCR por SHA tras CI verde. El repositorio usa master, mientras el PDF dice main: explicitar la equivalencia o la decisión de rama. Compose acepta API_IMAGE, pero el CD no existe |
-| §7.4, p6 | Ejecutar y conservar alerta → entrenamiento → challenger → comparación → pausa → decisión, incluyendo rechazo con motivo si no mejora |
-| §8, p6 | Calcular desempeño/tasas por subgrupo con soporte, evaluar aceptabilidad y responsables de FP/FN, concretar al menos tres criterios observables de retirada y revisar supervisión humana de PSet 1. FORCE_FALLBACK funciona en tests, pero falta demostración operacional/video |
-| §9, p6 | Comparar negocio lote por lote contra regla y no actuar, incluir efecto de reentrenamientos reales y responder si valió la pena actuar. Existen costos por k y helpers, no el análisis final completo |
+| §7.1–7.2, p5 | Validar el flujo en Kestra 1.3.40 con los ejecutores configurados, correr H200 desde un SHA fijo y verificar su artefacto en la API CPU. Implementación y ciclo SQLite probados offline |
+| §7.3, p5 | Verificar la primera publicación GHCR por SHA tras CI verde en `master` y levantar Compose con ese tag |
+| §7.4, p6 | Ejecutar el ciclo sobre el holdout alterado en vivo y archivar comparación, pausa y dictamen. En la cohorte de 2.048 SSD solo dispara calendario al madurar el lote 8 |
+| §8, p6 | Auditar los subgrupos sobre Snowflake con soporte de eventos, exportar R_198 y grabar la demostración del interruptor |
+| §9, p6 | Completar el costo de R_198 en la cohorte y marcar los efectos de un ajuste real. El notebook 08 ya usa el replay versionado y la prueba completa de noviembre |
 | §10, p7 | Completar y verificar reproducción de cero hasta retrain, observaciones docentes PSet 1–3 en cambios.md, decisiones coherentes, trazabilidad explícita predicción → modelo/run → snapshot OBT → Gold y cifras del pitch actualizadas. Mantener visible la infracción histórica de embargo de julio en PSet 3 |
 | §11, p7; demo p8 | Presentación ejecutiva final de 10–12 diapositivas, arquitectura simple, cifra de valor, riesgos y recomendación. Video de máximo 7 minutos con ingesta/OBT, API, rollback, deriva, entrenamiento/pausa y fallback |
 | Documento técnico p8–9 y entregables p12 | Memo final de hasta 12 páginas sin anexos, con las diez secciones exigidas y enlace del video, resultados y limitaciones. Usar nombres de PDF requeridos |

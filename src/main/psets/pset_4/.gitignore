@@ -35,3 +35,10 @@ src/res/operational/simulations/**
 src/res/operational/registry/**
 !src/res/operational/registry/**/
 !src/res/operational/registry/**/.gitkeep
+
+# Retraining runtime: SSH key, remote H200 jobs, exported fallback and MLflow exports.
+# The private key directory must never be versioned.
+src/res/operational/ssh/
+src/res/operational/h200-jobs/
+src/res/operational/fallback/
+src/res/operational/exports/

@@ -1,5 +1,6 @@
 """Alerts require support. Undefined or incompatible CV comparisons remain unknown."""
 from monitoreo.psi_policy import thresholds,feature_group
+from retraining.politica import load_policy, performance_alert
 
 # Groups whose high PSI is reported but never counts as data drift of the model inputs.
 NOT_DRIFT={'coverage','cumulative_level'}
@@ -47,6 +48,9 @@ def assess(features, performance, cv, rows, reference_rows, config):
                     else 'Crecimiento esperado del contador acumulado: la deriva se decide con su tasa de cambio (_MEAN_SHIFT_*)' if name in capped
                     else action if high else 'Vigilar variación moderada de la feature, sin solicitar reentrenamiento')})
     if fallen:alerts.append({'metric':'pr_auc_evento','value':metric,'threshold':limit,'window':'same_as_cv','severity':config['severity'],'receiver':config['receiver'],'action':action})
+    economic = performance_alert(performance, load_policy()) if performance else None
+    if economic:
+        alerts.append(economic)
     return {'warning_features':warnings+capped,'high_drift_features':changed,'coverage_alert_features':coverage,
             'cumulative_level_features':capped,'feature_thresholds':policy,
             'retraining_candidates':[a.get('feature') for a in alerts if a.get('retraining_candidate')],

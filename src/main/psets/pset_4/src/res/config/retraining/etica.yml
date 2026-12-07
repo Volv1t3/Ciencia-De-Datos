@@ -1,0 +1,27 @@
+version: 1
+edad:
+  cortes_dias: [221, 468]
+  referencia: 'PSet 3, notebook 02_features, deciles 4 y 8 del entrenamiento hasta 2019-09-30'
+  min_eventos: 20
+retirada:
+  costo_vs_regla_posreentrenamiento:
+    metric: diferencia_costo_vs_regla
+    threshold: 0
+    operator: gt
+    window_batches: 2
+    min_events: 20
+    response: 'SRE y datos verifican el exceso y activan FORCE_FALLBACK con regla_R_198 instalada.'
+  recall:
+    metric: recall_evento
+    threshold: 0.05
+    operator: lt
+    window_batches: 3
+    min_events: 20
+    response: 'SRE reevalúa el piloto, los casos omitidos y el horizonte; suspende su expansión.'
+  edad_faltante:
+    metric: fraccion_edad_faltante
+    threshold: 0.05
+    operator: gt
+    window_batches: 2
+    min_rows: 500
+    response: 'Equipo de datos comprueba la OBT y detiene el uso del score hasta restaurar cobertura.'

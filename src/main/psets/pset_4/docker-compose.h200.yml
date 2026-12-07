@@ -1,0 +1,43 @@
+name: pset4-h200-retraining
+services:
+  trainer:
+    image: ${PSET4_H200_IMAGE:?indicar imagen PSet 3 compatible}
+    container_name: ${PSET4_H200_CONTAINER:?indicar contenedor propio}
+    user: "${PSET4_H200_UID:?uid del usuario SSH}:${PSET4_H200_GID:?gid del usuario SSH}"
+    network_mode: host
+    read_only: true
+    tmpfs: [/tmp]
+    working_dir: /project
+    labels:
+      org.pset4.role: h200-retraining
+      org.pset4.gpu-id: ${PSET4_H200_GPU_ID:?elegir una GPU libre}
+      org.pset4.commit: ${TRAINING_GIT_COMMIT:?fijar commit SHA}
+    environment:
+      DATOS_DIR: /datos
+      PYTHONPATH: /project/src/main/python
+      PYTHONDONTWRITEBYTECODE: "1"
+      TRAINING_GIT_COMMIT: ${TRAINING_GIT_COMMIT:?fijar commit SHA}
+      RETRAINING_DEVICE: cuda
+      NUMBA_CACHE_DIR: /workspace/h200-jobs/numba
+      NUMPY_MADVISE_HUGEPAGE: "0"
+      HOME: /workspace/h200-jobs
+      MLFLOW_TRACKING_URI: ${PSET4_H200_MLFLOW_URI:-http://127.0.0.1:5050}
+      MLFLOW_REGISTRY_URI: ${PSET4_H200_MLFLOW_URI:-http://127.0.0.1:5050}
+      MLFLOW_EXPERIMENTO: ${MLFLOW_EXPERIMENTO:-ssd-failure-mc1}
+    volumes:
+      - .:/project:ro
+      - type: bind
+        source: ${PSET4_H200_DATOS_DIR:?directorio legible del snapshot PSet 3}
+        target: /datos
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./src/res/operational/h200-jobs:/workspace/h200-jobs
+    command: ["sleep", "infinity"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+          - driver: nvidia
+            device_ids: ["${PSET4_H200_GPU_ID:?elegir una GPU libre}"]
+            capabilities: [gpu]
