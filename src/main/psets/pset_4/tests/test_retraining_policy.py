@@ -42,3 +42,11 @@ def test_holdout_and_strict_embargo():
     assert (date.fromisoformat(batch['start']) - end).days == 31
     with pytest.raises(ValueError, match='maduro'):
         select_holdout(batches, rows, 'drift', date(2019, 12, 21), policy, 6)
+
+
+def test_snapshot_from_share_matches_owner_table():
+    from retraining.reentrenar import same_table
+
+    share = 'WXVGCFK_QF18928_S_CDATOS_PSET2_SNOWFLAKE_SHARE_1792893424527.S_CDATOS_PSET2_OBT.OBT_MC1_RN'
+    assert same_table(share, 'S_CDATOS_PSET2.S_CDATOS_PSET2_OBT.OBT_MC1_RN')
+    assert not same_table(share, 'S_CDATOS_PSET2.S_CDATOS_PSET2_OBT.OBT_MC2_RN')

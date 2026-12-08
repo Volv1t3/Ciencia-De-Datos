@@ -134,6 +134,7 @@ def test_cycle_real_registry_retry_and_review(tmp_path, monkeypatch):
     raw = tmp_path / 'training'
     save_cache(raw, {'2018-01': observations([date(2018, 1, 3)], inverse=True), '2019-09': old, '2019-10': oct_data, '2019-11': nov})
     monkeypatch.setenv('DATOS_DIR', str(raw))
+    contract['dataset_sha256'] = training_module('datos').leer_manifiesto(raw / 'obt_mc1')['dataset_sha256']
     batches = [{**batch.to_dict(), 'scored': True} for batch in build_batches(observation_dates=days)]
     live = nov.copy()
     for batch in batches:

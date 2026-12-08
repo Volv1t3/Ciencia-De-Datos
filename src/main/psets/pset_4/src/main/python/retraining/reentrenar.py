@@ -144,6 +144,11 @@ def champion_settings(run, champion, device):
     return challenger, family, seed, fraction, hp
 
 
+def same_table(snapshot, simulation):
+    """Misma OBT aunque cambie la base: el share de Snowflake conserva esquema y tabla."""
+    return snapshot.upper().split('.')[-2:] == simulation.upper().split('.')[-2:]
+
+
 def train_request(plan, output, cache, client, mlflow, bindings, csv_path):
     from retraining.politica import Policy
 
@@ -173,7 +178,7 @@ def train_request(plan, output, cache, client, mlflow, bindings, csv_path):
         raise ValueError('El holdout solapa el entrenamiento o el embargo del champion')
     if training_end < TRAINING_START:
         raise ValueError('Ventana de entrenamiento vacía')
-    if cache.manifest['tabla_origen'].upper() != plan['source'].upper():
+    if not same_table(cache.manifest['tabla_origen'], plan['source']):
         raise ValueError('El snapshot y la simulación apuntan a OBT distintas')
     cv_model, cv_run = run.data.params['origen'], run.data.tags['corrida_cv']
     if bindings['cv_runs'].get(cv_model) != cv_run:
@@ -185,7 +190,8 @@ def train_request(plan, output, cache, client, mlflow, bindings, csv_path):
         raise ValueError('El presupuesto para k no coincide con el registrado')
     columns = contract['columns']
     dataset = cache.manifest['dataset_sha256']
-    if contract.get('dataset_sha256') and dataset != contract['dataset_sha256']:
+    # El hash es la identidad de los datos; el nombre de la base no basta ni sobra.
+    if dataset != contract.get('dataset_sha256'):
         raise ValueError('El snapshot no coincide con el de la simulación')
     if (date.fromisoformat(cache.manifest['fecha_inicio']) > TRAINING_START
             or date.fromisoformat(cache.manifest['fecha_corte']) < holdout_end):
