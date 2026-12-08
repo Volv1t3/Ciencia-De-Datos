@@ -101,6 +101,10 @@ def test_cycle_real_registry_retry_and_review(tmp_path, monkeypatch):
                        'MODEL_URI': f'models:/{NAME}@champion', 'RETRAINING_EXECUTOR': 'local',
                        'TRAINING_GIT_COMMIT': 'revision-de-prueba-sintetica'}.items():
         monkeypatch.setenv(key, value)
+    # MLflow con SQLite crea ./mlruns: usar tmp_path, porque /app es de solo lectura en la imagen de CI.
+    monkeypatch.setenv('PYTHONPATH', os.pathsep.join(
+        os.path.abspath(path) for path in os.environ.get('PYTHONPATH', '').split(os.pathsep) if path))
+    monkeypatch.chdir(tmp_path)
     # Aislar el singleton de MLflow de otros tests.
     monkeypatch.setattr(mlflow.tracking._tracking_service.utils, '_tracking_uri', uri)
     monkeypatch.setattr(mlflow.tracking._model_registry.utils, '_registry_uri', uri)
