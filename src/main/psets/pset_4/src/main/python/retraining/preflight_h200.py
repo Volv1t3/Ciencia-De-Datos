@@ -11,7 +11,7 @@ from urllib.request import urlopen
 
 EXPECTED_SHA = 'c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c'
 EXPECTED_MODELS = {'champion': ('5', 'ee39486d8f394a31898a059488f704eb'),
-                   'challenger': ('6', 'b69b085d65324ddb8a6b11aa65e7c5e8')}
+                   'challenger': ('7', 'b4eccefc3fd8439cb1f98b3711446e64')}
 
 
 def command(*args):

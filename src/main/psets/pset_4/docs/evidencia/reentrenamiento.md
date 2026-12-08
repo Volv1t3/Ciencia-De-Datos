@@ -8,7 +8,36 @@ El [replay de la política](decision_reentrenamiento_2048ssd.json) usa evaluacio
 
 Entrenamiento expansivo desde el 2018-01-03 hasta inicio del holdout menos 31 días. Fallan pocos SSD y conservar historia conserva eventos. Para el lote 5 del 19 al 21 de noviembre, el último día admisible es el **19 de octubre**. Los datos nuevos respecto al champion histórico vienen de octubre. Los días de noviembre comparten el horizonte de su target con el holdout. Se usa el snapshot completo con etiquetas, se entrenan todos los discos con algún positivo y se submuestrean SSD sanos según la configuración registrada. El holdout usa toda la población del snapshot para esas fechas y recibe exactamente el mismo aumento de 365 días en la edad para ambos modelos. La firma y la preparación se conservan. Se aplica el gate económico y siempre se abre el dictamen humano, incluso cuando la mejora queda por debajo del margen.
 
-Hasta ahora la evidencia en vivo corresponde al replay original y al registro anterior. Quedan pendientes ejecución remota, pausa real, humo CUDA→CPU en la imagen, exportaciones y publicación por CD.
+## Ejecución real en H200 (7 de diciembre de 2026)
+
+El entrenador corrió en el entorno Jupyter del PSet 3, con el commit `7d7c513` y el snapshot existente. Se lanzó a mano, sin Kestra ni el ejecutor SSH. El almacén de la simulación `nov2019_2048ssd_20261202` se reconstruyó desde la evidencia archivada y el contrato se leyó del alias `champion`. El disparo fue `calendario`, con el lote 5 alterado como holdout y entrenamiento hasta el 2019-10-19. Detalle en [reentrenamiento_h200_20261207.json](reentrenamiento_h200_20261207.json).
+
+| Lote 5, k=20, 508 eventos | Alertas | Aciertos | Costo por 1.000 SSD-mes |
+|---|---|---|---|
+| Champion v5, presupuesto de CV | 41 | 0 | 631,72 |
+| Challenger v7, presupuesto de CV | 41 | 7 | 622,61 |
+| Champion v5, umbral servido | 308 | 16 | 627,44 |
+| No actuar | 0 | 0 | 629,18 |
+
+La mejora fue 9,10 y el margen exigido 64,48, por lo que v7 no es elegible (`insufficient_economic_improvement`). `challenger` pasó de v6 a v7 y `champion` sigue en v5. El dictamen humano no se ha registrado.
+
+**Limitación de la regla.** Cuando ambos modelos comparten perfil de CV, el margen es la desviación del costo del champion entre pliegues, dominada por el cambio en la tasa de fallas. En este lote, 41 aciertos en 41 alertas mejorarían el costo en 53,32, menos que el margen: ningún reentrenamiento con esta configuración podía ser elegible. La regla no se modificó tras ver el resultado. Su revisión queda pendiente de decisión del equipo.
+
+## Búsqueda de mejoras
+
+El criterio se fijó antes de ver resultados: elegir por PR-AUC por evento en los cuatro pliegues del PSet 3, entre las variantes que superan al champion en al menos tres, y confirmar una vez en octubre de 2019 entrenando hasta el 31 de agosto. La configuración del champion reprodujo los valores por pliegue del PSet 3. Un primer arranque se descartó por un error en el muestreo de columnas, con el protocolo sin cambios. Detalle en [mejora_modelo_20261207.json](mejora_modelo_20261207.json).
+
+| | Champion | Elegida por la regla | Solo recencia (secundaria) |
+|---|---|---|---|
+| PR-AUC en CV | 0,0205 | 0,0263 | 0,0238 |
+| Costo en CV, k=20, presupuesto propio | 124,24 | 124,52 | 123,78 |
+| PR-AUC en octubre | 0,0145 | 0,0166 | 0,0139 |
+| Aciertos / alertas en octubre | 36 / 411 | 45 / 428 | 29 / 429 |
+| Costo en octubre, k=20 | 177,49 | 176,47 | 178,47 |
+
+La elegida combina peso por recencia (vida media de 180 días), 50 % de SSD sanos, sin balanceo de clases y promedio de cinco semillas. En octubre, el bootstrap pareado por disco da un IC 95 % de +0,0002 a +0,0038 para la diferencia de PR-AUC, de −2 a +20 para los aciertos y de −2,33 a +0,26 para el costo. Ordena mejor, pero no demuestra menor costo, y en agosto–septiembre acertó 12 eventos frente a 54 del champion con el mismo presupuesto. No se registró en MLflow. La variante secundaria se añadió antes de ver octubre y no se confirmó. Quitar la edad del disco empeoró la PR-AUC de CV (0,0197). Octubre ya quedó usado como confirmación.
+
+Quedan pendientes el ciclo completo por Kestra con pausa real, el dictamen, el humo CUDA→CPU en la imagen, las exportaciones y la publicación por CD.
 
 ## 1. H200 · preflight de solo lectura
 
@@ -25,7 +54,7 @@ export PSET4_H200_MIN_GPU_MIB=81920 PSET4_H200_MIN_DISK_GIB=20
 python3 /ruta/al/preflight_h200.py
 ```
 
-El script verifica, sin sudo, que sean legibles todos los Parquet del manifiesto y la caché `cache_R`, y que ambos hashes declarados coincidan con `c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c`. Para verificar los bytes del snapshot, configurar `PSET4_H200_REHASH_SNAPSHOT=true` para ese comando. También comprueba memoria libre en la GPU seleccionada, espacio, imagen, nombre propio y los aliases `champion=v5` y `challenger=v6` con sus runs exactos. El dueño del PSet 3 debe conceder acceso de lectura al UID/GID indicado. El directorio existente se monta en solo lectura. El preflight consulta el MLflow local del H200 y, si detecta permisos insuficientes o un alias cambiado, termina antes de iniciar el contenedor.
+El script verifica, sin sudo, que sean legibles todos los Parquet del manifiesto y la caché `cache_R`, y que ambos hashes declarados coincidan con `c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c`. Para verificar los bytes del snapshot, configurar `PSET4_H200_REHASH_SNAPSHOT=true` para ese comando. También comprueba memoria libre en la GPU seleccionada, espacio, imagen, nombre propio y los aliases `champion=v5` y `challenger=v7` con sus runs exactos. El dueño del PSet 3 debe conceder acceso de lectura al UID/GID indicado. El directorio existente se monta en solo lectura. El preflight consulta el MLflow local del H200 y, si detecta permisos insuficientes o un alias cambiado, termina antes de iniciar el contenedor.
 
 ## 2. H200 · sincronizar SHA y arrancar el entrenador propio
 
