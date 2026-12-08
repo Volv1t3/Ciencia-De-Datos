@@ -96,3 +96,24 @@ Prometheus confirmó scrape up=1 y las métricas por feature. Grafana provision�
 Solo `DAYS_SINCE_FIRST_SEEN` del escenario drift/lote 5 queda marcado como candidato PSI para evaluar reentrenamiento. Ninguna alarma de las otras 418 features ni ninguna advertencia baja autoriza ese enrutamiento. No se ejecutó entrenamiento ni se implementó el flow real de §7.
 
 El requisito de selectividad global sigue abierto: clean aún presenta alertas de otras features. La etapa siguiente debe investigar las ocho features `R_9`/`R_173` y sus medias que fallaron todos los controles, además de la cobertura de ventanas. Evidencia operacional: [psi_live.json](psi_live.json).
+
+## Política por grupo de feature (contadores acumulados y cobertura)
+
+Para cerrar la selectividad sin subir un umbral global, la decisión de deriva ahora separa tres grupos (`monitoreo/psi_policy.py`, `monitoreo/assessment.py`, `config/monitoreo/alertas.yml`):
+
+| Grupo | Features | PSI sobre el umbral alto | ¿Cuenta como data drift? |
+|---|---|---|---|
+| `coverage` | `*_COUNT_*`, `*_VALID_*` | Alerta `alert_type=calidad_datos`, se revisa la fuente | No |
+| `cumulative_level` | `R_9`, `R_173`, `R_12` y sus `_MEAN_7D/14D/30D` | Advertencia de severidad baja | No |
+| `sensor` (resto, incluidos `R_<n>_MEAN_SHIFT_*`) | 419 − las anteriores | Alerta `deriva_datos` | Sí |
+
+**Por qué los contadores acumulados.** Las horas de encendido (R_9), el desgaste (R_173) y los ciclos de encendido (R_12) solo crecen con el uso: el 100 % de los SSD pareados es no decreciente ([diagnóstico](r9_r173_diagnosis.md)). Frente a una referencia fija de 2018 a septiembre de 2019, su *nivel* se desplaza con el calendario aunque no haya ninguna anomalía. Eso explica por qué esas ocho features fallaron las 16 ventanas de validación. La deriva real de estos atributos se observa en su *tasa de cambio* (`_MEAN_SHIFT_*`), que mantiene la política ordinaria. La lista es configurable (`cumulative_counters`); con una lista vacía se recupera el comportamiento anterior.
+
+**Lo que no cambia.**
+- `metric` sigue siendo `psi`, porque forma parte de la identidad durable de la alerta (`never_renotify`).
+- El PSI original se reporta igual y se agrega `alert_type` al payload.
+- Ningún umbral se ajustó mirando noviembre.
+
+**Falsas alarmas que quedan y su explicación.** En los lotes clean 3–8 todavía alertan `R_9_MEAN_SHIFT_7D/14D`. Su ventana cruza el hueco real de datos del 9 al 12 de noviembre, el mismo que dispara las alertas de cobertura, así que es un artefacto de cobertura y no deriva del sensor. Se documenta como falsa alarma explicada. El ajuste propuesto es suprimir el `MEAN_SHIFT` cuando su `_VALID_`/`_COUNT_` de la misma ventana alerta, y no subir el umbral.
+
+**Pendiente de despliegue.** Para que las demás features dejen de usar `uncalibrated_default`, hay que instalar los umbrales candidatos de todas las features que pasaron validación, `select_validated_features(candidate, todas − fallidas)`, y volver a correr el monitoreo de los 16 escenarios contra Snowflake para verificar que clean ya no tiene alertas `deriva_datos` y drift/lote 5 sí.
