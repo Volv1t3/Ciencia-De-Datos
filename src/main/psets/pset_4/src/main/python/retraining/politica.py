@@ -8,7 +8,7 @@ from pathlib import Path
 import yaml
 
 
-CONFIG = Path(os.getenv('RETRAINING_CONFIG_DIR', Path(__file__).resolve().parents[3] / 'res/config/retraining'))
+CONFIG = Path(os.getenv('RETRAINING_CONFIG_DIR') or Path(__file__).resolve().parents[3] / 'res/config/retraining')
 
 
 @dataclass(frozen=True)

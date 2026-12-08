@@ -26,7 +26,7 @@ from simulacion.storage import Store
 DRIFT = {'batch_id': DRIFT_BATCH, 'feature': DRIFT_FEATURE, 'add_days': DRIFT_OFFSET_DAYS}
 
 
-REGISTRY_CONFIG = Path(os.getenv('REGISTRY_CONFIG_DIR', Path(__file__).resolve().parents[3] / 'res/config/registry'))
+REGISTRY_CONFIG = Path(os.getenv('REGISTRY_CONFIG_DIR') or Path(__file__).resolve().parents[3] / 'res/config/registry')
 
 
 def registry(*, coordinator=True):
