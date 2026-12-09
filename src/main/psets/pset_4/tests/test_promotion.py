@@ -71,7 +71,8 @@ def manager(tmp_path,costs):
 
 def test_promotion_and_rollback_resolve_live_registry_and_preserve_history(tmp_path,costs):
     client,service=manager(tmp_path,costs)
-    promoted=service.promote(*pair(),costs)
+    champion, challenger = pair()
+    promoted=service.promote(replace(champion, operating_threshold=.8),challenger,costs)
     assert client.current=='6' and promoted['previous_version']=='5'
     restored=service.rollback('ssd','champion','6')
     assert client.current=='5' and restored['target_run_id']=='r5'

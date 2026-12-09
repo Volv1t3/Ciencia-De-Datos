@@ -1,0 +1,481 @@
+{
+  "simulation_id": "nov2019_2048ssd_20261202",
+  "alcance": "Decisión calculada offline a partir de simulacion_2048ssd_live.json y monitoreo_2048ssd_live.json. Sin entrenamiento ni aprobación.",
+  "reentrenamientos_completados_en_el_registro": 0,
+  "decisiones": [
+    {
+      "train": false,
+      "motivo": "sin_disparador",
+      "batches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "evaluaciones": [
+        {
+          "batch_id": 1,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 2,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 3,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 4,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 5,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        }
+      ],
+      "as_of": "2019-12-21",
+      "scenario": "clean",
+      "last_completed_batch": 0,
+      "policy": {
+        "version": 1,
+        "k": 20,
+        "consecutive_batches": 2,
+        "min_events": 20,
+        "calendar_every_batches": 8,
+        "embargo_days": 30
+      }
+    },
+    {
+      "train": false,
+      "motivo": "sin_disparador",
+      "batches": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "evaluaciones": [
+        {
+          "batch_id": 1,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 2,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 3,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 4,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 5,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 6,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 7,
+          "eventos": 10,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        }
+      ],
+      "as_of": "2019-12-27",
+      "scenario": "clean",
+      "last_completed_batch": 0,
+      "policy": {
+        "version": 1,
+        "k": 20,
+        "consecutive_batches": 2,
+        "min_events": 20,
+        "calendar_every_batches": 8,
+        "embargo_days": 30
+      }
+    },
+    {
+      "train": true,
+      "motivo": "calendario",
+      "batches": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "evaluaciones": [
+        {
+          "batch_id": 1,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 2,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 3,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 4,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 5,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 6,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 7,
+          "eventos": 10,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 8,
+          "eventos": 10,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        }
+      ],
+      "as_of": "2019-12-30",
+      "scenario": "clean",
+      "last_completed_batch": 0,
+      "policy": {
+        "version": 1,
+        "k": 20,
+        "consecutive_batches": 2,
+        "min_events": 20,
+        "calendar_every_batches": 8,
+        "embargo_days": 30
+      }
+    },
+    {
+      "train": false,
+      "motivo": "sin_disparador",
+      "batches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "evaluaciones": [
+        {
+          "batch_id": 1,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 2,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 3,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 4,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 5,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        }
+      ],
+      "as_of": "2019-12-21",
+      "scenario": "drift",
+      "last_completed_batch": 0,
+      "policy": {
+        "version": 1,
+        "k": 20,
+        "consecutive_batches": 2,
+        "min_events": 20,
+        "calendar_every_batches": 8,
+        "embargo_days": 30
+      }
+    },
+    {
+      "train": false,
+      "motivo": "sin_disparador",
+      "batches": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "evaluaciones": [
+        {
+          "batch_id": 1,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 2,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 3,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 4,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 5,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 6,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 7,
+          "eventos": 10,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        }
+      ],
+      "as_of": "2019-12-27",
+      "scenario": "drift",
+      "last_completed_batch": 0,
+      "policy": {
+        "version": 1,
+        "k": 20,
+        "consecutive_batches": 2,
+        "min_events": 20,
+        "calendar_every_batches": 8,
+        "embargo_days": 30
+      }
+    },
+    {
+      "train": true,
+      "motivo": "calendario",
+      "batches": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "evaluaciones": [
+        {
+          "batch_id": 1,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 2,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 3,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 4,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 5,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 6,
+          "eventos": 8,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 7,
+          "eventos": 10,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        },
+        {
+          "batch_id": 8,
+          "eventos": 10,
+          "desempeno": "desconocido",
+          "costo": null,
+          "costo_no_actuar": null,
+          "caida_pr_auc_cv": null
+        }
+      ],
+      "as_of": "2019-12-30",
+      "scenario": "drift",
+      "last_completed_batch": 0,
+      "policy": {
+        "version": 1,
+        "k": 20,
+        "consecutive_batches": 2,
+        "min_events": 20,
+        "calendar_every_batches": 8,
+        "embargo_days": 30
+      }
+    }
+  ]
+}

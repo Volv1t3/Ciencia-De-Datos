@@ -1,0 +1,22 @@
+FROM python:3.12-slim-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 openssh-client && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+ENV PYTHONPATH=/app \
+    NUMBA_CACHE_DIR=/tmp/numba-cache \
+    TRAINING_SOURCE_DIR=/app/training \
+    RETRAINING_CONFIG_DIR=/app/retraining-config \
+    REGISTRY_CONFIG_DIR=/app/registry-config
+COPY src/res/config/kestra/requirements-ingestion.txt /tmp/requirements-ingestion.txt
+COPY src/res/config/training/requirements.txt /tmp/requirements-training.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-ingestion.txt -r /tmp/requirements-training.txt
+ARG TRAINING_GIT_COMMIT=desconocido
+ENV TRAINING_GIT_COMMIT=${TRAINING_GIT_COMMIT}
+COPY src/main/python/operational /app/operational
+COPY src/main/python/kestra_ingestion /app/kestra_ingestion
+COPY src/main/python/simulacion /app/simulacion
+COPY src/main/python/retraining /app/retraining
+COPY src/main/python/registry /app/registry
+COPY src/main/python/training/src /app/training/src
+COPY src/res/config/retraining /app/retraining-config
+COPY src/res/config/registry /app/registry-config
+CMD ["sleep", "infinity"]

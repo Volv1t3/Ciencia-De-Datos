@@ -6,6 +6,7 @@ WORKDIR /app
 COPY requirements.txt /tmp/ci/requirements.txt
 COPY src/res/config/api/requirements.txt /tmp/ci/src/res/config/api/requirements.txt
 COPY src/res/config/kestra/requirements-ingestion.txt /tmp/ci/src/res/config/kestra/requirements-ingestion.txt
+COPY src/res/config/training/requirements.txt /tmp/ci/src/res/config/training/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/ci/requirements.txt
 COPY tests /app/tests
 COPY src/main/grafana/dashboards/batch-monitoring.json /app/dashboard.json
@@ -17,6 +18,8 @@ COPY src/main/python/registry /app/registry
 COPY src/res/config/registry /app/registry-config
 ENV REGISTRY_CONFIG_DIR=/app/registry-config
 COPY src/res/config/monitoreo /app/monitoring-config
+COPY src/res/config/retraining /app/retraining-config
+ENV RETRAINING_CONFIG_DIR=/app/retraining-config
 COPY src/main/python/training/src /app/src/main/python/training/src
 # Tests use repository-relative fixture paths; point to the production artifact itself.
 RUN mkdir -p /app/src/res/models && ln -s /app/fallback /app/src/res/models/fallback && ln -s /app/src/main/python/training /app/training

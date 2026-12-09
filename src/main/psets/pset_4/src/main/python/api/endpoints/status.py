@@ -5,10 +5,13 @@ router = APIRouter()
 @router.get("/salud")
 def salud(request: Request):
     registry = request.app.state.registry
+    fallback = request.app.state.fallback
+    fallback_active = request.app.state.force_fallback or registry.current is None
     return {"estado": "degradado" if registry.reload_failed else "disponible",
             "modelo_cargado": registry.current is not None,
             "recarga_fallida": registry.reload_failed,
             "fallback_disponible": request.app.state.fallback is not None,
+            "fallback_activo": fallback.name if fallback_active and fallback else None,
             "fallback_forzado": request.app.state.force_fallback,
             "inferencia_disponible": (request.app.state.fallback is not None
                 if request.app.state.force_fallback else

@@ -28,7 +28,7 @@ Ejemplo ilustrativo, k=20: XGBoost optimizado frente a bosque optimizado tiene d
 
 El CSV evalúa presupuestos de alerta por k elegidos en OOF. El evaluador `retraining/evaluacion.py` aplica esos mismos presupuestos a scores de una ventana madura, busca el umbral **sin usar labels** y después calcula episodios, aciertos y costo con las funciones de PSet 3. No se compara ese margen indiscriminadamente contra los costos de un umbral fijo distinto.
 
-Antes de mover el alias, `registry/transitions.py` verifica en MLflow: versión/run, `origen`, `corrida_cv`, fin del entrenamiento, presupuesto registrado y `tau_operacion`. Si el operating point evaluado no coincide con el que servirá la API, se rechaza la transición. No se modifica el umbral del modelo para hacer pasar el gate.
+Antes de mover el alias, `registry/transitions.py` verifica en MLflow: versión/run, `origen`, `corrida_cv`, fin del entrenamiento, presupuesto registrado y `tau_operacion`. Para el challenger se exige igualdad del umbral evaluado y el registrado para servicio. Para el champion se exige un umbral registrado válido.
 
 La evaluación consume scores reales de ambos modelos sobre una ventana compartida. Los agregados CV no contienen esos scores ni una evaluación nueva del challenger sobre el replay. La simulación actual puntúa el champion y su escenario alterado: ese escenario **no es** un challenger registrado y no sirve para promocionar otro modelo.
 
@@ -56,7 +56,7 @@ PYTHONPATH=src/main/python python3 -m registry.cli plan \
   --champion /ruta/champion_evaluation.json --challenger /ruta/challenger_evaluation.json
 ```
 
-`plan` no mueve aliases. La acción explícita `registry.cli promote` usa los mismos dos archivos, vuelve a ejecutar el gate y contrasta el registro live. Una evaluación rechazada no cambia el alias. No se ejecutó promoción del champion de producción como parte de esta implementación. La pausa/aprobación humana del futuro flujo de reentrenamiento sigue siendo una responsabilidad del §7 y no se fabrica aquí.
+`plan` no mueve aliases. La acción explícita `registry.cli promote` usa los mismos dos archivos, vuelve a ejecutar el gate y contrasta el registro live. Una evaluación rechazada no cambia el alias. La pausa y el dictamen del flujo §7 se probaron con un registro SQLite y datos sintéticos. La promoción del champion de producción sigue pendiente del ciclo en vivo.
 
 Las transiciones conservan intent y resultado en `src/res/operational/registry/transitions.jsonl`, con UUID, UTC, versión anterior, destino, run y decisión económica. El journal se sincroniza y las escrituras se serializan. MLflow sigue siendo la fuente de verdad de la versión actual. Se comprueba la versión esperada antes del cambio y se verifica read-back. Si se pierde la respuesta pero el registro confirma el destino, el evento se marca confirmado. Si ni siquiera puede verificarse el registro, se conserva `unconfirmed` y debe reconciliarse antes de otra operación. El lock local no proporciona compare-and-swap contra operadores externos de MLflow.
 
@@ -98,3 +98,9 @@ El script rechaza aliases fuera del prefijo demo, exige que `/modelo` sirva ese 
 58 pruebas pasan en host y en imagen Linux Python 3.12 con `--network none`. Incluyen reglas de mejora/rechazo, frontera estricta del margen, cohortes/labels/políticas incompatibles, costos desde scores reales de fixture, origen CV y threshold de serving, versiones obsoletas, intent/commit durable, reconciliación y rollback. El CLI de variación se ejecutó también en el worker real. Compose y `git diff --check` pasan. La auditoría Snowflake de los tres IDs del demo confirmó versiones/runs 5/6/5 y cero filas PREDICCIONES sin versión/run. Se retiró la API temporal y el champion de producción permanece en 5.
 
 Estos costos heredan la partición CV original, incluido el problema del embargo de julio identificado previamente. Esta implementación no reentrena ni corrige ese protocolo. Tampoco se interpreta el replay de drift como una evaluación de un challenger registrado.
+
+## Promoción después de reentrenar
+
+La comparación usa el mismo holdout y el presupuesto CV registrado de cada perfil. En un ajuste del mismo perfil se usa la desviación del costo del champion en CV como margen. El challenger registra el τ calibrado sin etiquetas en el holdout y el gate exige igualdad con el τ de su evaluación. Para el champion, el gate verifica presupuesto, versión, run, corte y linaje. Su τ original proviene del noviembre completo. Su costo al τ servido queda en `champion_serving`, mientras el gate compara los costos calibrados por presupuesto.
+
+El paso de entrenamiento mueve `challenger` mediante el diario. Una revisión aprobada y económicamente elegible mueve `champion`. El rechazo y el vencimiento de la pausa se registran junto a la comparación.
