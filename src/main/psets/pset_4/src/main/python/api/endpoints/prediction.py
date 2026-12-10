@@ -54,7 +54,8 @@ def predecir(request: Request, payload: dict = Body(...),
     output = {"id_prediccion": str(uuid4()), "probabilidad": probability,
             "decision": decision, "accion": "alerta_preventiva_revision_y_migracion" if decision else "operacion_normal",
             "version_modelo": snapshot.version, "run_id": snapshot.run_id,
-            "umbral": snapshot.threshold, "fallback": fallback is not None}
+            "umbral": snapshot.threshold, "fallback": fallback is not None,
+            "nombre_fallback": fallback.name if fallback else None}
 
     # Validate serialization before durable append; no successful prediction without audit.
     response = PredictionResponse.model_validate(output)

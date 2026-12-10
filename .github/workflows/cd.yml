@@ -1,0 +1,41 @@
+name: PSET 4 CD
+
+on:
+  workflow_run:
+    workflows: ["PSET 4 CI"]
+    types: [completed]
+    branches: [master, main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-api:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.repository.fork == false &&
+      github.event.workflow_run.head_branch == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Recuperar el commit exacto validado en CI
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Construir y publicar la imagen de la API
+        working-directory: src/main/psets/pset_4
+        shell: bash
+        env:
+          REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${REPOSITORY,,}:$COMMIT_SHA"
+          docker build --pull --file src/res/docker/custom-images/Dockerfile.pset4.api --tag "$image" .
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$image"

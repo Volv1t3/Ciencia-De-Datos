@@ -37,10 +37,10 @@ class TrainingJournal:
                    (event_id,kind,datetime.now(timezone.utc).timestamp(),canonical_json(body)))
 
     def run(self,identity: str,command: list[str],*,scope: dict|None=None,
-            logical_at: str|None=None,training_run_id: str='',metadata_path: Path|None=None) -> int:
+            logical_at: str|None=None,training_run_id: str='',metadata_path: Path|None=None, reattach: bool=False) -> int:
         """Run once per attempt ID. Retries return a finished attempt's exit code.
 
-        An interrupted running attempt requires investigation and a new explicit ID.
+        A running attempt can reattach only when the executor deduplicates its own work.
         Scope describes the triggering batch/model, not the new model being trained.
         """
         if not identity or not command:raise ValueError('Training attempt ID and command are required')
@@ -54,18 +54,25 @@ class TrainingJournal:
         with self.transaction() as db:
             old=db.execute('SELECT * FROM training_runs WHERE training_execution_id=?',(identity,)).fetchone()
             if old:
-                if old['request']!=request:raise ValueError('Training attempt ID reused for a different request')
-                if old['state']=='running':raise RuntimeError('Training attempt already running or interrupted; investigate before a new attempt')
-                return old['returncode']
-            if metadata_path is not None and metadata_path.exists():
-                raise ValueError('New training attempt requires a fresh run metadata output path')
-            db.execute('INSERT INTO training_runs VALUES (?,?,?,NULL)',(identity,request,'running'))
-            self.event(db,identity,'training.started',body)
+                if old['request'] != request:
+                    raise ValueError('Training attempt ID reused for a different request')
+                if old['state'] != 'running':
+                    return old['returncode']
+                if not reattach:
+                    raise RuntimeError('Training attempt already running or interrupted; investigate before a new attempt')
+            else:
+                if metadata_path is not None and metadata_path.exists():
+                    raise ValueError('New training attempt requires a fresh run metadata output path')
+                db.execute('INSERT INTO training_runs VALUES (?,?,?,NULL)', (identity, request, 'running'))
+                self.event(db, identity, 'training.started', body)
         try:
             code=subprocess.run(command,check=False).returncode
         except BaseException as error:
-            self.finish(identity,1,{**body,'error_type':type(error).__name__})
+            if not reattach:
+                self.finish(identity,1,{**body,'error_type':type(error).__name__})
             raise
+        if reattach and code == 75:
+            return code  # El transporte se cortó; el entrenador puede seguir trabajando.
         if metadata_path is not None:
             try:
                 metadata=json.loads(metadata_path.read_text())
@@ -82,6 +89,8 @@ class TrainingJournal:
     def finish(self,identity: str,code: int,body: dict):
         kind='training.completed' if code==0 else 'training.failed'
         with self.transaction() as db:
-            db.execute('UPDATE training_runs SET state=?,returncode=? WHERE training_execution_id=?',
-                       (kind,code,identity))
+            updated = db.execute("UPDATE training_runs SET state=?,returncode=? WHERE training_execution_id=? AND state='running'",
+                                 (kind, code, identity))
+            if not updated.rowcount:
+                return
             self.event(db,identity,kind,{**body,'returncode':code})

@@ -339,8 +339,9 @@ services:
     networks:
       - data-platform
 
-  # Base FastAPI: salud e instrumentacion; inferencia pendiente de integrar el artefacto H200.
+  # API: compilación local o imagen publicada por el CD.
   api:
+    image: ${API_IMAGE:-pset4-api:local}
     build:
       context: .
       dockerfile: src/res/docker/custom-images/Dockerfile.pset4.api
@@ -353,12 +354,14 @@ services:
       MODEL_URI: models:/${MLFLOW_MODEL_NAME:-ssd-failure-modelo}@${MLFLOW_MODEL_ALIAS:-champion}
       FORCE_FALLBACK: ${FORCE_FALLBACK:-false}
       FALLBACK_MODEL_DIR: /app/fallback
+      FALLBACK_EXPORTED_DIR: /workspace/fallback/regla_R_198
       TRANSACTIONS_DIR: /workspace/transactions
       API_LOG_DIR: /var/log/pset4/api
     user: "${API_UID:-1000}:${API_GID:-1000}"
     volumes:
       - ./src/res/operational/transactions:/workspace/transactions
       - ./src/res/logs/api:/var/log/pset4/api
+      - ./src/res/operational/fallback:/workspace/fallback:ro
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     healthcheck:
@@ -402,6 +405,51 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
+    restart: unless-stopped
+    networks: [data-platform]
+
+  retraining-worker:
+    build:
+      context: .
+      dockerfile: src/res/docker/custom-images/Dockerfile.pset4.training
+      args:
+        TRAINING_GIT_COMMIT: ${TRAINING_GIT_COMMIT:-desconocido}
+    environment:
+      DATOS_DIR: /workspace/training-data
+      OBT_TABLA: ${OBT_TABLA:-S_CDATOS_PSET2.S_CDATOS_PSET2_OBT.OBT_MC1_RN}
+      RETRAINING_DEVICE: ${RETRAINING_DEVICE:-cpu}
+      RETRAINING_EXECUTOR: ${RETRAINING_EXECUTOR:-local}
+      RETRAINING_EXPORT_RULE: ${RETRAINING_EXPORT_RULE:-false}
+      PSET4_H200_HOST: ${PSET4_H200_HOST:-}
+      PSET4_H200_USER: ${PSET4_H200_USER:-}
+      PSET4_H200_PROJECT_DIR: ${PSET4_H200_PROJECT_DIR:-}
+      PSET4_H200_CONTAINER: ${PSET4_H200_CONTAINER:-}
+      PSET4_H200_GPU_ID: ${PSET4_H200_GPU_ID:-}
+      PSET4_SSH_KEY: /run/pset4-ssh/id_ed25519
+      PSET4_SSH_KNOWN_HOSTS: /run/pset4-ssh/known_hosts
+      SIMULATIONS_DIR: /workspace/simulations
+      REGISTRY_STATE_DIR: /workspace/registry
+      KESTRA_LOG_DIR: /var/log/pset4/kestra
+      MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI:-http://host.docker.internal:5050}
+      MLFLOW_REGISTRY_URI: ${MLFLOW_REGISTRY_URI:-http://host.docker.internal:5050}
+      MLFLOW_EXPERIMENTO: ${MLFLOW_EXPERIMENTO:-ssd-failure-mc1}
+      MLFLOW_MODEL_NAME: ${MLFLOW_MODEL_NAME:-ssd-failure-modelo}
+      SNOWFLAKE_ACCOUNT: ${SNOWFLAKE_ACCOUNT}
+      SNOWFLAKE_USER: ${SNOWFLAKE_USER}
+      SNOWFLAKE_PASSWORD: ${SNOWFLAKE_PASSWORD:-}
+      SNOWFLAKE_EDA_PAT: ${SNOWFLAKE_EDA_PAT:-}
+      SNOWFLAKE_ROLE: ${SNOWFLAKE_ROLE:-}
+      SNOWFLAKE_WAREHOUSE: ${SNOWFLAKE_WAREHOUSE}
+      SNOWFLAKE_OPERATIONS_DATABASE: ${SNOWFLAKE_OPERATIONS_DATABASE:-S_CDATOS_PSET4}
+      SNOWFLAKE_OPERATIONS_SCHEMA: ${SNOWFLAKE_OPERATIONS_SCHEMA:-S_CDATOS_OPERACIONES}
+    volumes:
+      - ${DATOS_DIR_HOST:-./src/res/data/training}:/workspace/training-data
+      - ${PSET4_SSH_DIR_HOST:-./src/res/operational/ssh}:/run/pset4-ssh:ro
+      - ./src/res/operational/exports:/workspace/exports
+      - ./src/res/operational/simulations:/workspace/simulations
+      - ./src/res/operational/registry:/workspace/registry
+      - ./src/res/operational/fallback:/workspace/fallback
+      - ./src/res/logs/kestra:/var/log/pset4/kestra
     restart: unless-stopped
     networks: [data-platform]
 

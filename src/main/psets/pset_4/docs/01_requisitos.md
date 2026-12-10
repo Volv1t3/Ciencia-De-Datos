@@ -28,17 +28,15 @@ el estado actual cubre implementación y evidencia, además de los pendientes de
 | §6.3 | Alertas: métrica, umbral, ventana, severidad, receptor, acción | `config/monitoreo/alertas.yml` | Implementado: MDC, identidad durable, never_renotify y warning/alta por feature; edad calibrada, selectividad global pendiente |
 | §6.3 | monitoreo.yml después de cada lote, MONITOREO + log/correo/Slack | Kestra + Python, MONITOREO | Implementado, subflow por lote y refresh al madurar |
 | §6.3 | Deriva inducida alerta; limpios no; documentar falsos positivos | notebook 07 + `docs/evidencia/monitoreo.md` | Edad separa clean/alterado tras calibración parcial; selectividad global aún no cumple por otras features y cobertura |
-| §6.4 | Dashboard sistema/modelo/deriva por lote, alertas y reentrenamientos | `grafana/dashboards/batch-monitoring.json` | Implementado: 21 paneles, PSI raw/decisión y tiers warning/alta, filtro CV, marcadores de eventos durables y productor para entrenamientos reales; entrenamiento §7 pendiente |
-| §7.1, p5 | Trigger por desempeño N lotes o calendario; no solo covariate drift; targets maduros | `retraining/`, política y Kestra | Reservado |
-| §7.2 | Ventana justificada, misma preparación/hyperparams sin tuning | reutilizar `training/src/pipeline.py` | Código heredado; adaptar logger |
-| §7.2 | fase=reentrenamiento/motivo, versión challenger, holdout más reciente nunca visto | `retraining/`, MLflow | Reservado |
-| §7.2 | Regla → pausa humana → aprobar/rechazar con motivo → alias | `reentrenamiento.yml` | Plantilla, sin promociones |
-| §7.3 | cd.yml tras CI verde/merge main, GHCR tag SHA, Compose usa imagen | `API_IMAGE`, workflow raíz Git futuro | Variable disponible |
-| §7.4, p6 | Evidencia alerta → train → challenger → comparación → decisión, incluso rechazo | `docs/evidencia/` | Pendiente |
-| §8, p6 | >=1 subgrupo, métrica técnica y tasas; aceptabilidad, costo FP/FN | monitor por edad SSD + memo | Propuesta |
-| §8 | >=3 criterios observables de retirada con métrica/umbral/respuesta | `03_operacion.md`, política | Propuesta |
-| §8 | Interruptor fallback y demostración; revisar supervisión humana PSet 1 | `FORCE_FALLBACK`, pruebas/video | Implementado y probado offline; demostración operacional/video pendiente |
-| §9, p6 | Negocio por lote vs regla/no actuar, efecto de train; responder si valió la pena | notebook 07, exportaciones y memo | Pendiente resultados |
+| §6.4 | Dashboard sistema/modelo/deriva por lote, alertas y reentrenamientos | `grafana/dashboards/batch-monitoring.json` | Implementado: 21 paneles, PSI raw/decisión y tiers warning/alta, filtro CV, marcadores de eventos durables y productor para entrenamientos reales; journal de entrenamiento probado offline |
+| §7.1, p5 | Desempeño persistente o calendario con targets maduros | `retraining/politica.py`, `politica.yml` y Kestra | Hecho offline, en replay de 2.048 SSD solo dispara calendario al lote 8 |
+| §7.2 | Ventana expansiva, mismo pipeline y parámetros del champion | `retraining/reentrenar.py`, ejecutores H200 y CPU | Hecho offline. Entrenar en H200 y probar CUDA→CPU |
+| §7.2 | MLflow con motivo, alias challenger, holdout común y dictamen humano | Kestra, Registry y diario | Hecho offline, con aprobación, rechazo, gate y vencimiento probados. Falta ciclo real |
+| §7.3 | Imagen API por SHA tras CI verde en rama por defecto | `cd.yml` y `API_IMAGE` | Hecho offline. Publicación tras merge pendiente |
+| §7.4, p6 | Alerta → entrenamiento → challenger → comparación → decisión | `tests/test_retraining_cycle.py`, `docs/evidencia/reentrenamiento.md` | Ciclo offline sintético. Demostración con deriva real pendiente |
+| §8, p6 | Subgrupos, aceptabilidad y costo del error | `retraining/etica.py`, `etica.yml` y memo PSet 1 | Fixture enriquecido y supervisión documentados. Auditoría Snowflake pendiente |
+| §8 | Criterios observables e interruptor con regla PSet 3 | `etica.yml`, `retraining/respaldo.py`, `FORCE_FALLBACK` | Tres criterios y conmutación probados offline. Exportar regla real y demostrar |
+| §9, p6 | Costo por lote, regla, no actuar y efecto de ajustes | `retraining/negocio.py` y notebook 08 | Ejecutado sobre evidencia versionada. Falta regla y efecto de un ajuste en replay vivo |
 | §10, p7 | Proyecto único, Compose único, README fuente→retrain | directorio actual, Compose, README | Organización inicial |
 | §10 | Correcciones PSet 1–3, decisiones coherentes, predicción→Gold, pitch actualizado | `docs/cambios.md`, linaje y presentación | Registro iniciado |
 | §11, p7–8 | 10–12 slides, problema/decisión/valor/riesgos/recomendación, diagrama simple | `docs/presentacion/` | Reservado |
@@ -58,13 +56,13 @@ el estado actual cubre implementación y evidencia, además de los pendientes de
 | dbt/ | src/main/dbt/ |
 | spark/ | src/main/python/spark/ |
 | src/datos.py, src/pipeline.py | src/main/python/training/src/ |
-| src/reentrenar.py | src/main/python/retraining/reentrenar.py (pendiente) |
+| src/reentrenar.py | src/main/python/retraining/reentrenar.py |
 | notebooks/01–05 | src/main/python/training/notebooks/ (también 06_reproducir_champion) |
 | notebooks/06_simulacion, 07_analisis | src/main/notebooks/ (06 y 07 presentes, ejecución final pendiente) |
 | api/main.py, esquemas.py | src/main/python/api/ |
 | api/Dockerfile | src/res/docker/custom-images/Dockerfile.pset4.api |
 | monitoreo/ | src/main/python/monitoreo/ |
 | tests/, docs/ | tests/, docs/ |
-| .github/workflows/ | raíz Git real con pset4-ci.yml activo; CD pendiente, guía en src/main/github/workflows/ |
+| .github/workflows/ | raíz Git real con pset4-ci.yml y cd.yml, guía en src/main/github/workflows/ |
 
 Las diferencias de ubicación son deliberadas por la solicitud del equipo. No confundir cumplimiento funcional con nombre de carpeta.

@@ -1,0 +1,51 @@
+#? ==========================================================================================
+#? API de inferencia en el mismo servidor que el registro MLflow.
+#? En la laptop no se usa: ahí corre el servicio `api` de docker-compose.yml.
+#?
+#? MLflow solo escucha en 127.0.0.1:5050 del servidor, que además es compartido. Por eso:
+#?   - red del host: el contenedor llega a MLflow por loopback, sin túnel ni host-gateway;
+#?   - uvicorn escucha solo en 127.0.0.1: no se abre ningún puerto a la red del servidor.
+#?     Desde la laptop: ssh -NT -L 8000:127.0.0.1:8000 <usuario>@<servidor>
+#?
+#? Uso, desde src/main/psets/pset_4 en el servidor:
+#?   API_UID=$(id -u) API_GID=$(id -g) docker compose -f docker-compose.api.yml up -d --build
+#? Detalle y verificación: docs/evidencia/api_h200.md
+#? ==========================================================================================
+#? Un proyecto por cuenta: en un servidor compartido otro "pset_4" chocaría con este.
+name: pset4-api-${USER:-local}
+
+services:
+  api:
+    image: ${API_IMAGE:-pset4-api:local}
+    build:
+      context: .
+      dockerfile: src/res/docker/custom-images/Dockerfile.pset4.api
+    network_mode: host
+    command: ["uvicorn", "api.main:app", "--host", "127.0.0.1", "--port", "${API_PORT:-8000}"]
+    user: "${API_UID:?uid del usuario (id -u)}:${API_GID:?gid del usuario (id -g)}"
+    environment:
+      MLFLOW_TRACKING_URI: ${API_MLFLOW_URI:-http://127.0.0.1:5050}
+      MLFLOW_REGISTRY_URI: ${API_MLFLOW_URI:-http://127.0.0.1:5050}
+      MLFLOW_EXPERIMENTO: ${MLFLOW_EXPERIMENTO:-ssd-failure-mc1}
+      MLFLOW_HTTP_REQUEST_TIMEOUT: ${MLFLOW_HTTP_REQUEST_TIMEOUT:-15}
+      MLFLOW_HTTP_REQUEST_MAX_RETRIES: ${MLFLOW_HTTP_REQUEST_MAX_RETRIES:-1}
+      MODEL_URI: models:/${MLFLOW_MODEL_NAME:-ssd-failure-modelo}@${MLFLOW_MODEL_ALIAS:-champion}
+      FORCE_FALLBACK: ${FORCE_FALLBACK:-false}
+      #? Respaldo empaquetado en la imagen; la regla exportada R_198 no se monta aquí.
+      FALLBACK_MODEL_DIR: /app/fallback
+      TRANSACTIONS_DIR: /workspace/transactions
+      API_LOG_DIR: /var/log/pset4/api
+      API_PORT: ${API_PORT:-8000}
+      #? El uid del servidor no existe en la imagen; HOME escribible para cachés de MLflow.
+      HOME: /tmp
+    volumes:
+      #? Mismas rutas que docker-compose.yml; ambas están en .gitignore.
+      - ./src/res/operational/transactions:/workspace/transactions
+      - ./src/res/logs/api:/var/log/pset4/api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, urllib.request; urllib.request.urlopen(f\"http://127.0.0.1:{os.environ.get('API_PORT', '8000')}/salud\", timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+    restart: unless-stopped

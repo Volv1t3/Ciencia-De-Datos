@@ -43,42 +43,16 @@ Las versiones de imágenes son pins iniciales, no una afirmación de ser las úl
 
 ## Alertas y reentrenamiento
 
-Cada regla debe guardar métrica/umbral/ventana/severidad/receptor/acción. Empezar por log de Kestra;
-correo/Slack requieren configuración posterior. Diseño para calibrar:
-
-| Métrica | Umbral propuesto | Ventana | Severidad | Receptor | Acción |
+| Métrica | Umbral | Ventana | Severidad | Receptor | Acción |
 |---|---|---|---|---|---|
-| PSI por feature | >0.25, validar con lotes limpios | 1 lote | Alta | Equipo datos (log Kestra) | Revisar fuente; KS/chi² de respaldo |
-| Costo frente a regla | Mayor que regla | 2 lotes maduros consecutivos | Alta | Equipo modelo | Evaluar retrain con holdout separado |
-| PR-AUC por evento | < media_CV − 2 std_CV | 2 lotes maduros | Alta | Equipo modelo | Diagnosticar; si límite <=0, no usarlo como único trigger |
+| PSI por feature | Calibrado para edad, pisos por grupo para el resto | 1 lote | Alta | Equipo de datos | Revisar registros de entrada y calidad |
+| Costo servido a k=20 | Mayor que el costo de no actuar, ≥20 eventos | Prefijo maduro acumulado | Alta | Equipo de datos/modelo | Revisar etiquetas y costo. Evaluar el disparador si persiste 2 lotes |
+| PR-AUC por evento | Menor al límite de CV comparable, ≥20 eventos | Prefijo de extensión equivalente | Alta | Equipo de datos/modelo | Diagnosticar una caída y evaluar reentrenamiento si persiste 2 lotes |
 
-PSet 3 tiene variación CV alta; no asumir que media−2std sea un umbral útil. Calibrar con evidencia y combinar con costo.
-Calendario propuesto semanal, domingo 03:00 America/Guayaquil, expresado en `.env`; **aún no hay Schedule activo**.
-Mantener también disparo por desempeño para cubrir la rúbrica. Una ejecución sin nuevos labels debe omitir el entrenamiento con motivo auditable.
+El flujo revisa el resultado tras producción, los domingos a las 03:00 en Guayaquil o por ejecución manual. Si carece de disparador o soporte, persiste la decisión negativa. La pausa dura hasta 24 horas y solo un dictamen favorable con mejora económica mueve el champion. El H200 ajusta con el snapshot de PSet 3 y el coordinador conserva el diario y el estado de alias. [Política, evidencia y comandos](evidencia/reentrenamiento.md).
 
-Ventana propuesta: histórico maduro más lotes nuevos maduros. Reservar el lote etiquetado más reciente para evaluación,
-excluirlo de ambos entrenamientos y respetar embargo 30 días; si no se puede demostrar independencia, no promocionar.
-Reentrenar mismos hiperparámetros/preparación; no repetir tuning. Registrar fase=reentrenamiento, motivo, ventana, hashes, seed y commit.
+Para un nuevo replay tras promoción, el lazo verifica el parentesco de versiones y corridas hasta el champion original de la CV. Se consulta la ventana nueva de entrenamiento. La CV técnica heredada queda descriptiva y la calibración PSI anterior queda explícitamente desactivada hasta calibrar el nuevo ajuste. Los replays de fechas anteriores al embargo de un champion reentrenado son diagnósticos retrospectivos.
 
-Verificación 2026-12-02: la inspección live de 192 runs MLflow confirmó que la std CV existente es de PR-AUC, no de costo. El costo FP/FN se calcula con OOF agrupado y se exporta por k en notebook 05, sin costos por fold registrados. El commit posterior `37d69c69` ya aporta costos por fold y su std, validados en `docs/evidencia/pset3_costos_cv/`. La calibración económica sigue pendiente de alinear política, ventana y k; ver `docs/evidencia/promocion_pset3_negocio.md` y su snapshot JSON. Se necesitan OOF pareadas reales y fijar k/política antes de implementar el gate.
+## Ética, respaldo y resultado
 
-Promoción implementada en `retraining/promocion.py`: costo(champion) − costo(challenger) > desviación de diferencias de costo entre pliegues emparejados,
-ambos evaluados a igual k/presupuesto/ventana. Calcular esa desviación con costos; no comparar unidades de costo con std de PR-AUC.
-Ver `docs/evidencia/promocion_y_rollback.md` para contratos, política de presupuesto, k explícito y prueba live. El CLI implementa plan, promoción explícita, rollback y reconciliación. La pausa del futuro flujo Kestra §7 se integrará aparte. Solo si cumple, pasar a pausa humana; guardar aprobación o rechazo y motivo. Rechazo conserva champion.
-Modelo y código tienen riesgos distintos: CI puede publicar imagen, pero no demuestra mejora económica de un modelo nuevo.
-La aprobación en Kestra es un requisito del producto final; no una solicitud de permiso para organizar estos archivos.
-
-## Ética, supervisión y retirada
-
-Subgrupo propuesto: edad del SSD con cortes definidos desde train, soporte de eventos y tasas por decisión.
-No usar MODEL_CODE como segmentación artificial: el caso ya es MC1. Comparar costo de reemplazos innecesarios para mantenimiento
-(FP) y fallas no anticipadas para operaciones/usuarios del almacenamiento (FN).
-La acción propuesta es enviar a revisión de mantenimiento; verificar la redacción exacta y supervisión humana con el memo PSet 1 pendiente.
-
-Tres criterios propuestos (validar umbrales y observabilidad):
-
-1. Costo > baseline durante 2 lotes maduros tras retrain: activar baseline y revisar continuidad del modelo.
-2. Ausencia de modelo válido o contrato incompatible en una carga: usar baseline validado, alertar y bloquear promoción.
-3. PR-AUC de un subgrupo cae >50% frente a su referencia en 2 ventanas maduras con soporte suficiente: revisión humana, ajuste o fallback del grupo; fijar soporte mínimo antes de activar.
-
-FORCE_FALLBACK está implementado y probado con el baseline real. Falta la demostración operacional auditada y su inclusión en el video.
+Se reporta desempeño por edad original. El equipo de almacenamiento/SRE conserva control de los tickets y del interruptor `FORCE_FALLBACK`. Los tres criterios de retirada están configurados en `src/res/config/retraining/etica.yml`. La regla R_198 se habilita tras exportar su CDF ajustada y su umbral. El registro por lote distingue el costo del champion servido, la regla y no actuar. [Evidencia y límites](evidencia/etica_y_negocio.md).
