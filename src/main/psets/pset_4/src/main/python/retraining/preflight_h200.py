@@ -19,7 +19,11 @@ def command(*args):
 
 
 def accessible(path):
-    if not path.is_file() or not os.access(path, os.R_OK):
+    try:
+        readable = path.is_file() and os.access(path, os.R_OK)
+    except PermissionError:
+        readable = False
+    if not readable:
         raise SystemExit(f'El UID {os.getuid()} no puede leer {path}. Solicitar acceso al dueño del snapshot.')
     return path
 

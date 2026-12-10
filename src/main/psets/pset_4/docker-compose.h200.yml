@@ -4,6 +4,11 @@ services:
     image: ${PSET4_H200_IMAGE:?indicar imagen PSet 3 compatible}
     container_name: ${PSET4_H200_CONTAINER:?indicar contenedor propio}
     user: "${PSET4_H200_UID:?uid del usuario SSH}:${PSET4_H200_GID:?gid del usuario SSH}"
+    # La imagen RAPIDS deja /opt/conda solo al grupo conda (gid 1001 en la imagen PSet 3).
+    group_add: ["${PSET4_H200_CONDA_GID:-1001}"]
+    # El entrypoint RAPIDS solo imprime la licencia e instala extras opcionales, y no es
+    # ejecutable para UIDs ajenos a la imagen. El entrenador no lo necesita.
+    entrypoint: ["sleep", "infinity"]
     network_mode: host
     read_only: true
     tmpfs: [/tmp]
@@ -33,7 +38,6 @@ services:
         bind:
           create_host_path: false
       - ./src/res/operational/h200-jobs:/workspace/h200-jobs
-    command: ["sleep", "infinity"]
     deploy:
       resources:
         reservations:
