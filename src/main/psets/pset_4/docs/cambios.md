@@ -27,3 +27,5 @@ Los scripts H200 heredados son referencias históricas; sus rutas/servicios aún
 | Poco soporte de desempeño en el replay | `retraining/politica.py`: 20 eventos, racha de 2 y calendario de 8. Se registra la decisión real por lote |
 | Respaldo histórico constante frente a la regla de negocio | `retraining/respaldo.py`: exporta CDF R_198 y calibra con el presupuesto de CV. API declara la variante activa |
 | PSet 1 · precaución antes de intervenir | `docs/evidencia/etica_y_negocio.md`: revisión de tickets, omisiones y diferencias por edad. Notebook 08 actualiza el escenario de costos |
+
+2026-12-10: API de inferencia desplegada en el H200 junto al registro MLflow: `docker-compose.api-h200.yml` (red del host, uvicorn solo en loopback, uid/gid de la cuenta SSH) y `src/res/docker/desplegar_api_h200.sh` (copia HEAD, construye `pset4-api-h200:<sha>`, verifica `/salud` y `/modelo`). Champion v5 servido sin respaldo; los 5 casos de regresión coinciden por túnel. Ver docs/evidencia/api_h200.md.
