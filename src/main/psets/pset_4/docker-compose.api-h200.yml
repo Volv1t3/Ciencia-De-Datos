@@ -1,0 +1,50 @@
+#? ==========================================================================================
+#? API de inferencia servida desde el H200, junto al registro MLflow del equipo.
+#? No se usa en la laptop: ahí corre el servicio `api` de docker-compose.yml.
+#?
+#? En el H200, MLflow solo escucha en 127.0.0.1:5050 y el servidor es compartido. Por eso:
+#?   - red del host: el contenedor llega a MLflow por loopback, sin túnel ni host-gateway;
+#?   - uvicorn escucha solo en 127.0.0.1: no se abre ningún puerto a la red del servidor.
+#?     Desde la laptop: ssh -NT -L 8000:127.0.0.1:8000 <usuario>@<host H200>
+#?
+#? Lo despliega src/res/docker/desplegar_api_h200.sh, que copia el commit exacto al H200
+#? y pasa las variables de abajo. Detalle y verificación: docs/evidencia/api_h200.md
+#? ==========================================================================================
+services:
+  api:
+    image: ${API_IMAGE:?fijar imagen con el commit desplegado}
+    build:
+      context: .
+      dockerfile: src/res/docker/custom-images/Dockerfile.pset4.api
+    network_mode: host
+    command: ["uvicorn", "api.main:app", "--host", "127.0.0.1", "--port", "${API_PORT:-8000}"]
+    user: "${API_UID:?uid del usuario SSH}:${API_GID:?gid del usuario SSH}"
+    labels:
+      org.pset4.role: api-h200
+      org.pset4.commit: ${API_GIT_COMMIT:?fijar commit SHA}
+    environment:
+      MLFLOW_TRACKING_URI: ${PSET4_H200_MLFLOW_URI:-http://127.0.0.1:5050}
+      MLFLOW_REGISTRY_URI: ${PSET4_H200_MLFLOW_URI:-http://127.0.0.1:5050}
+      MLFLOW_EXPERIMENTO: ${MLFLOW_EXPERIMENTO:-ssd-failure-mc1}
+      MLFLOW_HTTP_REQUEST_TIMEOUT: ${MLFLOW_HTTP_REQUEST_TIMEOUT:-15}
+      MLFLOW_HTTP_REQUEST_MAX_RETRIES: ${MLFLOW_HTTP_REQUEST_MAX_RETRIES:-1}
+      MODEL_URI: models:/${MLFLOW_MODEL_NAME:-ssd-failure-modelo}@${MLFLOW_MODEL_ALIAS:-champion}
+      FORCE_FALLBACK: ${FORCE_FALLBACK:-false}
+      #? Respaldo empaquetado en la imagen; la regla exportada R_198 no se monta en el H200.
+      FALLBACK_MODEL_DIR: /app/fallback
+      TRANSACTIONS_DIR: /workspace/transactions
+      API_LOG_DIR: /var/log/pset4/api
+      API_PORT: ${API_PORT:-8000}
+      #? El uid del H200 no existe en la imagen; HOME escribible para cachés de MLflow.
+      HOME: /tmp
+    volumes:
+      #? Fuera del directorio del código: un redespliegue reemplaza el código, no la auditoría.
+      - ${API_TRANSACTIONS_DIR_HOST:?directorio de transacciones}:/workspace/transactions
+      - ${API_LOGS_DIR_HOST:?directorio de logs}:/var/log/pset4/api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, urllib.request; urllib.request.urlopen(f\"http://127.0.0.1:{os.environ.get('API_PORT', '8000')}/salud\", timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+    restart: unless-stopped
