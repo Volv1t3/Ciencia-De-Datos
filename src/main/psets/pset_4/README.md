@@ -113,14 +113,13 @@ La compilación local se conserva con `API_IMAGE=pset4-api:local` y `up -d --bui
 
 ## API en el H200
 
-La API también corre en el H200, junto al registro MLflow: red del host, uvicorn en `127.0.0.1:8000` y acceso desde la laptop por túnel SSH. Se despliega el commit HEAD con:
+La API también corre en el H200, junto al registro MLflow: red del host, uvicorn en `127.0.0.1:8000` y acceso desde la laptop por túnel SSH. En el H200, desde este directorio:
 
 ```bash
-PSET4_H200_HOST=172.28.230.10 PSET4_H200_USER=<usuario> src/res/docker/desplegar_api_h200.sh
-ssh -NT -L 8000:127.0.0.1:8000 <usuario>@172.28.230.10   # luego http://localhost:8000/docs
+API_UID=$(id -u) API_GID=$(id -g) docker compose -f docker-compose.api.yml up -d --build
 ```
 
-Arquitectura, operación, verificación y límites: [API de inferencia en el H200](docs/evidencia/api_h200.md).
+Desde la laptop: `ssh -NT -L 8000:127.0.0.1:8000 <usuario>@172.28.230.10` y luego `http://localhost:8000/docs`. Arquitectura, operación, verificación y límites: [API de inferencia en el H200](docs/evidencia/api_h200.md).
 
 ## Validación y desarrollo
 
