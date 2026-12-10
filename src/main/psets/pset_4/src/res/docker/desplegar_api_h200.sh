@@ -49,7 +49,7 @@ if [[ -n $(git status --porcelain -- "${paths[@]}") ]]; then
 fi
 
 echo "Copiando $short a $user@$host:~/$remote_dir" >&2
-git archive --format=tar "HEAD:$prefix" "${paths[@]}" |
+git -C "$(git rev-parse --show-toplevel)" archive --format=tar "HEAD:$prefix" "${paths[@]}" |
   "${ssh_cmd[@]}" "$user@$host" "mkdir -p ~/$remote_dir && cat > ~/$remote_dir/src.tar"
 
 echo "Construyendo y levantando pset4-api-h200:$short" >&2
