@@ -107,3 +107,37 @@ def test_simulation_context_is_audited_but_never_a_model_feature(tmp_path):
         assert changed.status_code==409
         context['TARGET_30D']=1
         assert client.post('/predecir',json={'R_198':1.},headers={'X-Simulation-Context':json.dumps(context)}).status_code==422
+
+def test_metrics_separate_validation_from_server_errors():
+    """Semana 13: /metrics distingue la entrada inválida (422) del fallo del servicio (5xx)."""
+    from prometheus_client import REGISTRY
+
+    def count(status):
+        labels = {'method': 'POST', 'route': '/predecir', 'status': status}
+        return REGISTRY.get_sample_value('pset4_http_requests_total', labels) or 0.0
+
+    class Broken(Pipeline):
+        def predict_proba(self, frame):
+            raise RuntimeError('modelo roto')
+
+    class BreakingLoader(Loader):
+        broken = False
+        def load(self, current):
+            snapshot = super().load(current)
+            if not self.broken:
+                return snapshot
+            schema = build_schema([{'name': 'R_198', 'type': 'double'}])
+            return Snapshot('ssd-failure-modelo', 'champion', '7', 'run', 0.7, Broken(), schema, ('R_198',))
+
+    loader = BreakingLoader()
+    app = create_app(loader)
+    before = {status: count(status) for status in ('200', '422', '503')}
+    with TestClient(app) as client:
+        assert client.post('/predecir', json={'R_198': 1.0}).status_code == 200
+        assert client.post('/predecir', json={}).status_code == 422
+        loader.broken = True
+        app.state.registry.refresh()
+        assert client.post('/predecir', json={'R_198': 1.0}).status_code == 503
+        exposed = client.get('/metrics').text
+    assert {status: count(status) - before[status] for status in before} == {'200': 1, '422': 1, '503': 1}
+    assert 'pset4_http_request_duration_seconds_bucket' in exposed
