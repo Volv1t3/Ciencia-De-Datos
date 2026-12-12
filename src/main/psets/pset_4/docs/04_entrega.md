@@ -1,6 +1,6 @@
 # Evidencia y entrega final
 
-Hay evidencia de simulación, registro, rollback, ingesta y monitoreo en `docs/evidencia/`. No equivale a producción real ni a un ciclo de reentrenamiento completado. El inventario actualizado de faltantes está en [05_pendientes.md](05_pendientes.md).
+Hay evidencia de simulación, registro, rollback y monitoreo en `docs/evidencia/`, más el ciclo sintético de reentrenamiento, fixture de edad y notebook 08 ejecutado. El ciclo live, la publicación GHCR y los CSV de corridas se completan siguiendo [el runbook](evidencia/reentrenamiento.md). El inventario actualizado de faltantes está en [05_pendientes.md](05_pendientes.md).
 
 ## Exportaciones y archivos
 

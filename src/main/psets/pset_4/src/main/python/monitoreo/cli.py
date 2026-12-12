@@ -17,6 +17,8 @@ from monitoreo.deriva import reference,compare
 from monitoreo.assessment import assess
 from monitoreo.alert_lifecycle import AlertLedger
 from monitoreo.notifications import notify_once
+from monitoreo.linaje import monitored_lineage, bound_calibration
+from registry.client import Client
 
 ROOT=Path(os.getenv('SIMULATIONS_DIR','/workspace/simulations'))
 CONFIG=Path(os.getenv('MONITORING_CONFIG_DIR','/app/monitoring-config'))
@@ -28,22 +30,26 @@ def create_reference(store):
     if existing:
         if existing['run_id']!=contract['run_id']:raise ValueError('Frozen reference mismatch')
         return existing
-    # Actual fitted model window, deliberately preserving its documented protocol defect.
+    cv = json.loads((CONFIG / 'cv.json').read_text())
+    bindings = {}
+    if cv['run_id'] != contract['run_id']:
+        config = Path(os.getenv('REGISTRY_CONFIG_DIR', '/app/registry-config'))
+        bindings = json.loads((config / 'reference.json').read_text())
+    lineage = monitored_lineage(Client(os.getenv('MLFLOW_REGISTRY_URI', 'http://127.0.0.1:5050')),
+                                contract, cv, bindings)
+    start, end = lineage['window']
     query=feature_query(manifest['config']['source'],contract['columns'],128)
-    query=query.replace("'2019-11-01'::DATE AND '2019-11-30'::DATE","'2018-01-01'::DATE AND '2019-09-30'::DATE")
+    query=query.replace("'2019-11-01'::DATE AND '2019-11-30'::DATE",f"'{start}'::DATE AND '{end}'::DATE")
     query+=" ORDER BY SHA2(SSD_KEY || TO_VARCHAR(OBSERVATION_DATE),256) LIMIT 2048"
     with connect() as conn:
         with conn.cursor() as c:
             c.execute(query); rows=c.fetchall(); names=[x[0] for x in c.description];query_id=c.sfqid
     frame=[dict(zip(names,r)) for r in rows]
     result={'version':contract['version'],'run_id':contract['run_id'],'rows':len(rows),
-      'window':['2018-01-01','2019-09-30'],'protocol_warning':'Actual model fit includes July; not corrected training',
+      **lineage,
       'sampling':'128 hash-selected SSDs, then 2048 hash-selected SSD-days; clustered distribution approximation, not exact fitted sample',
       'query_id':query_id,'query_sha256':hashlib.sha256(query.encode()).hexdigest(),
       'features':{name:reference([r[name] for r in frame]) for name in contract['columns']}}
-    # CV snapshot is supplied alongside configuration, never inferred from test results.
-    result['cv']=json.loads((CONFIG/'cv.json').read_text())
-    if result['cv']['run_id']!=contract['run_id']:raise ValueError('CV run does not match model')
     store.write('monitoring_reference.json',result)
     return result
 
@@ -55,11 +61,12 @@ def monitor(store, batch_id):
     ledger=AlertLedger(store)
     config=yaml.safe_load((CONFIG/'alertas.yml').read_text())
     calibration_path=CONFIG/'psi_calibration.json'
-    calibration=None
+    calibration = None
+    calibration_status = 'uncalibrated_default'
     if calibration_path.exists():
-        from monitoreo.calibration import validate_binding
-        calibration=validate_binding(json.loads(calibration_path.read_text()),ref)
-        config={**config,'feature_thresholds':calibration['feature_thresholds']}
+        calibration, calibration_status = bound_calibration(json.loads(calibration_path.read_text()), ref)
+        if calibration:
+            config = {**config, 'feature_thresholds': calibration['feature_thresholds']}
     if config.get('notification_policy','never_renotify')!='never_renotify':raise ValueError('Only never_renotify is supported')
     ns=operations_namespace();identity=manifest['simulation_id']
     with connect() as conn:
@@ -95,7 +102,7 @@ def monitor(store, batch_id):
                 business_path=CONFIG/'business_cv.json'
                 business_cv=json.loads(business_path.read_text()) if business_path.exists() else None
                 report={'psi_calibration_id':calibration['calibration_id'] if calibration else None,
-                    'psi_calibration_status':calibration['status'] if calibration else 'uncalibrated_default',
+                    'psi_calibration_status':calibration_status,
                     'business_cv_reference':business_cv,'business_cv_comparable':False,
                     'business_cv_reason':'two_month_budget_policy_vs_prefix_fixed_threshold; CSV has no run binding',
                     'cv_reference':cv,'rows':len(rows),'features':features,'mature_performance':performance,

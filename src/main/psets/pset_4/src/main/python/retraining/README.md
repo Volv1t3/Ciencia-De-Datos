@@ -1,5 +1,8 @@
-# Evaluación y promoción
+# Reentrenamiento y auditoría
 
-`evidence.py` define la evaluación compartida y madura. `evaluacion.py` aplica el presupuesto CV a scores reales, sin usar labels para elegir el umbral. `promocion.py` compara mejora de costo con variación económica entre folds. El control del registro reside en `registry/`, separado de entrenar modelos.
+- `politica.py` evalúa prefijos maduros. `reentrenar.py decision` registra el disparador o su ausencia y reserva el holdout.
+- `ejecutor.py` transporta el mismo JSON a CPU local o al H200. `run.py` conserva marcadores en SQLite. El receptor guarda un resultado por intento.
+- `evaluacion.py` aplica presupuesto de CV sin consultar etiquetas para fijar el umbral. `promocion.py` calcula la mejora frente a la variación entre pliegues. `review` persiste el dictamen y usa las transiciones del registro.
+- `respaldo.py` exporta la regla R_198. `etica.py` audita subgrupos y recomienda retirada. `negocio.py` calcula costos por prefijo y por incremento.
 
-El entrenamiento y la aprobación humana de Kestra pertenecen al §7 y siguen pendientes. Ver `docs/evidencia/promocion_y_rollback.md`.
+[Comandos H200 y laptop, límites y evidencia](../../../../docs/evidencia/reentrenamiento.md).

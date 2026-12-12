@@ -33,7 +33,7 @@ def paired_variation(csv_path: str | Path, champion: str, challenger: str, k: in
 
 def decide(champion: Evaluation, challenger: Evaluation, csv_path: str | Path) -> dict:
     champion.validate();challenger.validate()
-    for field in ('model_name','dataset_sha256','labels_sha256','window_start','window_end','k','rows','events','policy'):
+    for field in ('model_name','dataset_sha256','labels_sha256','window_start','window_end','as_of','k','rows','events','policy'):
         if getattr(champion,field)!=getattr(challenger,field):raise ValueError('Comparison mismatch: '+field)
     if champion.version==challenger.version or champion.run_id==challenger.run_id:raise ValueError('Compare distinct registered models')
     if not np.isclose(champion.exposure_ssd_months,challenger.exposure_ssd_months,rtol=1e-12):raise ValueError('Comparison exposure mismatch')

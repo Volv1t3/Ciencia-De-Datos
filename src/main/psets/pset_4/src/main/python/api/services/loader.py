@@ -29,6 +29,10 @@ class Loader:
         pipeline = mlflow.sklearn.load_model(uri)
         if not hasattr(pipeline, "predict_proba"):
             raise ValueError("El artefacto debe incluir el pipeline clasificador completo")
+        estimator = getattr(pipeline, 'named_steps', {}).get('modelo')
+        if hasattr(estimator, 'get_booster'):
+            # Cambiar solo el dispositivo del booster evita reenviar scale_pos_weight="balanced".
+            estimator.get_booster().set_param({'device': 'cpu'})
         columns = tuple(schema.model_fields)
         if tuple(pipeline.feature_names_in_) != columns:
             raise ValueError("La firma no coincide con las features del pipeline")

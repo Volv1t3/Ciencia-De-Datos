@@ -1,0 +1,931 @@
+{
+ "protocolo": {
+  "fijado": "2026-12-08T00:44:11.892383+00:00",
+  "seleccion": "Mayor PR-AUC por evento media en los 4 pliegues del PSet 3 (datos <= 2019-09-30), solo entre variantes que superan a base en >= 3 de 4 pliegues.",
+  "etapa_2": "Combinar la mejor variante que pase la regla de cada grupo; además promedio de 5 semillas.",
+  "confirmacion": "Una sola evaluación en octubre de 2019 (entrenando hasta 2019-08-31) de base y la elegida.",
+  "secundarias": "Aciertos con presupuesto 2.5458/1000, costo k=20 y PR-AUC con edad +365. No eligen.",
+  "grupos": {
+   "features": [
+    "sin_edad",
+    "sin_edad_contadores"
+   ],
+   "etiqueta": [
+    "sin_tardias"
+   ],
+   "peso": [
+    "spw1",
+    "spw_raiz"
+   ],
+   "tiempo": [
+    "ventana9m",
+    "recencia180"
+   ],
+   "muestra": [
+    "sanos50"
+   ]
+  }
+ },
+ "enmienda": {
+  "fijada": "2026-12-08T03:19:25.103158+00:00",
+  "antes_de_ver_octubre": true,
+  "principal": "recencia180+spw1+sanos50+semillas5 (elegida por la regla de CV)",
+  "secundaria": "recencia180: mejor en aciertos y costo en CV; la principal cae de 54 a 12 aciertos en el pliegue 3. Exploratoria."
+ },
+ "resultados": [
+  {
+   "variante": "base+semillas5",
+   "pliegue": 0,
+   "pr_auc": 0.005679937047909792,
+   "pr_auc_edad365": 0.004800620284379753,
+   "alertas": 875,
+   "aciertos": 20,
+   "aciertos_edad365": 20,
+   "alertas_edad365": 876,
+   "eventos": 801,
+   "exposicion": 346061.3333333333,
+   "costo20": 47.607167900873065,
+   "seg": 301.0083932876587
+  },
+  {
+   "variante": "base+semillas5",
+   "pliegue": 1,
+   "pr_auc": 0.04949694426208899,
+   "pr_auc_edad365": 0.04973447061383966,
+   "alertas": 898,
+   "aciertos": 169,
+   "aciertos_edad365": 167,
+   "alertas_edad365": 894,
+   "eventos": 1850,
+   "exposicion": 356106.2,
+   "costo20": 96.45718047032037,
+   "seg": 398.63940477371216
+  },
+  {
+   "variante": "base+semillas5",
+   "pliegue": 2,
+   "pr_auc": 0.013892943758734963,
+   "pr_auc_edad365": 0.013799499465910171,
+   "alertas": 855,
+   "aciertos": 91,
+   "aciertos_edad365": 92,
+   "alertas_edad365": 867,
+   "eventos": 2821,
+   "exposicion": 340864.13333333336,
+   "costo20": 162.42248622227194,
+   "seg": 430.0382168292999
+  },
+  {
+   "variante": "base+semillas5",
+   "pliegue": 3,
+   "pr_auc": 0.014517200384197359,
+   "pr_auc_edad365": 0.014535095280796996,
+   "alertas": 857,
+   "aciertos": 60,
+   "aciertos_edad365": 59,
+   "alertas_edad365": 852,
+   "eventos": 3305,
+   "exposicion": 345940.26666666666,
+   "costo20": 189.90850828967777,
+   "seg": 117.96391940116882
+  },
+  {
+   "variante": "base",
+   "pliegue": 0,
+   "pr_auc": 0.005328788174492157,
+   "pr_auc_edad365": 0.004712835728614143,
+   "alertas": 876,
+   "aciertos": 21,
+   "aciertos_edad365": 20,
+   "alertas_edad365": 878,
+   "eventos": 801,
+   "exposicion": 346061.3333333333,
+   "costo20": 47.54937467732117,
+   "seg": 80.64538645744324
+  },
+  {
+   "variante": "base",
+   "pliegue": 1,
+   "pr_auc": 0.04862235119511424,
+   "pr_auc_edad365": 0.04860512359479954,
+   "alertas": 904,
+   "aciertos": 167,
+   "aciertos_edad365": 152,
+   "alertas_edad365": 829,
+   "eventos": 1850,
+   "exposicion": 356106.2,
+   "costo20": 96.59197172079564,
+   "seg": 91.3531424999237
+  },
+  {
+   "variante": "base",
+   "pliegue": 2,
+   "pr_auc": 0.013680127875913927,
+   "pr_auc_edad365": 0.013584616111351117,
+   "alertas": 864,
+   "aciertos": 89,
+   "aciertos_edad365": 91,
+   "alertas_edad365": 867,
+   "eventos": 2821,
+   "exposicion": 340864.13333333336,
+   "costo20": 162.5721059534571,
+   "seg": 125.8637957572937
+  },
+  {
+   "variante": "base",
+   "pliegue": 3,
+   "pr_auc": 0.014478539394006347,
+   "pr_auc_edad365": 0.014453163069590437,
+   "alertas": 847,
+   "aciertos": 54,
+   "aciertos_edad365": 54,
+   "alertas_edad365": 870,
+   "eventos": 3305,
+   "exposicion": 345940.26666666666,
+   "costo20": 190.24382629448166,
+   "seg": 42.98054337501526
+  },
+  {
+   "variante": "recencia180+semillas5",
+   "pliegue": 0,
+   "pr_auc": 0.00581395606347757,
+   "pr_auc_edad365": 0.005272729172357892,
+   "alertas": 874,
+   "aciertos": 18,
+   "aciertos_edad365": 19,
+   "alertas_edad365": 876,
+   "eventos": 801,
+   "exposicion": 346061.3333333333,
+   "costo20": 47.72564400915445,
+   "seg": 292.5955994129181
+  },
+  {
+   "variante": "recencia180+semillas5",
+   "pliegue": 1,
+   "pr_auc": 0.057427716412516656,
+   "pr_auc_edad365": 0.05771145673844817,
+   "alertas": 898,
+   "aciertos": 181,
+   "aciertos_edad365": 182,
+   "alertas_edad365": 903,
+   "eventos": 1850,
+   "exposicion": 356106.2,
+   "costo20": 95.74952640532516,
+   "seg": 393.8253331184387
+  },
+  {
+   "variante": "recencia180+semillas5",
+   "pliegue": 2,
+   "pr_auc": 0.01582121536104355,
+   "pr_auc_edad365": 0.015591757313578364,
+   "alertas": 817,
+   "aciertos": 108,
+   "aciertos_edad365": 111,
+   "alertas_edad365": 842,
+   "eventos": 2821,
+   "exposicion": 340864.13333333336,
+   "costo20": 161.26366673564166,
+   "seg": 462.2695002555847
+  },
+  {
+   "variante": "recencia180+semillas5",
+   "pliegue": 3,
+   "pr_auc": 0.015249509612489113,
+   "pr_auc_edad365": 0.015190371369640255,
+   "alertas": 777,
+   "aciertos": 65,
+   "aciertos_edad365": 65,
+   "alertas_edad365": 785,
+   "eventos": 3305,
+   "exposicion": 345940.26666666666,
+   "costo20": 189.37373388546462,
+   "seg": 119.4199948310852
+  },
+  {
+   "variante": "recencia180+spw1+sanos50+semillas5",
+   "pliegue": 0,
+   "pr_auc": 0.006290089004406965,
+   "pr_auc_edad365": 0.006296730222007952,
+   "alertas": 860,
+   "aciertos": 23,
+   "aciertos_edad365": 24,
+   "alertas_edad365": 876,
+   "eventos": 801,
+   "exposicion": 346061.3333333333,
+   "costo20": 47.38177432902068,
+   "seg": 186.33796310424805
+  },
+  {
+   "variante": "recencia180+spw1+sanos50+semillas5",
+   "pliegue": 1,
+   "pr_auc": 0.05880619662981805,
+   "pr_auc_edad365": 0.05882675684922358,
+   "alertas": 897,
+   "aciertos": 188,
+   "aciertos_edad365": 188,
+   "alertas_edad365": 896,
+   "eventos": 1850,
+   "exposicion": 356106.2,
+   "costo20": 95.33392004969303,
+   "seg": 210.37619066238403
+  },
+  {
+   "variante": "recencia180+spw1+sanos50+semillas5",
+   "pliegue": 2,
+   "pr_auc": 0.02635574407539648,
+   "pr_auc_edad365": 0.025351908036392735,
+   "alertas": 855,
+   "aciertos": 128,
+   "aciertos_edad365": 122,
+   "alertas_edad365": 854,
+   "eventos": 2821,
+   "exposicion": 340864.13333333336,
+   "costo20": 160.14298561186254,
+   "seg": 240.78704285621643
+  },
+  {
+   "variante": "recencia180+spw1+sanos50+semillas5",
+   "pliegue": 3,
+   "pr_auc": 0.01380942310817808,
+   "pr_auc_edad365": 0.013593195385266097,
+   "alertas": 876,
+   "aciertos": 12,
+   "aciertos_edad365": 10,
+   "alertas_edad365": 874,
+   "eventos": 3305,
+   "exposicion": 345940.26666666666,
+   "costo20": 192.87722890117448,
+   "seg": 371.223192691803
+  },
+  {
+   "variante": "recencia180+spw1+sanos50",
+   "pliegue": 0,
+   "pr_auc": 0.007101359064253135,
+   "pr_auc_edad365": 0.0068271338660466415,
+   "alertas": 865,
+   "aciertos": 24,
+   "aciertos_edad365": 24,
+   "alertas_edad365": 874,
+   "eventos": 801,
+   "exposicion": 346061.3333333333,
+   "costo20": 47.33553975017916,
+   "seg": 52.568138122558594
+  },
+  {
+   "variante": "recencia180+spw1+sanos50",
+   "pliegue": 1,
+   "pr_auc": 0.05714458372708167,
+   "pr_auc_edad365": 0.05699204353475996,
+   "alertas": 905,
+   "aciertos": 189,
+   "aciertos_edad365": 188,
+   "alertas_edad365": 898,
+   "eventos": 1850,
+   "exposicion": 356106.2,
+   "costo20": 95.29741408602266,
+   "seg": 56.31109142303467
+  },
+  {
+   "variante": "recencia180+spw1+sanos50",
+   "pliegue": 2,
+   "pr_auc": 0.02157203381359847,
+   "pr_auc_edad365": 0.02084161497731237,
+   "alertas": 844,
+   "aciertos": 126,
+   "aciertos_edad365": 122,
+   "alertas_edad365": 867,
+   "eventos": 2821,
+   "exposicion": 340864.13333333336,
+   "costo20": 160.2339309386614,
+   "seg": 63.386759996414185
+  },
+  {
+   "variante": "recencia180+spw1+sanos50",
+   "pliegue": 3,
+   "pr_auc": 0.0134404470635548,
+   "pr_auc_edad365": 0.01321495856158709,
+   "alertas": 841,
+   "aciertos": 10,
+   "aciertos_edad365": 11,
+   "alertas_edad365": 845,
+   "eventos": 3305,
+   "exposicion": 345940.26666666666,
+   "costo20": 192.8974636083609,
+   "seg": 88.35406136512756
+  },
+  {
+   "variante": "recencia180",
+   "pliegue": 0,
+   "pr_auc": 0.0058467096473211865,
+   "pr_auc_edad365": 0.005338201040034479,
+   "alertas": 878,
+   "aciertos": 19,
+   "aciertos_edad365": 20,
+   "alertas_edad365": 878,
+   "eventos": 801,
+   "exposicion": 346061.3333333333,
+   "costo20": 47.67651976913534,
+   "seg": 76.72751903533936
+  },
+  {
+   "variante": "recencia180",
+   "pliegue": 1,
+   "pr_auc": 0.05820619161042116,
+   "pr_auc_edad365": 0.0585368629586256,
+   "alertas": 892,
+   "aciertos": 187,
+   "aciertos_edad365": 190,
+   "alertas_edad365": 903,
+   "eventos": 1850,
+   "exposicion": 356106.2,
+   "costo20": 95.37885046651813,
+   "seg": 83.90831470489502
+  },
+  {
+   "variante": "recencia180",
+   "pliegue": 2,
+   "pr_auc": 0.015773263683743113,
+   "pr_auc_edad365": 0.015434160854290595,
+   "alertas": 861,
+   "aciertos": 114,
+   "aciertos_edad365": 108,
+   "alertas_edad365": 852,
+   "eventos": 2821,
+   "exposicion": 340864.13333333336,
+   "costo20": 161.02310167765768,
+   "seg": 130.26062989234924
+  },
+  {
+   "variante": "recencia180",
+   "pliegue": 3,
+   "pr_auc": 0.015265822011639677,
+   "pr_auc_edad365": 0.015163314117215637,
+   "alertas": 879,
+   "aciertos": 65,
+   "aciertos_edad365": 65,
+   "alertas_edad365": 871,
+   "eventos": 3305,
+   "exposicion": 345940.26666666666,
+   "costo20": 189.66858247589565,
+   "seg": 36.14285969734192
+  },
+  {
+   "variante": "sanos50",
+   "pliegue": 0,
+   "pr_auc": 0.004522424465632384,
+   "pr_auc_edad365": 0.0046279432634702185,
+   "alertas": 878,
+   "aciertos": 19,
+   "aciertos_edad365": 19,
+   "alertas_edad365": 878,
+   "eventos": 801,
+   "exposicion": 346061.3333333333,
+   "costo20": 47.67651976913534,
+   "seg": 43.77720236778259
+  },
+  {
+   "variante": "sanos50",
+   "pliegue": 1,
+   "pr_auc": 0.05192060069722397,
+   "pr_auc_edad365": 0.05198860022490242,
+   "alertas": 896,
+   "aciertos": 161,
+   "aciertos_edad365": 161,
+   "alertas_edad365": 897,
+   "eventos": 1850,
+   "exposicion": 356106.2,
+   "costo20": 96.9233335448807,
+   "seg": 55.7901508808136
+  },
+  {
+   "variante": "sanos50",
+   "pliegue": 2,
+   "pr_auc": 0.017833232545975804,
+   "pr_auc_edad365": 0.01778144497717444,
+   "alertas": 860,
+   "aciertos": 114,
+   "aciertos_edad365": 114,
+   "alertas_edad365": 864,
+   "eventos": 2821,
+   "exposicion": 340864.13333333336,
+   "costo20": 161.02016795743836,
+   "seg": 61.60398864746094
+  },
+  {
+   "variante": "sanos50",
+   "pliegue": 3,
+   "pr_auc": 0.015212476630271046,
+   "pr_auc_edad365": 0.01511914161525815,
+   "alertas": 823,
+   "aciertos": 62,
+   "aciertos_edad365": 62,
+   "alertas_edad365": 837,
+   "eventos": 3305,
+   "exposicion": 345940.26666666666,
+   "costo20": 189.68881718308208,
+   "seg": 87.47909045219421
+  },
+  {
+   "variante": "sin_edad",
+   "pliegue": 0,
+   "pr_auc": 0.004018099740366338,
+   "pr_auc_edad365": 0.004018099740366338,
+   "alertas": 862,
+   "aciertos": 22,
+   "aciertos_edad365": 22,
+   "alertas_edad365": 862,
+   "eventos": 801,
+   "exposicion": 346061.3333333333,
+   "costo20": 47.448236536105355,
+   "seg": 77.49639081954956
+  },
+  {
+   "variante": "sin_edad",
+   "pliegue": 1,
+   "pr_auc": 0.04626744238560644,
+   "pr_auc_edad365": 0.04626744238560644,
+   "alertas": 891,
+   "aciertos": 150,
+   "aciertos_edad365": 150,
+   "alertas_edad365": 891,
+   "eventos": 1850,
+   "exposicion": 356106.2,
+   "costo20": 97.55797568253514,
+   "seg": 83.72030425071716
+  },
+  {
+   "variante": "sin_edad",
+   "pliegue": 2,
+   "pr_auc": 0.013384195485108413,
+   "pr_auc_edad365": 0.013384195485108413,
+   "alertas": 856,
+   "aciertos": 91,
+   "aciertos_edad365": 91,
+   "alertas_edad365": 856,
+   "eventos": 2821,
+   "exposicion": 340864.13333333336,
+   "costo20": 162.42541994249126,
+   "seg": 137.82806515693665
+  },
+  {
+   "variante": "sin_edad",
+   "pliegue": 3,
+   "pr_auc": 0.015059998511160766,
+   "pr_auc_edad365": 0.015059998511160766,
+   "alertas": 880,
+   "aciertos": 56,
+   "aciertos_edad365": 56,
+   "alertas_edad365": 880,
+   "eventos": 3305,
+   "exposicion": 345940.26666666666,
+   "costo20": 190.21781024238481,
+   "seg": 38.131030797958374
+  },
+  {
+   "variante": "sin_edad_contadores",
+   "pliegue": 0,
+   "pr_auc": 0.004061963239091513,
+   "pr_auc_edad365": 0.004061963239091513,
+   "alertas": 859,
+   "aciertos": 22,
+   "aciertos_edad365": 22,
+   "alertas_edad365": 859,
+   "eventos": 801,
+   "exposicion": 346061.3333333333,
+   "costo20": 47.43956755257257,
+   "seg": 73.81999516487122
+  },
+  {
+   "variante": "sin_edad_contadores",
+   "pliegue": 1,
+   "pr_auc": 0.04304977573058352,
+   "pr_auc_edad365": 0.04304977573058352,
+   "alertas": 898,
+   "aciertos": 149,
+   "aciertos_edad365": 149,
+   "alertas_edad365": 898,
+   "eventos": 1850,
+   "exposicion": 356106.2,
+   "costo20": 97.63660391197907,
+   "seg": 82.49933457374573
+  },
+  {
+   "variante": "sin_edad_contadores",
+   "pliegue": 2,
+   "pr_auc": 0.012077183823618911,
+   "pr_auc_edad365": 0.012077183823618911,
+   "alertas": 861,
+   "aciertos": 56,
+   "aciertos_edad365": 56,
+   "alertas_edad365": 861,
+   "eventos": 2821,
+   "exposicion": 340864.13333333336,
+   "costo20": 164.5963729047859,
+   "seg": 126.50018262863159
+  },
+  {
+   "variante": "sin_edad_contadores",
+   "pliegue": 3,
+   "pr_auc": 0.013407520651740244,
+   "pr_auc_edad365": 0.013407520651740244,
+   "alertas": 860,
+   "aciertos": 58,
+   "aciertos_edad365": 58,
+   "alertas_edad365": 860,
+   "eventos": 3305,
+   "exposicion": 345940.26666666666,
+   "costo20": 190.03858855016205,
+   "seg": 39.41547656059265
+  },
+  {
+   "variante": "sin_tardias",
+   "pliegue": 0,
+   "pr_auc": 0.005057639798128476,
+   "pr_auc_edad365": 0.0041911689213221665,
+   "alertas": 875,
+   "aciertos": 20,
+   "aciertos_edad365": 20,
+   "alertas_edad365": 873,
+   "eventos": 801,
+   "exposicion": 346061.3333333333,
+   "costo20": 47.607167900873065,
+   "seg": 71.71980786323547
+  },
+  {
+   "variante": "sin_tardias",
+   "pliegue": 1,
+   "pr_auc": 0.046371391580478094,
+   "pr_auc_edad365": 0.046668410707125144,
+   "alertas": 893,
+   "aciertos": 159,
+   "aciertos_edad365": 160,
+   "alertas_edad365": 894,
+   "eventos": 1850,
+   "exposicion": 356106.2,
+   "costo20": 97.03285143589187,
+   "seg": 86.45794224739075
+  },
+  {
+   "variante": "sin_tardias",
+   "pliegue": 2,
+   "pr_auc": 0.0117353929313385,
+   "pr_auc_edad365": 0.011665642275369323,
+   "alertas": 841,
+   "aciertos": 85,
+   "aciertos_edad365": 87,
+   "alertas_edad365": 856,
+   "eventos": 2821,
+   "exposicion": 340864.13333333336,
+   "costo20": 162.75106288683546,
+   "seg": 125.17639327049255
+  },
+  {
+   "variante": "sin_tardias",
+   "pliegue": 3,
+   "pr_auc": 0.014085503695757399,
+   "pr_auc_edad365": 0.014104691410293135,
+   "alertas": 803,
+   "aciertos": 32,
+   "aciertos_edad365": 33,
+   "alertas_edad365": 842,
+   "eventos": 3305,
+   "exposicion": 345940.26666666666,
+   "costo20": 191.45212738075784,
+   "seg": 35.82983136177063
+  },
+  {
+   "variante": "spw1",
+   "pliegue": 0,
+   "pr_auc": 0.005588403575566583,
+   "pr_auc_edad365": 0.005663836232833926,
+   "alertas": 874,
+   "aciertos": 25,
+   "aciertos_edad365": 25,
+   "alertas_edad365": 875,
+   "eventos": 801,
+   "exposicion": 346061.3333333333,
+   "costo20": 47.30086381604802,
+   "seg": 79.60505366325378
+  },
+  {
+   "variante": "spw1",
+   "pliegue": 1,
+   "pr_auc": 0.049751953101326254,
+   "pr_auc_edad365": 0.049558596580482284,
+   "alertas": 906,
+   "aciertos": 164,
+   "aciertos_edad365": 159,
+   "alertas_edad365": 893,
+   "eventos": 1850,
+   "exposicion": 356106.2,
+   "costo20": 96.7745015391476,
+   "seg": 85.089599609375
+  },
+  {
+   "variante": "spw1",
+   "pliegue": 2,
+   "pr_auc": 0.017540283670657596,
+   "pr_auc_edad365": 0.017177670642345037,
+   "alertas": 860,
+   "aciertos": 82,
+   "aciertos_edad365": 79,
+   "alertas_edad365": 823,
+   "eventos": 2821,
+   "exposicion": 340864.13333333336,
+   "costo20": 162.99162794481944,
+   "seg": 129.66740536689758
+  },
+  {
+   "variante": "spw1",
+   "pliegue": 3,
+   "pr_auc": 0.014910654302067368,
+   "pr_auc_edad365": 0.014735250363203643,
+   "alertas": 867,
+   "aciertos": 25,
+   "aciertos_edad365": 25,
+   "alertas_edad365": 813,
+   "eventos": 3305,
+   "exposicion": 345940.26666666666,
+   "costo20": 192.06205926880634,
+   "seg": 34.52558207511902
+  },
+  {
+   "variante": "spw_raiz",
+   "pliegue": 0,
+   "pr_auc": 0.0035046414759256923,
+   "pr_auc_edad365": 0.003766503259673763,
+   "alertas": 869,
+   "aciertos": 24,
+   "aciertos_edad365": 24,
+   "alertas_edad365": 875,
+   "eventos": 801,
+   "exposicion": 346061.3333333333,
+   "costo20": 47.34709839488954,
+   "seg": 66.79914546012878
+  },
+  {
+   "variante": "spw_raiz",
+   "pliegue": 1,
+   "pr_auc": 0.04268908350172228,
+   "pr_auc_edad365": 0.042637746900108214,
+   "alertas": 876,
+   "aciertos": 149,
+   "aciertos_edad365": 148,
+   "alertas_edad365": 888,
+   "eventos": 1850,
+   "exposicion": 356106.2,
+   "costo20": 97.57482458884456,
+   "seg": 84.55523562431335
+  },
+  {
+   "variante": "spw_raiz",
+   "pliegue": 2,
+   "pr_auc": 0.014836251237345824,
+   "pr_auc_edad365": 0.014584468374498767,
+   "alertas": 862,
+   "aciertos": 97,
+   "aciertos_edad365": 93,
+   "alertas_edad365": 858,
+   "eventos": 2821,
+   "exposicion": 340864.13333333336,
+   "costo20": 162.0733735161732,
+   "seg": 124.16909909248352
+  },
+  {
+   "variante": "spw_raiz",
+   "pliegue": 3,
+   "pr_auc": 0.014659905281990342,
+   "pr_auc_edad365": 0.014607274829980322,
+   "alertas": 703,
+   "aciertos": 8,
+   "aciertos_edad365": 8,
+   "alertas_edad365": 747,
+   "eventos": 3305,
+   "exposicion": 345940.26666666666,
+   "costo20": 192.61995905266113,
+   "seg": 36.43653631210327
+  },
+  {
+   "variante": "ventana9m",
+   "pliegue": 0,
+   "pr_auc": 0.004834435269280334,
+   "pr_auc_edad365": 0.0035541372396825682,
+   "alertas": 873,
+   "aciertos": 19,
+   "aciertos_edad365": 20,
+   "alertas_edad365": 877,
+   "eventos": 801,
+   "exposicion": 346061.3333333333,
+   "costo20": 47.662071463247365,
+   "seg": 68.1540801525116
+  },
+  {
+   "variante": "ventana9m",
+   "pliegue": 1,
+   "pr_auc": 0.05371681931761309,
+   "pr_auc_edad365": 0.05366577157780393,
+   "alertas": 885,
+   "aciertos": 175,
+   "aciertos_edad365": 176,
+   "alertas_edad365": 897,
+   "eventos": 1850,
+   "exposicion": 356106.2,
+   "costo20": 96.06684747415237,
+   "seg": 83.21753191947937
+  },
+  {
+   "variante": "ventana9m",
+   "pliegue": 2,
+   "pr_auc": 0.017384201310762012,
+   "pr_auc_edad365": 0.017409849050793826,
+   "alertas": 717,
+   "aciertos": 108,
+   "aciertos_edad365": 110,
+   "alertas_edad365": 733,
+   "eventos": 2821,
+   "exposicion": 340864.13333333336,
+   "costo20": 160.97029471370996,
+   "seg": 131.27668023109436
+  },
+  {
+   "variante": "ventana9m",
+   "pliegue": 3,
+   "pr_auc": 0.01571269681094114,
+   "pr_auc_edad365": 0.015401052852247566,
+   "alertas": 879,
+   "aciertos": 65,
+   "aciertos_edad365": 65,
+   "alertas_edad365": 873,
+   "eventos": 3305,
+   "exposicion": 345940.26666666666,
+   "costo20": 189.66858247589565,
+   "seg": 37.24457287788391
+  },
+  {
+   "variante": "base",
+   "pliegue": "oct",
+   "pr_auc": 0.014527276731579717,
+   "pr_auc_edad365": 0.014651832764868086,
+   "alertas": 411,
+   "aciertos": 36,
+   "aciertos_edad365": 36,
+   "alertas_edad365": 410,
+   "eventos": 1513,
+   "exposicion": 168541.33333333334,
+   "costo20": 177.49355252124107,
+   "seg": 41.47516989707947
+  },
+  {
+   "variante": "recencia180+spw1+sanos50+semillas5",
+   "pliegue": "oct",
+   "pr_auc": 0.016612623222947327,
+   "pr_auc_edad365": 0.016581715983477137,
+   "alertas": 428,
+   "aciertos": 45,
+   "aciertos_edad365": 45,
+   "alertas_edad365": 429,
+   "eventos": 1513,
+   "exposicion": 168541.33333333334,
+   "costo20": 176.47303134344887,
+   "seg": 435.5874948501587
+  },
+  {
+   "variante": "recencia180",
+   "pliegue": "oct",
+   "pr_auc": 0.013897231226619667,
+   "pr_auc_edad365": 0.013892090866590004,
+   "alertas": 429,
+   "aciertos": 29,
+   "aciertos_edad365": 30,
+   "alertas_edad365": 402,
+   "eventos": 1513,
+   "exposicion": 168541.33333333334,
+   "costo20": 178.47254086040218,
+   "seg": 30.097474813461304
+  }
+ ],
+ "analisis": {
+  "oct recencia180+spw1+sanos50+semillas5 - base: pr": {
+   "dif": 0.0021990984251843947,
+   "ic95": [
+    0.00015294701288347216,
+    0.003833019011665233
+   ],
+   "prob_mejor": 0.9775
+  },
+  "oct recencia180+spw1+sanos50+semillas5 - base: hits": {
+   "dif": 9.0,
+   "ic95": [
+    -2.0,
+    20.0
+   ],
+   "prob_mejor": 0.94
+  },
+  "oct recencia180+spw1+sanos50+semillas5 - base: costo": {
+   "dif": -1.0205211777922045,
+   "ic95": [
+    -2.331777093970016,
+    0.2615644029954953
+   ],
+   "prob_mejor": 0.94
+  },
+  "oct recencia180 - base: pr": {
+   "dif": -0.0005025586591905773,
+   "ic95": [
+    -0.0020511829899357136,
+    0.0009204945005076018
+   ],
+   "prob_mejor": 0.265
+  },
+  "oct recencia180 - base: hits": {
+   "dif": -7.0,
+   "ic95": [
+    -15.0,
+    1.0
+   ],
+   "prob_mejor": 0.03
+  },
+  "oct recencia180 - base: costo": {
+   "dif": 0.9789883391611056,
+   "ic95": [
+    0.04073317187672819,
+    1.9575528657941006
+   ],
+   "prob_mejor": 0.0225
+  },
+  "cv base": {
+   "presupuesto": 2.5457677834526917,
+   "costos": [
+    47.54937467732117,
+    96.59197172079564,
+    162.5721059534571,
+    190.24382629448166
+   ],
+   "media": 124.23931966151389,
+   "aciertos": [
+    21,
+    167,
+    89,
+    54
+   ],
+   "alertas": [
+    876,
+    904,
+    864,
+    847
+   ]
+  },
+  "cv recencia180+spw1+sanos50+semillas5": {
+   "presupuesto": 2.062676668436641,
+   "costos": [
+    47.06680126066285,
+    96.6397102886723,
+    161.71839336963583,
+    192.63730308739235
+   ],
+   "media": 124.51555200159083,
+   "aciertos": [
+    21,
+    158,
+    95,
+    7
+   ],
+   "alertas": [
+    709,
+    732,
+    699,
+    688
+   ]
+  },
+  "cv recencia180": {
+   "presupuesto": 2.0907549895776634,
+   "costos": [
+    47.37599500666549,
+    96.9064846385713,
+    161.62158060239835,
+    189.21185622797307
+   ],
+   "media": 123.77897911890204,
+   "aciertos": [
+    16,
+    154,
+    97,
+    65
+   ],
+   "alertas": [
+    711,
+    743,
+    708,
+    721
+   ]
+  },
+  "cv mejora recencia180+spw1+sanos50+semillas5": {
+   "media": -0.2762323400769393,
+   "std": 1.4591658786772113
+  },
+  "cv mejora recencia180": {
+   "media": 0.4603405426118421,
+   "std": 0.645441938037004
+  }
+ }
+}

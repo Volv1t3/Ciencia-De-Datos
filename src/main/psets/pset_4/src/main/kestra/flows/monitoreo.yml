@@ -7,7 +7,7 @@ inputs:
   type: INT
 - id: runtime_container
   type: STRING
-  defaults: pset_4-transactions-ingestion-1
+  defaults: ciencia-de-datos-ssd-failure-pipeline-pset-4-transactions-ingestion-1
 - id: prediction_api_url
   type: STRING
   defaults: http://api:8000

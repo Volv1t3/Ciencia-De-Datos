@@ -990,21 +990,22 @@ def _params_planos(modelo) -> dict[str, str]:
 def registrar_corrida(*, nombre: str, fase: str, familia: str, modelo, seed: int,
                       metricas: dict[str, float], datos: dict[str, str], X_ejemplo: pd.DataFrame,
                       params_extra: dict | None = None, tags_extra: dict | None = None,
-                      nested: bool = False, registrar_modelo: bool = True) -> str:
+                      nested: bool = False, registrar_modelo: bool = True, firma=None) -> str:
     """Una corrida con todo lo que pide el PSet #3: params+semilla, datos, métricas, tags, modelo."""
     import mlflow  # noqa: PLC0415
     from mlflow.models import infer_signature  # noqa: PLC0415
 
-    if fase not in {"baseline", "candidato", "tuning", "final"}:
-        raise ValueError("fase debe ser baseline, candidato, tuning o final")
+    if fase not in {"baseline", "candidato", "tuning", "final", "reentrenamiento"}:
+        raise ValueError("fase debe ser baseline, candidato, tuning, final o reentrenamiento")
     with mlflow.start_run(run_name=nombre, nested=nested) as run:
         mlflow.log_params({"semilla": seed, **_params_planos(modelo), **(params_extra or {}), **datos})
         mlflow.log_metrics({k: v for k, v in metricas.items() if v is not None and np.isfinite(v)})
-        mlflow.set_tags({"fase": fase, "familia": familia, "git_commit": commit_git(),
+        mlflow.set_tags({"fase": fase, "familia": familia, "git_commit": os.getenv("TRAINING_GIT_COMMIT") or commit_git(),
                          **(tags_extra or {})})
         if registrar_modelo:
             ejemplo = X_ejemplo.head(5)
-            firma = infer_signature(ejemplo, _score(modelo, ejemplo))
+            if firma is None:
+                firma = infer_signature(ejemplo, _score(modelo, ejemplo))
             # code_paths: el modelo lleva src/ consigo (clases propias del pipeline), así
             # models:/...@champion se carga en cualquier entorno con las mismas dependencias.
             mlflow.sklearn.log_model(modelo, name="pipeline", signature=firma, input_example=ejemplo,

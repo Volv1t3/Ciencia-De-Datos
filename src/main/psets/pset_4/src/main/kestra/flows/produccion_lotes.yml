@@ -15,7 +15,7 @@ inputs:
     full holdout.
 - id: runtime_container
   type: STRING
-  defaults: pset_4-transactions-ingestion-1
+  defaults: ciencia-de-datos-ssd-failure-pipeline-pset-4-transactions-ingestion-1
 - id: prediction_api_url
   type: STRING
   defaults: http://api:8000
@@ -160,3 +160,7 @@ tasks:
     interval: PT10S
     maxInterval: PT1M
     maxAttempt: 3
+outputs:
+- id: simulation_id
+  type: STRING
+  value: '{{ inputs.simulation_id }}'

@@ -87,8 +87,6 @@ For environment setup, ports, secrets, and Snowflake bootstrap requirements,
 return to the [project README](../../../../README.md). After Bronze is populated,
 continue with the [dbt project](../../dbt/ssd_failure_prediction/README.md).
 
-PSet4: los ZIP se comparten desde `../pset_2/src/res/data/raw`, no se copian al raw local. El flow está en `ssd_failure_prediction.pset4`. El runner `datos_end_to_end` añade dbt y Spark. Ver `docs/06_demo_datos.md` desde la raíz PSet4.
+## PSet 4
 
-### PAT y cuentas con MFA
-
-Las tareas JDBC de Bronze usan `SECRET_SNOWFLAKE_PAT`, base64 del token_secret de `SNOWFLAKE_EDA_PAT`. No usan `SECRET_SNOWFLAKE_PASSWORD`. La copia base64 debe actualizarse al rotar el PAT. El nombre del token en Snowflake no es su token_secret. El flow `verificar_snowflake.yml` permite comprobarlo con SELECT 1. Recrear el contenedor Kestra e importar los YAML tras modificar la configuración. dbt y Snowpark Connect también prefieren `SNOWFLAKE_EDA_PAT` en el campo password.
+La [guía de flujos del PSet 4](README.pset4.md) describe simulación, monitoreo y reentrenamiento.
