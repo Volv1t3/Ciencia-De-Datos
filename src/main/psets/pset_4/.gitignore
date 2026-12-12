@@ -35,3 +35,6 @@ src/res/operational/simulations/**
 src/res/operational/registry/**
 !src/res/operational/registry/**/
 !src/res/operational/registry/**/.gitkeep
+
+# dbt-generated anonymous-user state, not project configuration.
+src/res/config/dbt/profiles/.user.yml

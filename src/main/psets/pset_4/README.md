@@ -137,3 +137,7 @@ Kestra ejecuta `predicciones_replay.yml` cada 5 minutos: primero provisiona el e
 ## Integración continua PSet 4
 
 El workflow de la raíz Git `.github/workflows/pset4-ci.yml` se llama **PSET 4 CI** y corre en cada push/PR. Instala dependencias, ejecuta `pytest tests/`, construye API e ingesta desde cero, y vuelve a ejecutar todos los tests en el contenedor derivado del API sin networking. Usa fixtures locales: no necesita VPN, servidores MLflow/Snowflake, `.env` ni secrets. Publica reportes JUnit. Ver [validación del CI](docs/evidencia/pset4_ci.md).
+
+## Demo de ingesta → dbt → Spark
+
+El flow único `ssd_failure_prediction.pset4.datos_end_to_end` reutiliza los ZIP de `../pset_2/src/res/data/raw` mediante un bind read-only, ejecuta los tres datasets Bronze, el DAG completo de dbt y la publicación OBT en `snowpark-connect`. Ejecutar `python3 src/main/python/data_demo/manage.py run` después de levantar los servicios. El modo por defecto reingiere todo y publica las tablas canónicas. Para el video con Bronze ya cargada, `--sample-ingestion` limita solo el replay Bronze. Guía completa y comandos de preparación: [06_demo_datos.md](docs/06_demo_datos.md).
