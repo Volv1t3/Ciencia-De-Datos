@@ -19,7 +19,7 @@ Cuando un resultado no se pudo producir, el texto lo dice.
 de la regla actual, a cambio de 100 revisiones más de discos sanos, y costó 1,9 % menos que la regla y 2,7 % menos que no
 actuar (k = 20). En la operación simulada de ocho lotes sobre 2.048 SSD emitió 3 alertas y no anticipó ninguna falla.
 El reentrenamiento evaluado (v7) no superó el margen de promoción. **Recomendamos no pasar el modelo a producción** y
-dejar la regla R_198 operando con el interruptor de respaldo (sección 9).
+dejar la regla R_198 operando como proceso actual y el modelo apagado con el interruptor de respaldo (sección 9).
 
 # 1. Problema y formulación
 
@@ -57,7 +57,7 @@ challenger y se detiene en una pausa de 24 h hasta el dictamen humano.
 
 **Dónde corre cada parte.** Kestra, dbt, Spark, la API, Prometheus y Grafana están en `docker-compose.yml`. El registro
 MLflow de producción vive en el H200 (Postgres y artefactos del PSet #3), porque migrarlo cambiaría versiones y `run_id`.
-El Compose incluye un MLflow local vacío detrás del perfil `local-mlflow`. Para la demostración, la API también corre en el
+El Compose levanta además un MLflow local vacío con el mismo comando. Para la demostración, la API también corre en el
 H200 junto al registro (`docker-compose.api.yml`), con acceso por túnel SSH.
 
 **Credenciales.** Ninguna credencial vive en el repositorio: el `.env` es privado y la plantilla solo tiene marcadores.
@@ -85,6 +85,8 @@ Kestra no encadenaba dbt ni Spark y que los flows se importaban a mano. Ahora:
   *rebuilds* completos; Bronze conserva los suyos.
 - Los ZIP ya no se copian: Kestra lee los del PSet #2 por un *bind mount* de solo lectura (`PSET2_RAW_DIR`), y si la ruta
   no existe el arranque falla en vez de crear una carpeta vacía.
+- `bronze_ingestion.yml` tiene un `Schedule` diario (02:00, carga el día anterior por el mismo backfill por fechas),
+  desactivado: la fuente es un histórico cerrado y no llegan archivos nuevos. Se activa con una fuente viva.
 - `python3 src/main/python/data_demo/manage.py run` valida los YAML contra el servidor de Kestra, los importa y lanza la
   cadena; devuelve el `EXECUTION_ID`. Con `--sample-ingestion` repite un día de cada año en Bronze y sigue reconstruyendo
   el dbt completo y la OBT; es el modo del video, porque la carga completa no cabe en 7 minutos.
@@ -205,7 +207,7 @@ por UUID con probabilidad, umbral, decisión, versión, `run_id`, `DATASET_SHA25
 `AUDITORIA_CLASIFICACIONES` une ambas. La latencia de inferencia registrada fue de 9,4 ms; por el túnel al H200, de
 46–109 ms ida y vuelta.
 
-**Pruebas.** `tests/` tiene 117 funciones de prueba; con los casos parametrizados, pytest recolecta 119, todas en verde en CI sobre el host y dentro de la imagen (Python 3.12, sin red; corrida [49167564445](https://github.com/Volv1t3/Ciencia-De-Datos/actions/runs/49167564445)).
+**Pruebas.** `tests/` tiene 119 funciones de prueba; con los casos parametrizados, pytest recolecta 121, todas en verde en un contenedor Python 3.12 sin red (13-12-2026). La corrida de CI [49167564445](https://github.com/Volv1t3/Ciencia-De-Datos/actions/runs/49167564445) cubrió las 119 anteriores, en el host y dentro de la imagen.
 
 - Contrato: 200, y 422 por campo faltante, tipo incorrecto, columna extra o *flag* fuera de vocabulario.
 - Modelo: el modelo exportado con `save_model` reproduce la PR-AUC por evento de una muestra fija etiquetada de 32 SSD
@@ -214,7 +216,10 @@ por UUID con probabilidad, umbral, decisión, versión, `run_id`, `DATASET_SHA25
   así que su PR-AUC no es la de la población.
 - Negocio: un score igual o mayor que τ produce alerta preventiva y uno menor, operación normal. Las restricciones de
   dominio rechazan conteos fraccionarios y edades negativas. No se asumió monotonicidad que XGBoost no tenga como
-  restricción.
+  restricción, pero sí se comprueba la dirección sobre el champion v5 real y la muestra fija: con R_198 y sus medias
+  7/14/30 días en su máximo de la muestra, la probabilidad sube (0,69 → 0,85 en la fila probada, y sube en las 662
+  filas); y la mediana de los días con falla en 30 días (0,76) supera a la de los demás (0,65). R_197 vale 0 en toda
+  la muestra, así que esa prueba no la ejercita.
 - Respaldo: si falla la carga, o con `FORCE_FALLBACK=true`, responde la línea base con `fallback: true`.
 - Auditoría, idempotencia del consumidor y rollback.
 - Orquestación de datos: el runner respeta el orden Bronze → dbt → OBT, propaga fallos, distingue los modos completo y
@@ -278,7 +283,8 @@ revisión en Kestra recalcula esta comparación y se detiene en la pausa. El dic
 sigue sirviendo v5. Dos límites:
 
 - El entrenamiento se lanzó a mano en el H200 y no desde Kestra con el ejecutor SSH. El flujo de revisión que usa el
-  video (`revision_reentrenamiento`) no está versionado en el repositorio.
+  video (`revision_reentrenamiento`) es un flujo de demo: recalcula la comparación archivada, sin reentrenar, y su
+  equivalente de producción es `reentrenamiento.yml`. Ambos están versionados en `src/main/kestra/flows/`.
 - Con un perfil de CV compartido, el margen es la desviación del costo del champion entre pliegues. Ni 41 aciertos en
   41 alertas habrían mejorado más de 53,32, así que ningún reentrenamiento de esta configuración podía ser elegible. La
   regla no se cambió después de ver el resultado; su revisión queda pendiente.
@@ -364,7 +370,7 @@ SLA). Con 11,9 % de precisión y 4,2 % de recall, el segundo error domina: 948 d
 
 | Métrica | Umbral | Ventana | Respuesta |
 |---|---|---|---|
-| Costo del modelo − costo de la regla | > 0 | 2 prefijos maduros, ≥ 20 eventos, después de reentrenar | SRE activa `FORCE_FALLBACK` con la regla R_198 |
+| Costo del modelo − costo de la regla | > 0 | 2 prefijos maduros, ≥ 20 eventos, después de reentrenar | SRE activa `FORCE_FALLBACK` (hoy respaldo dummy; regla R_198 pendiente de instalar) |
 | Recall por evento | < 5 % | 3 prefijos maduros, ≥ 20 eventos | Revisar las fallas omitidas y el horizonte; no ampliar el piloto |
 | Filas sin edad | > 5 % | 2 lotes, ≥ 500 filas | Detener el uso del score hasta recuperar la cobertura de la OBT |
 
@@ -375,8 +381,10 @@ soporte, pero es la razón principal de la recomendación.
 **Interruptor de respaldo.** Con `FORCE_FALLBACK=true` la API usa la línea base en lugar del modelo, sin reconstruir la
 imagen. `/salud`, `/modelo` y cada predicción indican `fallback: true` y el nombre del respaldo. La regla exportable es
 `regla_R_198`: CDF empírica de R_198 ajustada al histórico y umbral por su presupuesto de CV (3,46 alertas por 1.000
-SSD-mes). Si no está instalada, la imagen trae el dummy del PSet #3, que emite cero alertas. La escena 7 del video lo
-muestra.
+SSD-mes), y se exporta con `python -m retraining.respaldo`. **Hoy no está instalada**: el respaldo activo es el dummy del
+PSet #3 (`pset3-dummy-prior`), que emite cero alertas, y es lo que muestra la escena 7 del video, no la regla R_198. El
+siguiente paso es exportar `regla_R_198` y montarla en `FALLBACK_EXPORTED_DIR`; la API la prefiere al dummy en cuanto
+encuentra su `fallback.json`.
 
 **Supervisión humana.** Se mantiene el juicio del PSet #1 con dos cambios. La alerta pasa a ser un ticket de diagnóstico:
 SRE confirma con evidencia propia antes de migrar, porque solo 1 de cada 8 alertas acierta. Se agregan la revisión semanal
@@ -437,14 +445,15 @@ Xu et al., DSN 2021) se reemplazan por las propias, por evento: 11,9 % de precis
 2. **Selectividad del monitoreo.** Solo la edad tiene calibración validada. Las otras 418 features alertan en lotes
    limpios; la política por grupo está implementada, pero falta volver a correr los 16 informes con ella.
 3. **Ciclo de reentrenamiento incompleto en una sola ejecución.** El entrenamiento real se lanzó a mano. La regla de
-   promoción, con perfil de CV compartido, no podía aprobar ningún challenger. El flujo de revisión del video no está
-   versionado.
+   promoción, con perfil de CV compartido, no podía aprobar ningún challenger. El flujo de revisión del video es de demo
+   (recalcula la comparación archivada); el de producción, `reentrenamiento.yml`, no se ha corrido de punta a punta.
 4. **Protocolo.** Julio de 2019 entró al ajuste pese a ser embargo en el PSet #2. Ningún disco que falla en la prueba
    era nuevo, así que la generalización a discos no vistos no está evaluada.
-5. **Integración.** MLflow de producción vive en el H200 (el del Compose está detrás de un perfil). La imagen de Snowpark
+5. **Integración.** MLflow de producción vive en el H200 (el del Compose arranca vacío). La imagen de Snowpark
    Connect debe existir antes del `up` (se construye una vez con `Dockerfile.pset2.snowpark`). La cadena
-   `datos_end_to_end` se validó sin escribir en Snowflake; falta una corrida completa registrada. La ingesta Bronze tiene trigger manual. La trazabilidad predicción → Gold se
-   cierra por fecha entre el manifiesto y `OBT_MC1_RUN_AUDIT` (`docs/evidencia/trazabilidad.md`). La regla R_198 se evaluó
+   `datos_end_to_end` se validó sin escribir en Snowflake; falta una corrida completa registrada. El trigger diario de Bronze está desactivado porque la fuente es un histórico cerrado. La trazabilidad predicción → Gold se
+   cierra por fecha entre el manifiesto y `OBT_MC1_RUN_AUDIT` (`docs/evidencia/trazabilidad.md`). El interruptor de respaldo
+   está probado, pero responde con el dummy del PSet #3: la regla R_198 no está exportada ni montada en la API. La regla R_198 se evaluó
    fuera del flujo de Kestra, con la caché del PSet 3 y la cohorte exacta de Snowflake; falta instalar su bundle para que
    `negocio.py` la calcule en vivo.
 

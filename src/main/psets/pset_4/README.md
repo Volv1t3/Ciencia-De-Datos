@@ -3,7 +3,7 @@
 Implementación integrada de inferencia, auditoría durable, simulación y monitoreo, con el layout de PSet 2.
 FastAPI carga `models:/ssd-failure-modelo@champion` desde el registro H200, con recarga por alias sin reconstruir la imagen.
 En Docker Desktop, el túnel del host `127.0.0.1:5050` se alcanza por `http://host.docker.internal:5050`.
-El MLflow local es opcional (`--profile local-mlflow`).
+El Compose también levanta un MLflow local vacío (puerto 5051); el registro de producción vive en el H200.
 
 CI usa fixtures versionados y un registro MLflow SQLite temporal. Las pruebas se ejecutan sin servicios externos.
 La simulación ejecutada contiene ocho lotes de noviembre y dos escenarios pareados. El monitoreo tiene 21 paneles,
@@ -60,6 +60,8 @@ docker compose --env-file src/res/env/.env config --quiet
 docker compose --env-file src/res/env/.env up -d --build
 ```
 
+Ese único comando levanta Kestra, Spark, dbt, MLflow, la API, Prometheus y Grafana. El MLflow del Compose arranca vacío: el MLflow de producción (champion v5 y los runs del PSet 3) vive en el H200 y la API lo usa por `MLFLOW_TRACKING_URI` (túnel `127.0.0.1:5050`). No se migra porque cambiaría versiones y `run_id`.
+
 Este comando levanta la base integrada, NO completa el PSet 4. Los servicios heredados requieren sus credenciales.
 No ejecuta ingestas, entrenamiento, importación de flujos, bootstrap Snowflake ni predicciones automáticamente.
 
@@ -71,7 +73,7 @@ No ejecuta ingestas, entrenamiento, importación de flujos, bootstrap Snowflake 
 | Kestra | 8090 / 8091 | UI / management; Postgres persistente |
 | dbt UI | 5174 | proyecto heredado de PSet 2 |
 | Spark/Jupyter | 4050 / 4051 | jobs y librerías PSet 2; notebooks EDA no duplicados |
-| MLflow local opcional | 5051 | servidor **3.1.1**, estado separado del registro H200 |
+| MLflow local | 5051 | servidor **3.1.1**, vacío; estado separado del registro H200 de producción |
 | Retraining worker | — | Coordinación de Kestra con H200 por SSH o entrenamiento CPU local |
 | Postgres Kestra | 5434 | estado del orquestador |
 
@@ -102,7 +104,7 @@ Los Dockerfiles GPU se conservan como referencia; no se arranca un entrenador H2
 
 ## Publicación de la API
 
-GitHub Actions publica en GHCR la imagen de la API del SHA exacto que pasó `PSET 4 CI`, para pushes a la rama por defecto. El workflow reconoce `master` y `main`. Para consumir la imagen, fijar `API_IMAGE=ghcr.io/<owner>/<repo>:<sha-completo>` en `src/res/env/.env` y ejecutar:
+GitHub Actions publica en GHCR la imagen de la API del SHA exacto que pasó `PSET 4 CI`, para pushes a la rama por defecto. El workflow reconoce `master` y `main`. La plantilla `.env.example` ya fija la última imagen con CD en verde, `API_IMAGE=ghcr.io/volv1t3/ciencia-de-datos:09208f00694faa12b4f825163a700c631ea829d1` (merge del 13-12-2026). Para una versión posterior, tomar el SHA de la última corrida verde de `PSET 4 CD` y ejecutar:
 
 ```bash
 docker compose --env-file src/res/env/.env pull api
@@ -158,7 +160,7 @@ Kestra ejecuta `predicciones_replay.yml` cada 5 minutos: primero provisiona el e
 
 ## Integración continua PSet 4
 
-El workflow de la raíz Git `.github/workflows/pset4-ci.yml` se llama **PSET 4 CI** y corre en cada push/PR. Instala dependencias, ejecuta `pytest tests/`, construye API e ingesta desde cero, y vuelve a ejecutar todos los tests en el contenedor derivado del API sin networking. Usa fixtures locales: no necesita VPN, servidores MLflow/Snowflake, `.env` ni secrets. Publica reportes JUnit. Ver [validación del CI](docs/evidencia/pset4_ci.md).
+El workflow de la raíz Git `.github/workflows/ci.yml` se llama **PSET 4 CI** y corre en cada push/PR. Instala dependencias, ejecuta `pytest tests/`, construye API e ingesta desde cero, y vuelve a ejecutar todos los tests en el contenedor derivado del API sin networking. Usa fixtures locales: no necesita VPN, servidores MLflow/Snowflake, `.env` ni secrets. Publica reportes JUnit. Ver [validación del CI](docs/evidencia/pset4_ci.md).
 
 ## Demo de ingesta → dbt → Spark
 

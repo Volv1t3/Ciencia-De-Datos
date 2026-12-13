@@ -10,6 +10,8 @@ retirada:
     operator: gt
     window_batches: 2
     min_events: 20
+    # Hoy FORCE_FALLBACK responde con pset3-dummy-prior (cero alertas); regla_R_198 queda pendiente de
+    # exportar (python -m retraining.respaldo) y montar en FALLBACK_EXPORTED_DIR.
     response: 'SRE y datos verifican el exceso y activan FORCE_FALLBACK con regla_R_198 instalada.'
   recall:
     metric: recall_evento

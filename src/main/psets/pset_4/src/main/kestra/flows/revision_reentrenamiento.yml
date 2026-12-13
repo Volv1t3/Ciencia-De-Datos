@@ -1,0 +1,108 @@
+# FLUJO DE DEMO (escena 6 del video). No entrena ni mueve aliases en MLflow.
+# Recalcula el criterio económico del entrenamiento real del H200 del 7-12-2026 (champion v5 frente a
+# challenger v7) desde docs/evidencia/reentrenamiento_h200_20261207.json, montado como /proof.json en el worker,
+# se detiene en la pausa `dictamen` y registra la decisión humana en /reviews/<simulación>/retraining-<ejecución>/.
+# Equivalente de producción: reentrenamiento.yml (decision -> entrenamiento_y_comparacion -> dictamen ->
+# registrar_dictamen con python -m retraining.reentrenar), que sí entrena y, con dictamen favorable y mejora
+# elegible, mueve @champion.
+# Reconstruido el 13-12-2026 desde demo.py (tareas comparar_v5_v7 -> mostrar_comparacion -> dictamen ->
+# registrar_dictamen) y los montajes del worker del H200; el YAML importado en el Kestra del H200 no estaba versionado.
+id: revision_reentrenamiento
+namespace: ssd_failure_prediction.pset4
+description: Demo. Comparación v5 frente a v7 del entrenamiento H200, pausa de dictamen humano y registro del dictamen.
+inputs:
+- id: simulation_id
+  type: STRING
+  defaults: nov2019_2048ssd_20261202
+- id: runtime_container
+  type: STRING
+  defaults: pset4-retraining-worker
+- id: proof
+  type: STRING
+  defaults: /proof.json
+tasks:
+- id: comparar_v5_v7
+  type: io.kestra.plugin.scripts.shell.Commands
+  taskRunner:
+    type: io.kestra.plugin.scripts.runner.docker.Docker
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+  containerImage: docker:27-cli
+  env:
+    RUNTIME_CONTAINER: '{{ inputs.runtime_container }}'
+    SIMULATION_ID: '{{ inputs.simulation_id }}'
+    PROOF: '{{ inputs.proof }}'
+    REVIEW_DIR: '/reviews/{{ inputs.simulation_id }}/retraining-{{ execution.id }}'
+  commands:
+  - |
+    docker exec -i -e PROOF -e REVIEW_DIR "$RUNTIME_CONTAINER" python - <<'EOF'
+    import json, os
+    from pathlib import Path
+    c = json.load(open(os.environ['PROOF']))['comparacion']
+    champion = c['champion']['cost_per_1000_ssd_months']
+    challenger = c['challenger']['cost_per_1000_ssd_months']
+    improvement = champion - challenger
+    margin = c['cv']['variability_margin']
+    eligible = improvement > margin  # regla estricta, igual que retraining.promocion
+    result = {'simulation_id': c['simulation_id'], 'holdout_batch': c['holdout_batch'], 'scenario': c['scenario'],
+              'champion': {'version': c['champion']['version'], 'cost': champion},
+              'challenger': {'version': c['challenger']['version'], 'cost': challenger},
+              'improvement': improvement, 'required_margin': margin, 'eligible': eligible,
+              'reason': 'eligible' if eligible else 'insufficient_economic_improvement',
+              'matches_archived': eligible == c['eligible'] and abs(improvement - c['improvement']) < 1e-9}
+    directory = Path(os.environ['REVIEW_DIR']); directory.mkdir(parents=True, exist_ok=True)
+    (directory / 'comparison.json').write_text(json.dumps(result, indent=2))
+    print('::' + json.dumps({'outputs': result}) + '::')
+    EOF
+- id: dictamen
+  type: io.kestra.plugin.core.flow.Pause
+  pauseDuration: PT24H
+  behavior: RESUME
+  onPause:
+    id: mostrar_comparacion
+    type: io.kestra.plugin.core.log.Log
+    message: >-
+      {{ outputs.comparar_v5_v7.vars | toJson }}
+  onResume:
+  - id: approve
+    type: BOOLEAN
+    required: true
+  - id: approver
+    type: STRING
+    required: true
+    description: Identificación de la persona que revisó la comparación.
+  - id: reason
+    type: STRING
+    required: true
+    description: Motivo del dictamen.
+- id: registrar_dictamen
+  type: io.kestra.plugin.scripts.shell.Commands
+  taskRunner:
+    type: io.kestra.plugin.scripts.runner.docker.Docker
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+  containerImage: docker:27-cli
+  env:
+    RUNTIME_CONTAINER: '{{ inputs.runtime_container }}'
+    REVIEW_DIR: '/reviews/{{ inputs.simulation_id }}/retraining-{{ execution.id }}'
+    APPROVE: "{{ outputs.dictamen.onResume.approve ?? '' }}"
+    APPROVER: "{{ outputs.dictamen.onResume.approver ?? '' }}"
+    REASON: "{{ outputs.dictamen.onResume.reason ?? '' }}"
+  commands:
+  - |
+    docker exec -i -e REVIEW_DIR -e APPROVE -e APPROVER -e REASON "$RUNTIME_CONTAINER" python - <<'EOF'
+    import json, os
+    from datetime import datetime, timezone
+    from pathlib import Path
+    directory = Path(os.environ['REVIEW_DIR'])
+    comparison = json.loads((directory / 'comparison.json').read_text())
+    approve = os.environ['APPROVE'] == 'true'
+    # La demo nunca mueve aliases: un challenger no elegible queda rechazado aunque se apruebe.
+    status = ('rechazado_por_humano' if not approve else
+              'rechazado_por_regla' if not comparison['eligible'] else 'aprobado_sin_promocion_demo')
+    review = {'approve': approve, 'approver': os.environ['APPROVER'], 'reason': os.environ['REASON'],
+              'eligible': comparison['eligible'], 'status': status,
+              'recorded_at': datetime.now(timezone.utc).isoformat()}
+    (directory / 'review.json').write_text(json.dumps(review, indent=2))
+    print('::' + json.dumps({'outputs': review}) + '::')
+    EOF

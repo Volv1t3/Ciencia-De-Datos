@@ -129,7 +129,7 @@ def arquitectura():
     caja("train", 2, 1, "Entrenamiento GPU\nsrc/pipeline.py")
     caja("snap", 3, 1, "Snapshot Parquet\n+ manifiesto SHA-256")
     caja("lotes", 0, 2, "produccion_lotes\n8 lotes · lote 5 alterado")
-    caja("api", 1, 2, "API FastAPI\n/predecir · /modelo · /salud\nrespaldo: regla R_198", "#e3ecf8")
+    caja("api", 1, 2, "API FastAPI\n/predecir · /modelo · /salud\nrespaldo: dummy PSet 3", "#e3ecf8")
     caja("outbox", 2, 2, "JSONL durable\n→ predicciones_replay")
     caja("sf", 3, 2, "Snowflake PSET4\nPREDICCIONES\nCLASIFICACIONES · MONITOREO", "#ffffff")
     caja("graf", 0, 3, "Prometheus + Grafana\n21 paneles por lote")
@@ -167,8 +167,66 @@ def arquitectura():
     plt.close(fig)
 
 
+def modelo_dimensional():
+    """Star schema Gold de dbt: dos dimensiones conformadas y cuatro hechos (ALL y MC1)."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+
+    fig, ax = plt.subplots(figsize=(9.6, 6.4))
+    ax.set_xlim(0, 16)
+    ax.set_ylim(0, 10.7)
+    ax.axis("off")
+    tablas = {}
+
+    def tabla(clave, x, y, W, titulo, grano, columnas, color="#f4f6fa"):
+        alto = 0.55 + 0.32 * len(columnas) + 0.5
+        ax.add_patch(FancyBboxPatch((x - W / 2, y - alto / 2), W, alto, boxstyle="round,pad=0.02,rounding_size=0.12",
+                                    fc=color, ec=AZUL, lw=1.1))
+        tope = y + alto / 2
+        ax.add_patch(FancyBboxPatch((x - W / 2, tope - 0.5), W, 0.5, boxstyle="round,pad=0.02,rounding_size=0.12",
+                                    fc=AZUL, ec=AZUL, lw=1.1))
+        ax.text(x, tope - 0.25, titulo, ha="center", va="center", fontsize=8, color="white", weight="bold")
+        for i, (nombre, rol) in enumerate(columnas):
+            yy = tope - 0.78 - 0.32 * i
+            ax.text(x - W / 2 + 0.15, yy, nombre, fontsize=6.9, va="center", family="DejaVu Sans Mono")
+            if rol:
+                ax.text(x + W / 2 - 0.15, yy, rol, fontsize=6.6, va="center", ha="right",
+                        color=NARANJA if rol == "FK" else ROJO if rol == "PK" else GRIS)
+        ax.text(x, y - alto / 2 + 0.24, grano, ha="center", va="center", fontsize=6.5, color=GRIS, style="italic")
+        tablas[clave] = (x, y, alto)
+
+    diario = [("smart_daily_key", "PK"), ("ssd_key", "FK"), ("observation_date_key", "FK"), ("observation_date", "")]
+    falla = [("failure_event_key", "PK"), ("ssd_key", "FK"), ("failure_date_key", "FK"), ("failure_date", ""),
+             ("failure_at · failure_count", "")]
+    tabla("ssd", 8.0, 9.0, 4.4, "DIM_SSD", "una fila por (DISK_ID, MODEL_CODE)",
+          [("ssd_key = SHA-256(disk_id|model_code)", "PK"), ("disk_id", "UK"), ("model_code", "UK")], "#e3ecf8")
+    for clave, x, titulo, grano, columnas, color in (
+            ("d_all", 2.0, "FCT_SMART_DAILY_ALL", "SSD y día · 68 medidas", diario, "#f4f6fa"),
+            ("d_mc1", 6.0, "FCT_SMART_DAILY_MC1", "SSD MC1 y día · 44 medidas", diario, "#f4f6fa"),
+            ("f_all", 10.0, "FCT_FAILURE_EVENT_ALL", "un evento de falla", falla, "#fbe9dc"),
+            ("f_mc1", 14.0, "FCT_FAILURE_EVENT_MC1", "un evento de falla MC1", falla, "#fbe9dc")):
+        tabla(clave, x, 5.55, 3.75, titulo, grano, columnas, color)
+    tabla("fecha", 8.0, 1.75, 4.4, "DIM_DATE", "un día del calendario, sin huecos",
+          [("date_key", "PK"), ("full_date", "UK"), ("year · quarter · month", ""),
+           ("week_of_year · day_of_month", ""), ("day_of_week · is_weekend", "")], "#e3ecf8")
+
+    _, ys, hs = tablas["ssd"]
+    _, yd, hd = tablas["fecha"]
+    for hecho in ("d_all", "d_mc1", "f_all", "f_mc1"):
+        xh, yh, alto = tablas[hecho]
+        for destino in ((8.0 + (xh - 8.0) * 0.22, ys - hs / 2), (8.0 + (xh - 8.0) * 0.22, yd + hd / 2)):
+            origen = (xh, yh + alto / 2) if destino[1] > yh else (xh, yh - alto / 2)
+            ax.add_patch(FancyArrowPatch(origen, destino, arrowstyle="-|>", mutation_scale=9, color="#444444",
+                                         lw=0.9))
+    ax.text(8.0, 10.5, "Gold (dbt): tablas físicas en Snowflake. La OBT_MC1_RN se construye desde los hechos MC1",
+            ha="center", fontsize=7.6, color="#55617a")
+    ax.text(15.9, 0.1, "ssd_key → DIM_SSD · *_date_key → DIM_DATE", ha="right", fontsize=6.5, color=GRIS)
+    fig.tight_layout(pad=0.2)
+    fig.savefig(RAIZ / "docs/modelo_dimensional.png", dpi=200)
+    plt.close(fig)
+
 if __name__ == "__main__":
     arquitectura()
+    modelo_dimensional()
     monitoreo()
     negocio()
     print("OK:", ", ".join(sorted(p.name for p in SALIDA.glob("*.png"))))

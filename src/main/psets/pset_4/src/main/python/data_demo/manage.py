@@ -10,7 +10,8 @@ from uuid import uuid4
 
 ROOT=next((p for p in Path(__file__).resolve().parents if (p/'docker-compose.yml').is_file()),Path.cwd())
 NAMESPACE='ssd_failure_prediction.pset4'
-FLOWS=('verificar_snowflake','bronze_ingestion','datos_end_to_end')
+# Los dos últimos son flujos de demo del video (escenas 5 y 6); ver flows/README.pset4.md.
+FLOWS=('verificar_snowflake','bronze_ingestion','datos_end_to_end','alerta_deriva_lote5','revision_reentrenamiento')
 ARCHIVES=('smartlog2018ssd.zip','smartlog2019ssd.zip','ssd_failure_label.csv.zip')
 
 

@@ -275,8 +275,8 @@ services:
   #? HTTP para que los notebooks no necesiten acceso directo al directorio del servidor.
   #? ----------------------------------------------------------------------------------------
   mlflow:
-    # Registry H200 por defecto; servidor local disponible solo a pedido.
-    profiles: ["local-mlflow"]
+    # Arranca con el resto del Compose, vacío. El registro de producción (champion v5, runs del PSet 3)
+    # vive en el H200; la API y los workers apuntan allí con MLFLOW_TRACKING_URI.
     build:
       context: ./src/res/docker/custom-images
       dockerfile: Dockerfile.pset3.mlflow

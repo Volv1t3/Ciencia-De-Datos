@@ -467,3 +467,21 @@ tasks:
     type: io.kestra.plugin.core.execution.Fail
     condition: "{{ outputs.verify_load.row.MISSING_ROWS > 0 }}"
     errorMessage: Snowflake BRONZE is missing rows from this execution.
+
+#? ------------------------------------------------------------------------------------------
+#? TRIGGER DIARIO (desactivado). La fuente actual es un historico cerrado de Tianchi (ZIP de
+#? 2018-2019, sin endpoint de descarga ni archivos nuevos), asi que hoy no hay nada que cargar
+#? cada dia y la ingesta se lanza a mano o desde datos_end_to_end. Con una fuente viva que
+#? deje un CSV diario en la landing, basta con poner disabled: false: a las 02:00 de Guayaquil
+#? carga el dia anterior usando el mismo mecanismo de backfill por rango de fechas.
+#? ------------------------------------------------------------------------------------------
+triggers:
+  - id: carga_diaria
+    type: io.kestra.plugin.core.trigger.Schedule
+    disabled: true
+    cron: "0 2 * * *"
+    timezone: America/Guayaquil
+    inputs:
+      dataset: smart_2019
+      requested_start_date: "{{ trigger.date | dateAdd(-1, 'DAYS') | date('yyyy-MM-dd') }}"
+      requested_end_date: "{{ trigger.date | dateAdd(-1, 'DAYS') | date('yyyy-MM-dd') }}"

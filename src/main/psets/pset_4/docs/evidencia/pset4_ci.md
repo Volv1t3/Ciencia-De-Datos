@@ -1,6 +1,6 @@
 # CI offline de PSet 4
 
-Workflow real: `.github/workflows/pset4-ci.yml` en la raíz Git. Nombre PSET 4 CI, job pset4-ci, grupo de concurrencia pset4-ci-<PR/ref>. Eventos: cada push, cada pull_request y ejecución manual. No se filtra por rutas ni por rama.
+Workflow real: `.github/workflows/ci.yml` en la raíz Git (renombrado desde `pset4-ci.yml` el 13-12-2026; `cd.yml` se dispara por el nombre del workflow, que no cambió). Nombre PSET 4 CI, job pset4-ci, grupo de concurrencia pset4-ci-<PR/ref>. Eventos: cada push, cada pull_request y ejecución manual. No se filtra por rutas ni por rama.
 
 ## Secuencia
 

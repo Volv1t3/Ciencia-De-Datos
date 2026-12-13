@@ -1,6 +1,6 @@
 # GitHub Actions PSet 4
 
-La implementación activa está en `.github/workflows/pset4-ci.yml` de la raíz Git, cuatro niveles por encima de pset_4. Este directorio documenta la relación tecnológica; GitHub no ejecuta workflows anidados aquí.
+La implementación activa está en `.github/workflows/ci.yml` de la raíz Git, cuatro niveles por encima de pset_4. Este directorio documenta la relación tecnológica; GitHub no ejecuta workflows anidados aquí.
 
 Nombre: PSET 4 CI. Job: pset4-ci. Concurrency group: pset4-ci-<PR o ref>.
 
