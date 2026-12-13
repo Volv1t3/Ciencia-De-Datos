@@ -205,7 +205,7 @@ por UUID con probabilidad, umbral, decisión, versión, `run_id`, `DATASET_SHA25
 `AUDITORIA_CLASIFICACIONES` une ambas. La latencia de inferencia registrada fue de 9,4 ms; por el túnel al H200, de
 46–109 ms ida y vuelta.
 
-**Pruebas.** `tests/` tiene 105 pruebas, todas en verde en la imagen de CI (Python 3.12, sin red).
+**Pruebas.** `tests/` tiene 117 funciones de prueba; con los casos parametrizados, pytest recolecta 119, todas en verde en CI sobre el host y dentro de la imagen (Python 3.12, sin red; corrida [49167564445](https://github.com/Volv1t3/Ciencia-De-Datos/actions/runs/49167564445)).
 
 - Contrato: 200, y 422 por campo faltante, tipo incorrecto, columna extra o *flag* fuera de vocabulario.
 - Modelo: el modelo exportado con `save_model` reproduce la PR-AUC por evento de una muestra fija etiquetada de 32 SSD
@@ -226,11 +226,11 @@ un puerto cerrado.
 **CI/CD.** `PSET 4 CI` corre en cada push y PR: instala dependencias, ejecuta pytest, construye las imágenes de la API y
 de la ingesta y vuelve a correr la suite dentro de la imagen con `--network none`. `PSET 4 CD` se dispara solo cuando CI
 termina en verde en `master` y publica la API en GHCR con el SHA como tag. Última corrida: CI
-[49077156618](https://github.com/Volv1t3/Ciencia-De-Datos/actions/runs/49077156618) y CD
-[49077451138](https://github.com/Volv1t3/Ciencia-De-Datos/actions/runs/49077451138), ambas en verde, sobre `d90e0a5`.
-Imagen publicada: `ghcr.io/volv1t3/ciencia-de-datos:d90e0a5b5f5037a48f7f3c29873169d23ecebe8c`.
+[49163755097](https://github.com/Volv1t3/Ciencia-De-Datos/actions/runs/49163755097) y CD
+[49164252113](https://github.com/Volv1t3/Ciencia-De-Datos/actions/runs/49164252113), ambas en verde, sobre `e69883d`.
+Imagen publicada: `ghcr.io/volv1t3/ciencia-de-datos:e69883dab34b35636679ea650aee722217f7d888`.
 
-![GitHub Actions en verde: CI y CD sobre `master`, con la imagen publicada en GHCR.](figuras/ci_actions.png){width=80%}
+![GitHub Actions en verde: CI \#33 y CD \#4 sobre `master` (`e69883d`), y la imagen publicada en GHCR con el SHA del commit como tag.](figuras/ci_actions.png){width=48%}
 
 # 6. Versionado, reentrenamiento y despliegue continuo
 
@@ -390,22 +390,26 @@ de fallas omitidas y del volumen por edad, y la firma humana de cada promoción.
 se evaluó v7: mejora 9,10 frente a un margen de 64,48, rechazado. El lote 8 cumple el disparo por calendario.
 
 | Lote | Fechas | Eventos | Alertas / aciertos | Champion v5 | Regla R_198 | No actuar | Reentren. |
-|---|---|---:|---:|---:|---|---:|---|
-| 1 | 1–4 nov | 8 | 3 / 0 | 673,00 | sin datos | 660,61 | — |
-| 2 | 5–8 nov | 8 | 3 / 0 | 331,39 | sin datos | 325,29 | — |
-| 3 | 9–15 nov | 8 | 3 / 0 | 239,54 | sin datos | 235,13 | — |
-| 4 | 16–18 nov | 8 | 3 / 0 | 188,05 | sin datos | 184,59 | — |
-| 5 | 19–21 nov | 8 | 3 / 0 | 155,43 | sin datos | 152,56 | v7 rechazado |
-| 6 | 22–24 nov | 8 | 3 / 0 | 132,48 | sin datos | 130,05 | — |
-| 7 | 25–27 nov | 10 | 3 / 0 | 143,65 | sin datos | 141,53 | — |
-| 8 | 28–30 nov | 10 | 3 / 0 | 126,77 | sin datos | 124,89 | Calendario |
+|---|---|---:|---:|---:|---:|---:|---|
+| 1 | 1–4 nov | 8 | 3 / 0 | 673,00 | 660,61 | 660,61 | — |
+| 2 | 5–8 nov | 8 | 3 / 0 | 331,39 | 325,29 | 325,29 | — |
+| 3 | 9–15 nov | 8 | 3 / 0 | 239,54 | 235,13 | 235,13 | — |
+| 4 | 16–18 nov | 8 | 3 / 0 | 188,05 | 184,59 | 184,59 | — |
+| 5 | 19–21 nov | 8 | 3 / 0 | 155,43 | 152,56 | 152,56 | v7 rechazado |
+| 6 | 22–24 nov | 8 | 3 / 0 | 132,48 | 130,05 | 130,05 | — |
+| 7 | 25–27 nov | 10 | 3 / 0 | 143,65 | 141,53 | 141,53 | — |
+| 8 | 28–30 nov | 10 | 3 / 0 | 126,77 | 124,89 | 124,89 | Calendario |
 
 ![Costo a k = 20 por lote: prefijo acumulado e incremento de cada lote. La línea naranja marca el reentrenamiento evaluado en el lote 5; como se rechazó, la serie servida no cambia.](figuras/negocio_lotes.png){width=96%}
 
 En la operación simulada el champion emitió 3 alertas y ninguna acertó. Al lote 8 cuesta **1,87 más que no actuar** por
-1.000 SSD-mes, es decir, 3 revisiones pagadas sin evitar emergencias. La regla no tiene observaciones `R_198` exportadas
-para esta cohorte, así que su columna queda sin datos en lugar de estimarse. El reentrenamiento no cambió la serie, porque
-se rechazó.
+1.000 SSD-mes, es decir, 3 revisiones pagadas sin evitar emergencias. La regla R_198 se evaluó sobre los mismos lotes y
+eventos (`docs/evidencia/regla_r198_lotes/`): con su presupuesto de CV (3,46 alertas por 1.000 SSD-mes, ≈ 5,5 en esta
+cohorte) **no emite ninguna alerta**, porque los únicos 7 discos con `R_198 > 0` empatan en el mismo puntaje y alertar a
+uno obliga a alertar a los 7. Su costo coincide con no actuar en los 8 lotes, así que el champion también pierde contra la
+línea base. Como sensibilidad, si la regla alertara a esos 7 discos acertaría 1 de 10 eventos y costaría 116,15 al lote 8,
+por debajo de ambos; con 10 eventos no es evidencia de que la regla sea mejor. El reentrenamiento no cambió la serie,
+porque se rechazó.
 
 \needspace{10\baselineskip}
 **Mes completo de prueba (noviembre de 2019, ≈142.000 SSD, 990 fallas, presupuestos de la CV):**
@@ -422,8 +426,9 @@ se rechazó.
 **¿Valió la pena actuar según la predicción?** Todavía no. En la prueba completa el champion evita 24 emergencias a cambio
 de 100 revisiones (≈ 4 revisiones por emergencia evitada) y ahorra 1,9 % frente a la regla y 2,7 % frente a no actuar.
 Solo es la opción más barata si una emergencia cuesta entre 12 y 26 revisiones; desde k = 27 gana la regla. La única
-prueba en operación no repitió esa ventaja, aunque con 8–10 eventos no tiene potencia para medir ahorro. Las cifras del
-pitch (49 % de precisión y 18 % de recall del estado del arte) se reemplazan por estas: 11,9 % y 4,2 %.
+prueba en operación no repitió esa ventaja, aunque con 8–10 eventos no tiene potencia para medir ahorro. Las cifras de
+referencia del PSet 1 (memo: 71 % de precisión, 22 % de recall y F0,5 de 49 %; pitch: 49 %, 18 % y F0,5 agregado de 36 %,
+Xu et al., DSN 2021) se reemplazan por las propias, por evento: 11,9 % de precisión, 4,2 % de recall y F0,5 ≈ 8,7 %.
 
 # 10. Limitaciones y siguientes pasos
 
@@ -439,13 +444,14 @@ pitch (49 % de precisión y 18 % de recall del estado del arte) se reemplazan po
 5. **Integración.** MLflow de producción vive en el H200 (el del Compose está detrás de un perfil). La imagen de Snowpark
    Connect debe existir antes del `up` (se construye una vez con `Dockerfile.pset2.snowpark`). La cadena
    `datos_end_to_end` se validó sin escribir en Snowflake; falta una corrida completa registrada. La ingesta Bronze tiene trigger manual. La trazabilidad predicción → Gold se
-   cierra por fecha entre el manifiesto y `OBT_MC1_RUN_AUDIT` (`docs/evidencia/trazabilidad.md`). La regla R_198 no tiene
-   costos en el replay.
+   cierra por fecha entre el manifiesto y `OBT_MC1_RUN_AUDIT` (`docs/evidencia/trazabilidad.md`). La regla R_198 se evaluó
+   fuera del flujo de Kestra, con la caché del PSet 3 y la cohorte exacta de Snowflake; falta instalar su bundle para que
+   `negocio.py` la calcule en vivo.
 
 **Qué haríamos primero:**
 
 1. Pedir a operaciones el costo real de una emergencia, porque decide si el sistema ahorra (k entre 12 y 26) o pierde.
-2. Repetir la simulación con toda la flota de noviembre y con la regla R_198 exportada, para tener ≥ 20 eventos por lote.
+2. Repetir la simulación con toda la flota de noviembre, para tener ≥ 20 eventos por lote y que la regla R_198 pueda operar dentro de su presupuesto.
 3. Revisar la regla de promoción para que el margen pueda superarse, y fijarla antes del siguiente ciclo.
 4. Instalar los umbrales PSI que pasaron validación y suprimir los `MEAN_SHIFT` afectados por cobertura.
 5. Registrar `datos_obt_run_id` en el manifiesto para cerrar la trazabilidad sin depender de fechas.
