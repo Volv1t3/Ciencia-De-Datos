@@ -205,7 +205,7 @@ por UUID con probabilidad, umbral, decisión, versión, `run_id`, `DATASET_SHA25
 `AUDITORIA_CLASIFICACIONES` une ambas. La latencia de inferencia registrada fue de 9,4 ms; por el túnel al H200, de
 46–109 ms ida y vuelta.
 
-**Pruebas.** `tests/` tiene 117 funciones de prueba; con los casos parametrizados, pytest recolecta 119, todas en verde en CI sobre el host y dentro de la imagen (Python 3.12, sin red; corrida [49167564445](https://github.com/Volv1t3/Ciencia-De-Datos/actions/runs/49167564445)).
+**Pruebas.** `tests/` tiene 119 funciones de prueba; con los casos parametrizados, pytest recolecta 121, todas en verde en un contenedor Python 3.12 sin red (13-12-2026). La corrida de CI [49167564445](https://github.com/Volv1t3/Ciencia-De-Datos/actions/runs/49167564445) cubrió las 119 anteriores, en el host y dentro de la imagen.
 
 - Contrato: 200, y 422 por campo faltante, tipo incorrecto, columna extra o *flag* fuera de vocabulario.
 - Modelo: el modelo exportado con `save_model` reproduce la PR-AUC por evento de una muestra fija etiquetada de 32 SSD
@@ -214,7 +214,10 @@ por UUID con probabilidad, umbral, decisión, versión, `run_id`, `DATASET_SHA25
   así que su PR-AUC no es la de la población.
 - Negocio: un score igual o mayor que τ produce alerta preventiva y uno menor, operación normal. Las restricciones de
   dominio rechazan conteos fraccionarios y edades negativas. No se asumió monotonicidad que XGBoost no tenga como
-  restricción.
+  restricción, pero sí se comprueba la dirección sobre el champion v5 real y la muestra fija: con R_198 y sus medias
+  7/14/30 días en su máximo de la muestra, la probabilidad sube (0,69 → 0,85 en la fila probada, y sube en las 662
+  filas); y la mediana de los días con falla en 30 días (0,76) supera a la de los demás (0,65). R_197 vale 0 en toda
+  la muestra, así que esa prueba no la ejercita.
 - Respaldo: si falla la carga, o con `FORCE_FALLBACK=true`, responde la línea base con `fallback: true`.
 - Auditoría, idempotencia del consumidor y rollback.
 - Orquestación de datos: el runner respeta el orden Bronze → dbt → OBT, propaga fallos, distingue los modos completo y
