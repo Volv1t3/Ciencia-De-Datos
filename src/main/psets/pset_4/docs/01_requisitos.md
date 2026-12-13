@@ -1,17 +1,4 @@
-# Matriz de requisitos y tareas
-
-Fuente: las **12 páginas** de `requisitos/CD-PSet-4.pdf`. El PDF describe la entrega final;
-el estado actual cubre implementación y evidencia, además de los pendientes de entrega. “Reservado” significa ubicación/contrato definido, no funcionalidad terminada.
-
-| PDF | Requisito y criterio de aceptación | Ubicación / siguiente tarea | Estado |
-|---|---|---|---|
-| §1, p1 | Justificar batch/online por latencia, frecuencia, volumen/día, costo de información vieja y cuándo cambiar de patrón | `docs/03_operacion.md`; medir volumen real | Propuesta batch diaria |
-| §2, p1–2 | FastAPI Docker en Compose junto con Kestra, Spark, MLflow | `src/main/python/api`, Dockerfile API, Compose | Implementado; Compose y carga en contenedor verificados |
-| §2 | GET /salud con estado de carga; GET /modelo con nombre/versión/alias/run_id | `api/endpoints/status.py`, `services/loader.py` | Implementado y probado con champion v5 |
-| §2 | POST /predecir: probabilidad, decisión/acción PSet 1, versión e id | `api/models/signature.py`, `models/prediction.py`, `services/inference.py` | Implementado; acción confirmada PSet 1 p1/3–4, revisión/migración con supervisión SRE |
-| §2 | Firma MLflow, Pydantic tipos/rangos/categorías, 422 por campo | `models/signature.py`, fixture firma champion (419 floats) | Implementado: firma + conteos/flags/edad; vocabulario numérico {0,1}; sin categorías texto; rangos empíricos solo monitoreo |
-| §2 | Carga models:/ssd-failure-modelo@champion; cambio sin reconstrucción | `services/loader.py`, `services/registry.py` | Implementado; carga real v5, swap probado con fixture |
-| §2 | Umbral PSet 3, auditoría PREDICCIONES: id/time/input/output/version/latencia | `api/audit/transaction_log.py`, `kestra_ingestion/`, `predicciones_replay.yml` | API publica JSONL durable; Kestra crea tablas, deduplica e ingiere; logs MDC persistidos por servicio |
+o `predicciones_replay.yml` | API publica JSONL durable; Kestra crea tablas, deduplica e ingiere; logs MDC persistidos por servicio |
 | §3, p2 | pytest contrato 200/422; métrica reproducida; >=2 pruebas negocio; fallback | `tests/` y `tests/fixtures/` | Contrato/negocio/fallback y auditoría probados; regresión real de probabilidades; PR-AUC del fixture etiquetado reproducida offline y registrada en experimento MLflow separado |
 | §3 | Fixture save_model para CI sin MLflow; muestra fija y tolerancia justificada | `tests/fixtures/champion`, `src/res/models/fallback` | save_model real exportado; inferencia offline probada; fixture etiquetado extraído |
 | §3 | pset4-ci.yml push/PR instala, construye y ejecuta pytest | raíz Git `.github/workflows/pset4-ci.yml` | Implementado: Python 3.12, builds limpios, pytest host y contenedor offline, JUnit |
@@ -37,12 +24,12 @@ el estado actual cubre implementación y evidencia, además de los pendientes de
 | §8, p6 | Subgrupos, aceptabilidad y costo del error | `retraining/etica.py`, `etica.yml` y memo PSet 1 | Fixture enriquecido y supervisión documentados. Auditoría Snowflake pendiente |
 | §8 | Criterios observables e interruptor con regla PSet 3 | `etica.yml`, `retraining/respaldo.py`, `FORCE_FALLBACK` | Tres criterios y conmutación probados offline. Exportar regla real y demostrar |
 | §9, p6 | Costo por lote, regla, no actuar y efecto de ajustes | `retraining/negocio.py` y notebook 08 | Ejecutado sobre evidencia versionada. Falta regla y efecto de un ajuste en replay vivo |
-| §10, p7 | Proyecto único, Compose único, README fuente→retrain | directorio actual, Compose, README | Organización inicial |
-| §10 | Correcciones PSet 1–3, decisiones coherentes, predicción→Gold, pitch actualizado | `docs/cambios.md`, linaje y presentación | Registro iniciado |
+| §10, p7 | Proyecto único, Compose único, README fuente→retrain | directorio actual, Compose, README; [auditoría §10](evidencia/integracion_end_to_end.md) | Repositorio y README cumplen; Compose parcial: MLflow detrás de perfil y Snowpark Connect exige imagen previa |
+| §10 | Correcciones PSet 1–3, decisiones coherentes, predicción→Gold, pitch actualizado | `docs/cambios.md`, [trazabilidad](evidencia/trazabilidad.md), presentación | Observaciones del PSet 2 registradas (3 abiertas; PSet 1 sin observaciones, PSet 3 sin calificar); decisiones y compromisos del pitch registrados; cifras del pitch a reemplazar identificadas; trazabilidad en 4 de 5 eslabones |
 | §11, p7–8 | 10–12 slides, problema/decisión/valor/riesgos/recomendación, diagrama simple | `docs/presentacion/` | Reservado |
 | p8 | Video <=7 min con infraestructura, ingesta/OBT, API, rollback, deriva, pausa, fallback | `docs/evidencia/`, enlace en memo | Reservado |
 | p8–9 | Memo <=12 páginas sin anexos, 10 secciones de decisiones/evidencia | `docs/memo/`, checklist entrega | Reservado |
-| p9–11 | Estructura repositorio, historial memos/pitch, notebooks con salidas | equivalencias abajo; histórico PSet 1–3 copiado | Memo PSet 1 presente; pitch pendiente |
+| p9–11 | Estructura repositorio, historial memos/pitch, notebooks con salidas | equivalencias abajo; histórico PSet 1–3 copiado | Memos PSet 1–3 y pitch PSet 1 presentes |
 | p11 | CSV predicciones/monitoreo/alertas/corridas/reentrenamientos | `docs/`; exportar desde fuentes reales | No se crean CSV falsos |
 | p12 | Rúbrica completa, nombres PDF y entregables | `docs/04_entrega.md` | Checklist |
 

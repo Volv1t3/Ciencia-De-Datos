@@ -84,7 +84,7 @@ Los paths de los volúmenes mantienen el estilo PSet 2. No ejecutar `down -v` si
 ## Orden end-to-end
 
 1. **Fuente → Raw:** obtener los ZIP originales en `src/res/data/raw/`; consultar `docs/historial/pset_2/02_ingesta_kestra.md`.
-2. **Bronze:** aplicar bootstrap Snowflake y registrar/ejecutar `src/main/kestra/flows/bronze_ingestion.yml`. Sus retries/backfill se conservan.
+2. **Bronze:** aplicar el bootstrap Snowflake (`src/res/config/snowflake/bootstrap/001`–`004`, en orden) y registrar/ejecutar `src/main/kestra/flows/bronze_ingestion.yml`. Sus retries/backfill se conservan.
 3. **Silver → Gold:** ejecutar dbt desde su UI; configuración en `src/res/config/dbt/profiles` y pruebas de datos heredadas.
 4. **OBT:** ejecutar el job `build_mc1_obt.py` del servicio `snowpark-connect`; ver historial PSet 2. No reconstruir la OBT existente sin necesidad.
 5. **EDA → modelo:** trabajar desde `src/main/python/training/notebooks`, en el runtime H200 de PSet 3. Se preservan los notebooks 01–06 y salidas.
