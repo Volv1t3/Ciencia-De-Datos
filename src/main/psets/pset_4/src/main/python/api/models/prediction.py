@@ -13,3 +13,4 @@ class PredictionResponse(BaseModel):
     run_id: str
     umbral: float = Field(ge=0, le=1)
     fallback: bool = False
+    nombre_fallback: str | None = None

@@ -20,10 +20,18 @@ class Transitions:
             stream.write(canonical_json(event)+'\n');stream.flush();os.fsync(stream.fileno())
         sync_directory(self.directory,'kestra')
 
-    def _change(self,name,alias,target,expected,purpose,evidence=None):
+    def _change(self,name,alias,target,expected,purpose,evidence=None,operation_id=None):
         with (self.directory/'.alias.lock').open('a') as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
             history=[json.loads(line) for line in self.journal.read_text().splitlines()] if self.journal.exists() else []
+            if operation_id:
+                prior = next((e for e in reversed(history) if e['state'] == 'committed'
+                              and e.get('operation_id') == operation_id and e['alias'] == alias
+                              and e['model_name'] == name), None)
+                if prior:
+                    if prior['target_version'] != str(target) or prior['purpose'] != purpose:
+                        raise ValueError('Operation ID reused for a different transition')
+                    return prior
             latest=next((e for e in reversed(history) if e['model_name']==name and e['alias']==alias),None)
             if latest and latest['state'] in ('prepared','unconfirmed','conflict'):raise ValueError('Reconcile unconfirmed alias transition first')
             current=self.client.alias(name,alias)
@@ -38,7 +46,8 @@ class Transitions:
             event={'id':str(uuid4()),'timestamp':datetime.now(timezone.utc).isoformat(),
               'model_name':name,'alias':alias,'previous_version':actual,
               'previous_run_id':current['run_id'] if current else None,'target_version':str(target),
-              'target_run_id':version['run_id'],'purpose':purpose,'evidence':evidence or {}}
+              'target_run_id':version['run_id'],'purpose':purpose,'evidence':evidence or {},
+              'operation_id':operation_id}
             self._append({**event,'state':'prepared'})
             try:
                 self.client.set_alias(name,alias,target)
@@ -56,7 +65,14 @@ class Transitions:
             self._append({**event,'state':'committed'})
             return event
 
-    def promote(self,champion,challenger,csv_path,alias='champion'):
+    def stage_challenger(self, name, version, run_id, expected, operation_id):
+        registered = self.client.version(name, version)
+        if registered['run_id'] != run_id:
+            raise ValueError('Challenger registry/run mismatch')
+        return self._change(name, 'challenger', version, expected, 'retraining_challenger',
+                            {'run_id': run_id}, operation_id)
+
+    def promote(self,champion,challenger,csv_path,alias='champion',operation_id=None):
         decision=decide(champion,challenger,csv_path)
         if not decision['eligible']:raise ValueError('Promotion rejected by economic rule')
         for evaluation in (champion,challenger):
@@ -69,9 +85,13 @@ class Transitions:
             if params.get('entrenamiento','').split()[-1:]!=[evaluation.training_end]:raise ValueError('Training cutoff provenance mismatch')
             if not math.isclose(metrics['presupuesto_alertas_por_1000'],evaluation.budget_per_1000,rel_tol=1e-9,abs_tol=1e-12):raise ValueError('Evaluated budget differs from registered operating policy')
             threshold=metrics['tau_operacion']
-            if evaluation.operating_threshold is None or not math.isclose(threshold,evaluation.operating_threshold,rel_tol=1e-9,abs_tol=1e-12):raise ValueError('Evaluated policy is not the registered serving threshold')
+            if not math.isfinite(threshold) or not 0 <= threshold <= 1:
+                raise ValueError('Invalid registered serving threshold')
+            if evaluation is challenger and (evaluation.operating_threshold is None or not math.isclose(
+                    threshold, evaluation.operating_threshold, rel_tol=1e-9, abs_tol=1e-12)):
+                raise ValueError('Evaluated policy is not the registered serving threshold')
         if decision['cv']['source_sha256']!=self.bindings['csv_sha256']:raise ValueError('CV source differs from reviewed reference')
-        return self._change(champion.model_name,alias,challenger.version,champion.version,'promotion',decision)
+        return self._change(champion.model_name,alias,challenger.version,champion.version,'promotion',decision,operation_id)
 
     def rollback(self,name,alias,expected):
         events=[json.loads(line) for line in self.journal.read_text().splitlines()] if self.journal.exists() else []

@@ -6,7 +6,7 @@ concurrency:
 inputs:
   - id: ingestion_container
     type: STRING
-    defaults: pset_4-transactions-ingestion-1
+    defaults: ciencia-de-datos-ssd-failure-pipeline-pset-4-transactions-ingestion-1
 tasks:
   - id: ensure_tables
     type: io.kestra.plugin.scripts.shell.Commands

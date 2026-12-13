@@ -13,6 +13,10 @@ FIXTURES = Path(__file__).parent / 'fixtures'
 def test_exported_champion_reproduces_saved_predictions():
     reference = json.loads((FIXTURES/'prediction_regression.json').read_text())
     model = mlflow.sklearn.load_model(str(FIXTURES/'champion'))
+    estimator = model.named_steps['modelo']
+    assert estimator.get_params()['device'] == 'cuda'
+    estimator.get_booster().set_param({'device': 'cpu'})
+    assert len(model.feature_names_in_) == 419
     probabilities = model.predict_proba(pd.DataFrame(reference['inputs']))[:,1]
     np.testing.assert_allclose(probabilities, reference['probabilities'], atol=reference['atol'], rtol=0)
 

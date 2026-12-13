@@ -13,6 +13,8 @@ COPY src/main/python/registry /app/registry
 COPY src/res/config/registry /app/registry-config
 ENV REGISTRY_CONFIG_DIR=/app/registry-config
 COPY src/res/config/monitoreo /app/monitoring-config
+COPY src/res/config/retraining /app/retraining-config
+ENV RETRAINING_CONFIG_DIR=/app/retraining-config
 COPY src/main/python/training/src /app/training/src
 COPY src/res/config/snowflake/operacion /app/sql
 CMD ["sleep", "infinity"]

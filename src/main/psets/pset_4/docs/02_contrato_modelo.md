@@ -22,7 +22,7 @@ No se dispone aquí de los pesos, firma completa exportada ni registry remoto. C
 - El modelo completo se registró con `mlflow.sklearn.log_model`, `code_paths=[.../src]`, firma e input_example.
 - Para probabilidad usar `predict_proba(... )[:, 1]` como notebook 06. No asumir que `pyfunc.predict` devuelve probabilidades.
 - Leer `tau_operacion` del run de la versión cargada. No inventar 0.5 ni derivarlo de los scores del lote de prueba.
-- `registrar_corrida` hoy SOLO admite baseline/candidato/tuning/final. Antes de reutilizarlo para reentrenamiento, ampliar el contrato y sus pruebas; no pasar fase nueva esperando que funcione.
+- `registrar_corrida` admite `fase=reentrenamiento`. Para una nueva versión conserva la firma del champion y registra la semilla, linaje, motivo y ventana.
 
 ## Exportación pendiente desde H200
 
@@ -49,4 +49,4 @@ Nunca montar la base SQLite 2.17.2 original de PSet 2 como si ya estuviera migra
 Diseño pendiente: resolver `champion` a versión inmutable; cargar modelo, esquema y umbral como una unidad, validar y cambiar de forma atómica.
 Mantener el último modelo válido si falla una recarga y exponer esa situación. `/modelo` debe reflejar la versión realmente usada.
 Rollback mueve el alias a la versión anterior y dispara recarga/reinicio de proceso sin rebuild. Auditar versión por predicción.
-El fallback debe ser el baseline real de PSet 3 y declarar su uso; no generar scores constantes como sustituto silencioso.
+El fallback versionado es `pset3-dummy-prior`. Tras instalar el bundle ajustado `regla_R_198`, la API lo prefiere y publica su identidad en salud, modelo y predicciones.

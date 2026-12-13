@@ -1,3 +1,4 @@
+from pathlib import Path
 import asyncio
 import os
 from contextlib import asynccontextmanager, suppress
@@ -25,7 +26,9 @@ def create_app(loader=None, outbox=None, fallback=None) -> FastAPI:
         app.state.force_fallback = os.getenv("FORCE_FALLBACK", "false").lower() == "true"
         if fallback is None:
             from api.services.fallback import load_fallback
-            app.state.fallback = load_fallback(os.getenv("FALLBACK_MODEL_DIR", ""))
+            exported = os.getenv("FALLBACK_EXPORTED_DIR")
+            directory = exported if exported and (Path(exported) / "fallback.json").is_file() else os.getenv("FALLBACK_MODEL_DIR")
+            app.state.fallback = load_fallback(directory)
         else:
             app.state.fallback = fallback
         await asyncio.to_thread(registry.refresh)

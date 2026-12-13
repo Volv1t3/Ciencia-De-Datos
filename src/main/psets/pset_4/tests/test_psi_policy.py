@@ -95,8 +95,33 @@ def test_runtime_partial_calibration_changes_age_decision_not_raw_evidence():
 
 
 def test_uncalibrated_high_alert_cannot_request_retraining():
-    report=assess({'R_9':{'psi':8.}},None,CV,1000,2048,CONFIG)
+    report=assess({'R_5':{'psi':8.}},None,CV,1000,2048,CONFIG)
     assert report['alerts'][0]['level']=='alert' and report['alerts'][0]['retraining_candidate'] is False
-    calibrated={**CONFIG,'feature_thresholds':{'R_9':{'warning':.1,'alert':.25}}}
-    report=assess({'R_9':{'psi':8.}},None,CV,1000,2048,calibrated)
+    calibrated={**CONFIG,'feature_thresholds':{'R_5':{'warning':.1,'alert':.25}}}
+    report=assess({'R_5':{'psi':8.}},None,CV,1000,2048,calibrated)
     assert report['alerts'][0]['retraining_candidate'] is True
+
+
+def test_accumulated_counter_level_is_capped_at_warning_but_its_rate_still_alerts():
+    from monitoreo.psi_policy import feature_group
+    assert [feature_group(n) for n in ('R_9','R_9_MEAN_30D','R_173_MEAN_7D','R_12')]==['cumulative_level']*4
+    assert feature_group('R_9_MEAN_SHIFT_7D')=='sensor' and feature_group('R_9_PREV_COUNT_7D')=='coverage'
+    assert feature_group('R_198')=='sensor'
+    report=assess({'R_9':{'psi':1.5},'R_173_MEAN_30D':{'psi':.7},'R_9_MEAN_SHIFT_7D':{'psi':.6}},None,CV,1000,2048,CONFIG)
+    assert report['high_drift_features']==['R_9_MEAN_SHIFT_7D']
+    assert report['cumulative_level_features']==['R_9','R_173_MEAN_30D']
+    level={a['feature']:a for a in report['alerts']}
+    assert level['R_9']['level']=='warning' and level['R_9']['severity']=='baja'
+    assert level['R_9']['raw_train_psi']==1.5 and level['R_9']['retraining_candidate'] is False
+    assert level['R_9_MEAN_SHIFT_7D']['level']=='alert'
+
+
+def test_only_cumulative_levels_and_coverage_keep_a_batch_out_of_data_drift():
+    report=assess({'R_9':{'psi':1.5},'R_180_PREV_COUNT_7D':{'psi':10.97}},None,CV,1000,2048,CONFIG)
+    assert report['high_drift_features']==[] and report['coverage_alert_features']==['R_180_PREV_COUNT_7D']
+    assert report['diagnosis']=='performance_unknown'
+    coverage=[a for a in report['alerts'] if a['feature']=='R_180_PREV_COUNT_7D'][0]
+    assert coverage['level']=='alert' and coverage['alert_type']=='calidad_datos' and coverage['metric']=='psi'
+    # The counter list is configuration, not hard-coded policy
+    report=assess({'R_9':{'psi':1.5}},None,CV,1000,2048,{**CONFIG,'cumulative_counters':[]})
+    assert report['high_drift_features']==['R_9']

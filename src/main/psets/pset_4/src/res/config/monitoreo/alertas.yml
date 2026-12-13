@@ -9,6 +9,14 @@ min_events: 20
 receiver: equipo_datos_modelo
 severity: alta
 window: un_lote
+# Monotone SMART counters (R_9 horas encendido, R_173 desgaste, R_12 ciclos de encendido).
+# Their accumulated level and rolling means grow with calendar time against the fixed training
+# reference: high PSI there is reported as a low-severity warning, never as data drift. Their
+# rate of change (R_<n>_MEAN_SHIFT_*) keeps the ordinary drift policy.
+# Evidence: docs/evidencia/r9_r173_diagnosis.md.
+cumulative_counters: ['9', '173', '12']
+# Coverage features (_COUNT_, _VALID_) alert as data quality (alert_type=calidad_datos),
+# not as data drift, and never request retraining.
 # PSI is the decision metric. KS/chi-square are supporting diagnostics only.
 # Warnings are low severity and do not request retraining.
 # Conventional floors, not a calibrated false-positive guarantee.

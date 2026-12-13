@@ -1,0 +1,335 @@
+{
+ "alcance": "Reentrenamiento real en H200 (Jupyter PSet 3, GPU 1) sobre el snapshot /datos. Store de la simulación reconstruido desde simulacion_2048ssd_live.json y monitoreo_2048ssd_live.json. El entrenamiento no movió alias; el cambio posterior de challenger está en transicion_challenger.",
+ "ejecutado": "2026-12-08T00:18Z",
+ "duracion_min": 11,
+ "git_commit": "7d7c513365fdb3cbe90e31f4a2fccfe9867aee2b",
+ "solicitud": {
+  "as_of": "2019-12-30",
+  "attempt": "h200-20261207",
+  "batch": {
+   "available_on": "2019-12-21",
+   "batch_id": 5,
+   "end": "2019-11-21",
+   "expected_rows": 5823,
+   "scored": true,
+   "start": "2019-11-19"
+  },
+  "batches": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "contract": {
+   "alias": "champion",
+   "dataset_sha256": "c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c",
+   "fallback": false,
+   "nombre": "ssd-failure-modelo",
+   "run_id": "ee39486d8f394a31898a059488f704eb",
+   "umbral": 0.8350576162338257,
+   "version": "5",
+   "columns_count": 419
+  },
+  "drift": {
+   "add_days": 365,
+   "batch_id": 5,
+   "feature": "DAYS_SINCE_FIRST_SEEN"
+  },
+  "evaluaciones": [
+   {
+    "batch_id": 1,
+    "caida_pr_auc_cv": null,
+    "costo": null,
+    "costo_no_actuar": null,
+    "desempeno": "desconocido",
+    "eventos": 8
+   },
+   {
+    "batch_id": 2,
+    "caida_pr_auc_cv": null,
+    "costo": null,
+    "costo_no_actuar": null,
+    "desempeno": "desconocido",
+    "eventos": 8
+   },
+   {
+    "batch_id": 3,
+    "caida_pr_auc_cv": null,
+    "costo": null,
+    "costo_no_actuar": null,
+    "desempeno": "desconocido",
+    "eventos": 8
+   },
+   {
+    "batch_id": 4,
+    "caida_pr_auc_cv": null,
+    "costo": null,
+    "costo_no_actuar": null,
+    "desempeno": "desconocido",
+    "eventos": 8
+   },
+   {
+    "batch_id": 5,
+    "caida_pr_auc_cv": null,
+    "costo": null,
+    "costo_no_actuar": null,
+    "desempeno": "desconocido",
+    "eventos": 8
+   },
+   {
+    "batch_id": 6,
+    "caida_pr_auc_cv": null,
+    "costo": null,
+    "costo_no_actuar": null,
+    "desempeno": "desconocido",
+    "eventos": 8
+   },
+   {
+    "batch_id": 7,
+    "caida_pr_auc_cv": null,
+    "costo": null,
+    "costo_no_actuar": null,
+    "desempeno": "desconocido",
+    "eventos": 10
+   },
+   {
+    "batch_id": 8,
+    "caida_pr_auc_cv": null,
+    "costo": null,
+    "costo_no_actuar": null,
+    "desempeno": "desconocido",
+    "eventos": 10
+   }
+  ],
+  "executor": "local",
+  "executor_binding": null,
+  "export_rule": false,
+  "git_commit": "7d7c513365fdb3cbe90e31f4a2fccfe9867aee2b",
+  "last_completed_batch": 0,
+  "motivo": "calendario",
+  "policy": {
+   "calendar_every_batches": 8,
+   "consecutive_batches": 2,
+   "embargo_days": 30,
+   "k": 20,
+   "min_events": 20,
+   "version": 1
+  },
+  "request": {
+   "requested_as_of": "2019-12-30",
+   "requested_holdout": 5,
+   "scenario": "drift"
+  },
+  "scenario": "drift",
+  "simulation_id": "nov2019_2048ssd_20261202",
+  "source": "S_CDATOS_PSET2.S_CDATOS_PSET2_OBT.OBT_MC1_RN",
+  "train": true,
+  "training_end": "2019-10-19",
+  "trigger_batch": 8
+ },
+ "run_id": "b4eccefc3fd8439cb1f98b3711446e64",
+ "version_registrada": "7",
+ "registro_tras_entrenar": {
+  "aliases": {
+   "champion": "5",
+   "challenger": "6"
+  },
+  "v7": {
+   "run_id": "b4eccefc3fd8439cb1f98b3711446e64",
+   "aliases": [],
+   "status": "READY",
+   "source": "models:/m-dd8999369f564760a313abf52b5621cb"
+  }
+ },
+ "champion": {
+  "alerts": 41,
+  "as_of": "2019-12-30",
+  "budget_per_1000": 2.545767783452692,
+  "cost_per_1000_ssd_months": 631.7164903125657,
+  "cv_model": "xgboost_optimizado",
+  "dataset_sha256": "c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c",
+  "events": 508,
+  "exposure_ssd_months": 16148.066666666668,
+  "hits": 0,
+  "k": 20,
+  "labels_sha256": "603a37534332fce19277dc0fa21f277092d6d5b1be2678ce24c397e3c49c2670",
+  "model_name": "ssd-failure-modelo",
+  "operating_threshold": 0.8529602289199829,
+  "policy": "pset3_cv_alert_budget",
+  "rows": 484442,
+  "run_id": "ee39486d8f394a31898a059488f704eb",
+  "training_end": "2019-09-30",
+  "version": "5",
+  "window_end": "2019-11-21",
+  "window_start": "2019-11-19"
+ },
+ "challenger": {
+  "alerts": 41,
+  "as_of": "2019-12-30",
+  "budget_per_1000": 2.545767783452692,
+  "cost_per_1000_ssd_months": 622.6132333695261,
+  "cv_model": "xgboost_optimizado",
+  "dataset_sha256": "c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c",
+  "events": 508,
+  "exposure_ssd_months": 16148.066666666668,
+  "hits": 7,
+  "k": 20,
+  "labels_sha256": "603a37534332fce19277dc0fa21f277092d6d5b1be2678ce24c397e3c49c2670",
+  "model_name": "ssd-failure-modelo",
+  "operating_threshold": 0.8493499159812927,
+  "policy": "pset3_cv_alert_budget",
+  "rows": 484442,
+  "run_id": "b4eccefc3fd8439cb1f98b3711446e64",
+  "training_end": "2019-10-19",
+  "version": "7",
+  "window_end": "2019-11-21",
+  "window_start": "2019-11-19"
+ },
+ "comparacion": {
+  "as_of": "2019-12-30",
+  "attempt": "h200-20261207",
+  "challenger": {
+   "alerts": 41,
+   "as_of": "2019-12-30",
+   "budget_per_1000": 2.545767783452692,
+   "cost_per_1000_ssd_months": 622.6132333695261,
+   "cv_model": "xgboost_optimizado",
+   "dataset_sha256": "c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c",
+   "events": 508,
+   "exposure_ssd_months": 16148.066666666668,
+   "hits": 7,
+   "k": 20,
+   "labels_sha256": "603a37534332fce19277dc0fa21f277092d6d5b1be2678ce24c397e3c49c2670",
+   "model_name": "ssd-failure-modelo",
+   "operating_threshold": 0.8493499159812927,
+   "policy": "pset3_cv_alert_budget",
+   "rows": 484442,
+   "run_id": "b4eccefc3fd8439cb1f98b3711446e64",
+   "training_end": "2019-10-19",
+   "version": "7",
+   "window_end": "2019-11-21",
+   "window_start": "2019-11-19"
+  },
+  "champion": {
+   "alerts": 41,
+   "as_of": "2019-12-30",
+   "budget_per_1000": 2.545767783452692,
+   "cost_per_1000_ssd_months": 631.7164903125657,
+   "cv_model": "xgboost_optimizado",
+   "dataset_sha256": "c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c",
+   "events": 508,
+   "exposure_ssd_months": 16148.066666666668,
+   "hits": 0,
+   "k": 20,
+   "labels_sha256": "603a37534332fce19277dc0fa21f277092d6d5b1be2678ce24c397e3c49c2670",
+   "model_name": "ssd-failure-modelo",
+   "operating_threshold": 0.8529602289199829,
+   "policy": "pset3_cv_alert_budget",
+   "rows": 484442,
+   "run_id": "ee39486d8f394a31898a059488f704eb",
+   "training_end": "2019-09-30",
+   "version": "5",
+   "window_end": "2019-11-21",
+   "window_start": "2019-11-19"
+  },
+  "champion_serving": {
+   "aciertos": 16,
+   "alertas": 308,
+   "alertas_tardias": 1,
+   "cost_per_1000_ssd_months": 627.4435329719553,
+   "eventos": 508,
+   "f05_evento": 0.04597701149425287,
+   "precision_evento": 0.05194805194805195,
+   "recall_evento": 0.031496062992125984,
+   "threshold": 0.8350576162338257
+  },
+  "cv": {
+   "challenger_budget": 2.545767783452692,
+   "challenger_cv_model": "xgboost_optimizado",
+   "champion_budget": 2.545767783452692,
+   "champion_cv_model": "xgboost_optimizado",
+   "cv_improvement_mean": 0.0,
+   "k": 20,
+   "margin_source": "champion_cost_std",
+   "paired_cost_differences": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "paired_cost_std": 0.0,
+   "source_sha256": "76cb4b0efc4a55b8b3e085ee5ed8f1da63b1bb546d190348fcc0c1f1b3b5485a",
+   "variability_margin": 64.47666479846002
+  },
+  "eligible": false,
+  "holdout_batch": 5,
+  "improvement": 9.103256943039582,
+  "reason": "insufficient_economic_improvement",
+  "required_margin": 64.47666479846002,
+  "rule": "Economic improvement > CV business variability margin, strict; paired differences for distinct CV models, champion cost std for a shared historical CV profile",
+  "scenario": "drift",
+  "simulation_id": "nov2019_2048ssd_20261202",
+  "trigger_batch": 8,
+  "trigger_reason": "calendario",
+  "warning": "Four folds provide a descriptive variability margin, not a significance guarantee. Aggregated CSV alone does not authorize promotion."
+ },
+ "run_challenger": {
+  "metrics": {
+   "tau_operacion": 0.8493499159812927,
+   "presupuesto_alertas_por_1000": 2.545767783452692
+  },
+  "tags": {
+   "fase": "reentrenamiento",
+   "familia": "xgboost",
+   "git_commit": "7d7c513365fdb3cbe90e31f4a2fccfe9867aee2b",
+   "corrida_cv": "01d872ac943c4a82803021a442e6a852",
+   "motivo": "calendario",
+   "simulation_id": "nov2019_2048ssd_20261202",
+   "scenario": "drift",
+   "trigger_batch": "8",
+   "champion_version": "5",
+   "champion_run_id": "ee39486d8f394a31898a059488f704eb",
+   "training_attempt": "h200-20261207",
+   "mlflow.runName": "reentrenamiento_nov2019_2048ssd_20261202_h200-20261207"
+  },
+  "params": {
+   "semilla": "42",
+   "origen": "xgboost_optimizado",
+   "entrenamiento": "2018-01-03 a 2019-10-19",
+   "prueba": "2019-11-19 a 2019-11-21",
+   "frac_sanos_train": "0.15",
+   "hp_n_estimators": "247",
+   "hp_learning_rate": "0.01003162367652223",
+   "hp_max_depth": "3",
+   "hp_min_child_weight": "19.927902775281012",
+   "hp_subsample": "0.6102772814843233",
+   "hp_colsample_bytree": "0.6565427452211394",
+   "hp_reg_lambda": "0.12094490477465647",
+   "hp_reg_alpha": "8.418841767904254",
+   "hp_gamma": "3.099354473124923",
+   "hp_device": "cuda",
+   "datos_sha256": "c0b1ea5c055579e01023c006e04a040686c8a32a4f8512ceddb7070b0f2a111c",
+   "tabla_origen": "WXVGCFK_QF18928_S_CDATOS_PSET2_SNOWFLAKE_SHARE_1792893424527.S_CDATOS_PSET2_OBT.OBT_MC1_RN"
+  }
+ },
+ "transicion_challenger": {
+  "alias": "challenger",
+  "evidence": {
+   "run_id": "b4eccefc3fd8439cb1f98b3711446e64"
+  },
+  "id": "97dbac11-cfc0-4e89-80a3-b65c137694e1",
+  "model_name": "ssd-failure-modelo",
+  "operation_id": "nov2019_2048ssd_20261202:h200-20261207",
+  "previous_run_id": "b69b085d65324ddb8a6b11aa65e7c5e8",
+  "previous_version": "6",
+  "purpose": "retraining_challenger",
+  "state": "committed",
+  "target_run_id": "b4eccefc3fd8439cb1f98b3711446e64",
+  "target_version": "7",
+  "timestamp": "2026-12-08T00:42:22.631065+00:00"
+ }
+}

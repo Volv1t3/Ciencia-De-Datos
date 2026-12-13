@@ -1,0 +1,134 @@
+id: reentrenamiento
+namespace: ssd_failure_prediction.pset4
+description: Evalúa prefijos maduros, registra un challenger y espera dictamen humano.
+concurrency:
+  limit: 1
+  behavior: QUEUE
+inputs:
+- id: simulation_id
+  type: STRING
+  defaults: pset4_nov2019
+- id: scenario
+  type: SELECT
+  values: [clean, drift]
+  defaults: drift
+- id: as_of
+  type: DATE
+  required: false
+  description: Fecha del reloj simulado. Por omisión se usa la fecha del manifiesto.
+- id: holdout_batch
+  type: INT
+  required: false
+  description: Lote maduro específico. Por omisión se selecciona el más reciente.
+- id: runtime_container
+  type: STRING
+  defaults: ciencia-de-datos-ssd-failure-pipeline-pset-4-retraining-worker-1
+tasks:
+- id: decision
+  type: io.kestra.plugin.scripts.shell.Commands
+  taskRunner:
+    type: io.kestra.plugin.scripts.runner.docker.Docker
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+  containerImage: docker:27-cli
+  env:
+    RUNTIME_CONTAINER: '{{ inputs.runtime_container }}'
+    SIMULATION_ID: '{{ inputs.simulation_id }}'
+    RETRAINING_ATTEMPT: '{{ execution.id }}'
+    RETRAINING_SCENARIO: '{{ inputs.scenario }}'
+    RETRAINING_AS_OF: "{{ inputs.as_of ?? '' }}"
+    RETRAINING_HOLDOUT: "{{ inputs.holdout_batch ?? '' }}"
+    KESTRA_EXECUTION_ID: '{{ execution.id }}'
+  commands:
+  - >-
+    docker exec -e SIMULATION_ID -e RETRAINING_ATTEMPT -e RETRAINING_SCENARIO
+    -e RETRAINING_AS_OF -e RETRAINING_HOLDOUT -e KESTRA_EXECUTION_ID
+    "$RUNTIME_CONTAINER" python -m retraining.reentrenar decision
+- id: si_entrena
+  type: io.kestra.plugin.core.flow.If
+  condition: '{{ outputs.decision.vars.train == true }}'
+  then:
+  - id: entrenamiento_y_comparacion
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    containerImage: docker:27-cli
+    timeout: PT26H
+    retry:
+      type: constant
+      interval: PT1M
+      maxAttempt: 3
+    env:
+      RUNTIME_CONTAINER: '{{ inputs.runtime_container }}'
+      SIMULATION_ID: '{{ inputs.simulation_id }}'
+      RETRAINING_ATTEMPT: '{{ execution.id }}'
+      KESTRA_EXECUTION_ID: '{{ execution.id }}'
+      KESTRA_FLOW_ID: '{{ flow.id }}'
+      KESTRA_TASK_ID: entrenamiento_y_comparacion
+    commands:
+    - >-
+      docker exec -e SIMULATION_ID -e RETRAINING_ATTEMPT -e KESTRA_EXECUTION_ID
+      -e KESTRA_FLOW_ID -e KESTRA_TASK_ID "$RUNTIME_CONTAINER" python -m retraining.reentrenar execute
+  - id: dictamen
+    type: io.kestra.plugin.core.flow.Pause
+    pauseDuration: PT24H
+    behavior: RESUME
+    onPause:
+      id: mostrar_comparacion
+      type: io.kestra.plugin.core.log.Log
+      message: >-
+        {{ outputs.entrenamiento_y_comparacion.vars | toJson }}
+    onResume:
+    - id: approve
+      type: BOOLEAN
+      required: true
+    - id: approver
+      type: STRING
+      required: true
+      description: Identificación de la persona que revisó la comparación.
+    - id: reason
+      type: STRING
+      required: true
+      description: Motivo del dictamen.
+  - id: registrar_dictamen
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    containerImage: docker:27-cli
+    env:
+      RUNTIME_CONTAINER: '{{ inputs.runtime_container }}'
+      SIMULATION_ID: '{{ inputs.simulation_id }}'
+      RETRAINING_ATTEMPT: '{{ execution.id }}'
+      RETRAINING_APPROVE: "{{ outputs.dictamen.onResume.approve ?? '' }}"
+      RETRAINING_APPROVER: "{{ outputs.dictamen.onResume.approver ?? '' }}"
+      RETRAINING_REASON: "{{ outputs.dictamen.onResume.reason ?? '' }}"
+      KESTRA_EXECUTION_ID: '{{ execution.id }}'
+    commands:
+    - >-
+      docker exec -e SIMULATION_ID -e RETRAINING_ATTEMPT -e KESTRA_EXECUTION_ID
+      -e RETRAINING_APPROVE -e RETRAINING_APPROVER -e RETRAINING_REASON
+      "$RUNTIME_CONTAINER" python -m retraining.reentrenar review
+  else:
+  - id: sin_entrenamiento
+    type: io.kestra.plugin.core.log.Log
+    message: "Sin entrenamiento. Motivo {{ outputs.decision.vars.motivo }}."
+triggers:
+- id: despues_de_produccion
+  type: io.kestra.plugin.core.trigger.Flow
+  states: [SUCCESS]
+  inputs:
+    simulation_id: '{{ trigger.outputs.simulation_id }}'
+  preconditions:
+    id: lotes_completados
+    flows:
+    - namespace: ssd_failure_prediction.pset4
+      flowId: produccion_lotes
+      states: [SUCCESS]
+- id: revision_semanal
+  type: io.kestra.plugin.core.trigger.Schedule
+  cron: '0 3 * * 0'
+  timezone: America/Guayaquil
