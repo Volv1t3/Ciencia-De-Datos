@@ -85,6 +85,8 @@ Kestra no encadenaba dbt ni Spark y que los flows se importaban a mano. Ahora:
   *rebuilds* completos; Bronze conserva los suyos.
 - Los ZIP ya no se copian: Kestra lee los del PSet #2 por un *bind mount* de solo lectura (`PSET2_RAW_DIR`), y si la ruta
   no existe el arranque falla en vez de crear una carpeta vacía.
+- `bronze_ingestion.yml` tiene un `Schedule` diario (02:00, carga el día anterior por el mismo backfill por fechas),
+  desactivado: la fuente es un histórico cerrado y no llegan archivos nuevos. Se activa con una fuente viva.
 - `python3 src/main/python/data_demo/manage.py run` valida los YAML contra el servidor de Kestra, los importa y lanza la
   cadena; devuelve el `EXECUTION_ID`. Con `--sample-ingestion` repite un día de cada año en Bronze y sigue reconstruyendo
   el dbt completo y la OBT; es el modo del video, porque la carga completa no cabe en 7 minutos.
