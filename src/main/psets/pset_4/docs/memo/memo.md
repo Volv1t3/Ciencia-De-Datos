@@ -19,7 +19,7 @@ Cuando un resultado no se pudo producir, el texto lo dice.
 de la regla actual, a cambio de 100 revisiones más de discos sanos, y costó 1,9 % menos que la regla y 2,7 % menos que no
 actuar (k = 20). En la operación simulada de ocho lotes sobre 2.048 SSD emitió 3 alertas y no anticipó ninguna falla.
 El reentrenamiento evaluado (v7) no superó el margen de promoción. **Recomendamos no pasar el modelo a producción** y
-dejar la regla R_198 operando con el interruptor de respaldo (sección 9).
+dejar la regla R_198 operando como proceso actual y el modelo apagado con el interruptor de respaldo (sección 9).
 
 # 1. Problema y formulación
 
@@ -364,7 +364,7 @@ SLA). Con 11,9 % de precisión y 4,2 % de recall, el segundo error domina: 948 d
 
 | Métrica | Umbral | Ventana | Respuesta |
 |---|---|---|---|
-| Costo del modelo − costo de la regla | > 0 | 2 prefijos maduros, ≥ 20 eventos, después de reentrenar | SRE activa `FORCE_FALLBACK` con la regla R_198 |
+| Costo del modelo − costo de la regla | > 0 | 2 prefijos maduros, ≥ 20 eventos, después de reentrenar | SRE activa `FORCE_FALLBACK` (hoy respaldo dummy; regla R_198 pendiente de instalar) |
 | Recall por evento | < 5 % | 3 prefijos maduros, ≥ 20 eventos | Revisar las fallas omitidas y el horizonte; no ampliar el piloto |
 | Filas sin edad | > 5 % | 2 lotes, ≥ 500 filas | Detener el uso del score hasta recuperar la cobertura de la OBT |
 
@@ -375,8 +375,10 @@ soporte, pero es la razón principal de la recomendación.
 **Interruptor de respaldo.** Con `FORCE_FALLBACK=true` la API usa la línea base en lugar del modelo, sin reconstruir la
 imagen. `/salud`, `/modelo` y cada predicción indican `fallback: true` y el nombre del respaldo. La regla exportable es
 `regla_R_198`: CDF empírica de R_198 ajustada al histórico y umbral por su presupuesto de CV (3,46 alertas por 1.000
-SSD-mes). Si no está instalada, la imagen trae el dummy del PSet #3, que emite cero alertas. La escena 7 del video lo
-muestra.
+SSD-mes), y se exporta con `python -m retraining.respaldo`. **Hoy no está instalada**: el respaldo activo es el dummy del
+PSet #3 (`pset3-dummy-prior`), que emite cero alertas, y es lo que muestra la escena 7 del video, no la regla R_198. El
+siguiente paso es exportar `regla_R_198` y montarla en `FALLBACK_EXPORTED_DIR`; la API la prefiere al dummy en cuanto
+encuentra su `fallback.json`.
 
 **Supervisión humana.** Se mantiene el juicio del PSet #1 con dos cambios. La alerta pasa a ser un ticket de diagnóstico:
 SRE confirma con evidencia propia antes de migrar, porque solo 1 de cada 8 alertas acierta. Se agregan la revisión semanal
@@ -444,7 +446,8 @@ Xu et al., DSN 2021) se reemplazan por las propias, por evento: 11,9 % de precis
 5. **Integración.** MLflow de producción vive en el H200 (el del Compose está detrás de un perfil). La imagen de Snowpark
    Connect debe existir antes del `up` (se construye una vez con `Dockerfile.pset2.snowpark`). La cadena
    `datos_end_to_end` se validó sin escribir en Snowflake; falta una corrida completa registrada. La ingesta Bronze tiene trigger manual. La trazabilidad predicción → Gold se
-   cierra por fecha entre el manifiesto y `OBT_MC1_RUN_AUDIT` (`docs/evidencia/trazabilidad.md`). La regla R_198 se evaluó
+   cierra por fecha entre el manifiesto y `OBT_MC1_RUN_AUDIT` (`docs/evidencia/trazabilidad.md`). El interruptor de respaldo
+   está probado, pero responde con el dummy del PSet #3: la regla R_198 no está exportada ni montada en la API. La regla R_198 se evaluó
    fuera del flujo de Kestra, con la caché del PSet 3 y la cohorte exacta de Snowflake; falta instalar su bundle para que
    `negocio.py` la calcule en vivo.
 
