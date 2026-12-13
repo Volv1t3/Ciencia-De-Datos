@@ -1,0 +1,398 @@
+{
+  "files": [
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/README.md",
+      "destination": "src/main/dbt/ssd_failure_prediction/README.md",
+      "source_sha256": "7c3e2b35c6404cf7403f5456ebabda8c7365e316795189de5785579ef7d25e3e",
+      "destination_sha256": "7c3e2b35c6404cf7403f5456ebabda8c7365e316795189de5785579ef7d25e3e",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/dbt_project.yml",
+      "destination": "src/main/dbt/ssd_failure_prediction/dbt_project.yml",
+      "source_sha256": "6cbc93fbd777dd80033f0f945b21a5a15d4aed2df8f2827df663f1ea7161b925",
+      "destination_sha256": "6cbc93fbd777dd80033f0f945b21a5a15d4aed2df8f2827df663f1ea7161b925",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/macros/.gitkeep",
+      "destination": "src/main/dbt/ssd_failure_prediction/macros/.gitkeep",
+      "source_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "destination_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/macros/generate_schema_name.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/macros/generate_schema_name.sql",
+      "source_sha256": "ef3f5bc405ad24960d1a9aaf7ba42118699612b716389faec7abf62396b0e88e",
+      "destination_sha256": "ef3f5bc405ad24960d1a9aaf7ba42118699612b716389faec7abf62396b0e88e",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/macros/gold_tests.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/macros/gold_tests.sql",
+      "source_sha256": "eafed6074d667d2832726a2872e580e77ed95aff4eb265b58a027ce83a8b955e",
+      "destination_sha256": "eafed6074d667d2832726a2872e580e77ed95aff4eb265b58a027ce83a8b955e",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/macros/secondary_silver_smart_columns.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/macros/secondary_silver_smart_columns.sql",
+      "source_sha256": "39d4114688af51066caae573b4a42e7040b160ffd0c6aeead813d448bd57260b",
+      "destination_sha256": "39d4114688af51066caae573b4a42e7040b160ffd0c6aeead813d448bd57260b",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/macros/secondary_silver_tests.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/macros/secondary_silver_tests.sql",
+      "source_sha256": "d4cf9ea183999681d6ec0aec90494f9e34cdfef07216f04b8da6c37cc3eb460b",
+      "destination_sha256": "d4cf9ea183999681d6ec0aec90494f9e34cdfef07216f04b8da6c37cc3eb460b",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/macros/smart_attribute_columns.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/macros/smart_attribute_columns.sql",
+      "source_sha256": "10a7fad3d1b6c257125316637693adc863d08aa8199bb515df1ddc3db3150353",
+      "destination_sha256": "10a7fad3d1b6c257125316637693adc863d08aa8199bb515df1ddc3db3150353",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/gold/.gitkeep",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/gold/.gitkeep",
+      "source_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "destination_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/gold/README.md",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/gold/README.md",
+      "source_sha256": "b23e26658a11fe38053b27382642c1595a80bd33ad3a49128a24e063a92334ac",
+      "destination_sha256": "b23e26658a11fe38053b27382642c1595a80bd33ad3a49128a24e063a92334ac",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/gold/dimensions/dim_date.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/gold/dimensions/dim_date.sql",
+      "source_sha256": "d806fe6fa63b5cd7679a7d3d21f2319af9e4a8ade0828ade2cb80812d2f5d9f4",
+      "destination_sha256": "d806fe6fa63b5cd7679a7d3d21f2319af9e4a8ade0828ade2cb80812d2f5d9f4",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/gold/dimensions/dim_ssd.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/gold/dimensions/dim_ssd.sql",
+      "source_sha256": "94a3eb4eccd40a342365a48026f19c716d54aa1bad9980afc09f46c073eb2489",
+      "destination_sha256": "94a3eb4eccd40a342365a48026f19c716d54aa1bad9980afc09f46c073eb2489",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/gold/facts/fct_failure_event_all.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/gold/facts/fct_failure_event_all.sql",
+      "source_sha256": "3d60c5ddcf6ce05e1140b5c834a5a452b9d7b04baa7320f7b28b7368ded845b3",
+      "destination_sha256": "3d60c5ddcf6ce05e1140b5c834a5a452b9d7b04baa7320f7b28b7368ded845b3",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/gold/facts/fct_failure_event_mc1.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/gold/facts/fct_failure_event_mc1.sql",
+      "source_sha256": "abe001cf9b42dc7da511e9fcf9ad163bf3e0e4265e0908d052273694380c3de3",
+      "destination_sha256": "abe001cf9b42dc7da511e9fcf9ad163bf3e0e4265e0908d052273694380c3de3",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/gold/facts/fct_smart_daily_all.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/gold/facts/fct_smart_daily_all.sql",
+      "source_sha256": "5b8d692b48e9005aa0524fe393646f4ec58cb8b048ed5ce91255012447fe131e",
+      "destination_sha256": "5b8d692b48e9005aa0524fe393646f4ec58cb8b048ed5ce91255012447fe131e",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/gold/facts/fct_smart_daily_mc1.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/gold/facts/fct_smart_daily_mc1.sql",
+      "source_sha256": "216f035562b70a1b59a803f7cbc3272711d9d23e516ff32f860891c15cce9b3f",
+      "destination_sha256": "216f035562b70a1b59a803f7cbc3272711d9d23e516ff32f860891c15cce9b3f",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/gold/schema.yml",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/gold/schema.yml",
+      "source_sha256": "82a3482d934ad3a9c57f79f56fe5b2c1464dc85b6be1addf57db128ee43c1092",
+      "destination_sha256": "82a3482d934ad3a9c57f79f56fe5b2c1464dc85b6be1addf57db128ee43c1092",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/.gitkeep",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/.gitkeep",
+      "source_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "destination_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/README.md",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/README.md",
+      "source_sha256": "96a1f8c3c8f789af4178d14b415ded9332c8f9950a90e38df31040dd064a41a5",
+      "destination_sha256": "96a1f8c3c8f789af4178d14b415ded9332c8f9950a90e38df31040dd064a41a5",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/schema.yml",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/schema.yml",
+      "source_sha256": "d489fb64542365be74f63a21a2ed6b2b6f3aa1740a5859ac0fda69d5480582e5",
+      "destination_sha256": "d489fb64542365be74f63a21a2ed6b2b6f3aa1740a5859ac0fda69d5480582e5",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/smart/audit/int_audit_smart_2018_no_attributes.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/smart/audit/int_audit_smart_2018_no_attributes.sql",
+      "source_sha256": "d2a9cf5f1c43841bae9d252f31b18e138a9f0f3675b77a5375946f49d36171de",
+      "destination_sha256": "d2a9cf5f1c43841bae9d252f31b18e138a9f0f3675b77a5375946f49d36171de",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/smart/audit/int_audit_smart_2019_no_attributes.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/smart/audit/int_audit_smart_2019_no_attributes.sql",
+      "source_sha256": "799d75ffcb37e33af09d9e76d98329afd1216c5c111917ba146ec59d7778d512",
+      "destination_sha256": "799d75ffcb37e33af09d9e76d98329afd1216c5c111917ba146ec59d7778d512",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/smart/final/smart_mc1_all_years.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/smart/final/smart_mc1_all_years.sql",
+      "source_sha256": "0349d6f1fd2765b311539fe74dec1b08722d516603a0c47f44d2fc1b2b7b0f68",
+      "destination_sha256": "0349d6f1fd2765b311539fe74dec1b08722d516603a0c47f44d2fc1b2b7b0f68",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/smart/final/smart_null_processed_all_years.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/smart/final/smart_null_processed_all_years.sql",
+      "source_sha256": "deb939fd2ff8fa7a085c9a0a6bf06ebd25bfc45be46caba6c5e278b4d1d3c459",
+      "destination_sha256": "deb939fd2ff8fa7a085c9a0a6bf06ebd25bfc45be46caba6c5e278b4d1d3c459",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/smart/intermediate/int_smart_2018_mc1.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/smart/intermediate/int_smart_2018_mc1.sql",
+      "source_sha256": "bd7f4ea7a92a56a67bf0c7f35a2e1f7720918771e94ab1b341a093005391c177",
+      "destination_sha256": "bd7f4ea7a92a56a67bf0c7f35a2e1f7720918771e94ab1b341a093005391c177",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/smart/intermediate/int_smart_2018_null_processed.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/smart/intermediate/int_smart_2018_null_processed.sql",
+      "source_sha256": "047192d645098769b491b8ea181e2fd48f1d48ced5fa228d555e8d0d10d52d68",
+      "destination_sha256": "047192d645098769b491b8ea181e2fd48f1d48ced5fa228d555e8d0d10d52d68",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/smart/intermediate/int_smart_2019_mc1.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/smart/intermediate/int_smart_2019_mc1.sql",
+      "source_sha256": "c0fb1de4f029e8bf6ace5cd78360ae10cb5ad79b8ab82eada21bd291ba74080c",
+      "destination_sha256": "c0fb1de4f029e8bf6ace5cd78360ae10cb5ad79b8ab82eada21bd291ba74080c",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/smart/intermediate/int_smart_2019_null_processed.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/smart/intermediate/int_smart_2019_null_processed.sql",
+      "source_sha256": "6261238b9b0a7e48875b09ecc211d7525c962ad0bd8c621b6c84d49ee37ead21",
+      "destination_sha256": "6261238b9b0a7e48875b09ecc211d7525c962ad0bd8c621b6c84d49ee37ead21",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/smart/schema.yml",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/smart/schema.yml",
+      "source_sha256": "d07a2101ab0e3d6e24c8f5e49f5d024c9c129091f1a727201b803c4bbe7bf703",
+      "destination_sha256": "d07a2101ab0e3d6e24c8f5e49f5d024c9c129091f1a727201b803c4bbe7bf703",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/smart_2018.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/smart_2018.sql",
+      "source_sha256": "1bc5d176d9f5a55e9c95423bde4f9f873d37008a8084ef93c2549a9e9855983c",
+      "destination_sha256": "1bc5d176d9f5a55e9c95423bde4f9f873d37008a8084ef93c2549a9e9855983c",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/smart_2019.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/smart_2019.sql",
+      "source_sha256": "dfd6a22a8014eebaae99cef1f62df5102330f589a94b1777c79a7b440f21665d",
+      "destination_sha256": "dfd6a22a8014eebaae99cef1f62df5102330f589a94b1777c79a7b440f21665d",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/silver/ssd_failure_labels.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/silver/ssd_failure_labels.sql",
+      "source_sha256": "481a4cc9ee31425985f6e54b3c2a9e13093c58163a0f16bd28a40d8000482f2d",
+      "destination_sha256": "481a4cc9ee31425985f6e54b3c2a9e13093c58163a0f16bd28a40d8000482f2d",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/models/sources/sources.yml",
+      "destination": "src/main/dbt/ssd_failure_prediction/models/sources/sources.yml",
+      "source_sha256": "c0b992a6de37acad33fb1e84a96d8fc4a4bcf98bbb5cad5b4db9c0e5a8fa8088",
+      "destination_sha256": "c0b992a6de37acad33fb1e84a96d8fc4a4bcf98bbb5cad5b4db9c0e5a8fa8088",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/packages.yml",
+      "destination": "src/main/dbt/ssd_failure_prediction/packages.yml",
+      "source_sha256": "ae4f06144e880f74e54ba0bc401ac18d8e15c1781d9d2c88879062a787801bf2",
+      "destination_sha256": "ae4f06144e880f74e54ba0bc401ac18d8e15c1781d9d2c88879062a787801bf2",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/tests/.gitkeep",
+      "destination": "src/main/dbt/ssd_failure_prediction/tests/.gitkeep",
+      "source_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "destination_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/tests/silver_failure_label_date_validity.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/tests/silver_failure_label_date_validity.sql",
+      "source_sha256": "cc26b92c5f5ad7779f465620f0ba9bf5505732f2455c407a50f01fff8001ddfc",
+      "destination_sha256": "cc26b92c5f5ad7779f465620f0ba9bf5505732f2455c407a50f01fff8001ddfc",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/tests/silver_smart_2018_date_consistency.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/tests/silver_smart_2018_date_consistency.sql",
+      "source_sha256": "d36e7d49b07970c8c22f75b51103956dfec2090af7a9c41472fb6920e6f110f8",
+      "destination_sha256": "d36e7d49b07970c8c22f75b51103956dfec2090af7a9c41472fb6920e6f110f8",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/dbt/ssd_failure_prediction/tests/silver_smart_2019_date_consistency.sql",
+      "destination": "src/main/dbt/ssd_failure_prediction/tests/silver_smart_2019_date_consistency.sql",
+      "source_sha256": "8b005c90c23cce077ebfbeb43fe6f41d4e9e05edb1b93ed41f3d7d2d76299d9d",
+      "destination_sha256": "8b005c90c23cce077ebfbeb43fe6f41d4e9e05edb1b93ed41f3d7d2d76299d9d",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/python/spark/jobs/README.md",
+      "destination": "src/main/python/spark/jobs/README.md",
+      "source_sha256": "012d7d3891891b599430b54fab22e3ad7686af14a6aa61bbd315f22c75fde1cb",
+      "destination_sha256": "012d7d3891891b599430b54fab22e3ad7686af14a6aa61bbd315f22c75fde1cb",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/python/spark/jobs/build_mc1_obt.py",
+      "destination": "src/main/python/spark/jobs/build_mc1_obt.py",
+      "source_sha256": "4ba82a24152829456aa5718a7450c1ce6d555d42a984909a3ff52bed3e4fedfd",
+      "destination_sha256": "db14676e6f2c7c3e5e821fe7ba52a7eadf3dd8f95e98d4424f5093bca6cda167",
+      "comparison": "whitespace_only"
+    },
+    {
+      "source": "../pset_2/src/main/python/spark/jobs/build_obt.py",
+      "destination": "src/main/python/spark/jobs/build_obt.py",
+      "source_sha256": "dee35dc5f3c2721d3fdad0244d1b126edf1b4a15cfac02e8a383fbd9d8d6425a",
+      "destination_sha256": "dee35dc5f3c2721d3fdad0244d1b126edf1b4a15cfac02e8a383fbd9d8d6425a",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/python/spark/jobs/check_snowflake_connection.py",
+      "destination": "src/main/python/spark/jobs/check_snowflake_connection.py",
+      "source_sha256": "f176d3edfd25ad316ea7030c2260e84e4ec95cc94f4cba6a42c84bf7125a178f",
+      "destination_sha256": "f176d3edfd25ad316ea7030c2260e84e4ec95cc94f4cba6a42c84bf7125a178f",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/python/spark/lib/README.md",
+      "destination": "src/main/python/spark/lib/README.md",
+      "source_sha256": "9fbb1db4cb7e94263cbd55e8bd89c1322ad4d1258f8233c622851b5c119bcfdc",
+      "destination_sha256": "9fbb1db4cb7e94263cbd55e8bd89c1322ad4d1258f8233c622851b5c119bcfdc",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/main/python/spark/lib/snowflake_io.py",
+      "destination": "src/main/python/spark/lib/snowflake_io.py",
+      "source_sha256": "f436dba424abfbbc16a0dae2f4ab7bd73cfb11a306457cd0bc9867bb94766198",
+      "destination_sha256": "f436dba424abfbbc16a0dae2f4ab7bd73cfb11a306457cd0bc9867bb94766198",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/res/config/dbt/profiles/profiles.yml",
+      "destination": "src/res/config/dbt/profiles/profiles.yml",
+      "source_sha256": "2018ebd647d835f86e385eb1e3edec9ad0d8c694fcaa74e4f0083295b980b5b3",
+      "destination_sha256": "2018ebd647d835f86e385eb1e3edec9ad0d8c694fcaa74e4f0083295b980b5b3",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/res/config/snowflake/bootstrap/001_database_and_schemas.sql",
+      "destination": "src/res/config/snowflake/bootstrap/001_database_and_schemas.sql",
+      "source_sha256": "593b7b47cc80276ccbc25df1e4ba1b6faf98ae2d72c2beb735b4dcb989ff41cd",
+      "destination_sha256": "593b7b47cc80276ccbc25df1e4ba1b6faf98ae2d72c2beb735b4dcb989ff41cd",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/res/config/snowflake/bootstrap/002_file_formats.sql",
+      "destination": "src/res/config/snowflake/bootstrap/002_file_formats.sql",
+      "source_sha256": "97738c0600e21d8ca2e790a9d4e499facc13aacfa2ae62bca228e4d03d71ca26",
+      "destination_sha256": "97738c0600e21d8ca2e790a9d4e499facc13aacfa2ae62bca228e4d03d71ca26",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/res/config/snowflake/bootstrap/003_stages.sql",
+      "destination": "src/res/config/snowflake/bootstrap/003_stages.sql",
+      "source_sha256": "ac1169b8e670a7c600508767ec429714ddfe6dbbc39c730bfa9c435e21fed135",
+      "destination_sha256": "ac1169b8e670a7c600508767ec429714ddfe6dbbc39c730bfa9c435e21fed135",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/res/config/snowflake/bootstrap/004_bronze_tables.sql",
+      "destination": "src/res/config/snowflake/bootstrap/004_bronze_tables.sql",
+      "source_sha256": "abf893ea522fe2128e62fc55465c9ace55ef7f9d51632bf70e4ee62e6ac3980b",
+      "destination_sha256": "abf893ea522fe2128e62fc55465c9ace55ef7f9d51632bf70e4ee62e6ac3980b",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/test/python/spark/README.md",
+      "destination": "src/test/python/spark/README.md",
+      "source_sha256": "87c83d0c83215e944199a87a58aaf0cb2eefc498142aa5f222c4273afdadbb6d",
+      "destination_sha256": "87c83d0c83215e944199a87a58aaf0cb2eefc498142aa5f222c4273afdadbb6d",
+      "comparison": "identical"
+    },
+    {
+      "source": "../pset_2/src/test/python/spark/test_build_mc1_obt_contract.py",
+      "destination": "src/test/python/spark/test_build_mc1_obt_contract.py",
+      "source_sha256": "b97995a6dc9b11ea580f951e9256e5a50de4d263bb247b531e71e4f75188b14a",
+      "destination_sha256": "b97995a6dc9b11ea580f951e9256e5a50de4d263bb247b531e71e4f75188b14a",
+      "comparison": "identical"
+    }
+  ],
+  "all_required_dependencies_present": true,
+  "runtime_executed": false,
+  "runtime_preflight_verified": true,
+  "kestra_flows_validated": true,
+  "dbt_parse": {
+    "models": 17,
+    "tests": 139,
+    "sources": 3,
+    "version": "1.12.5",
+    "snowflake_adapter": "1.12.1"
+  },
+  "spark_local_contract_tests": 2,
+  "runner_tests": 11,
+  "offline_python312_suite_tests": 105,
+  "snowflake_rebuild_executed": false,
+  "pat_authentication": {
+    "bronze_secret": "SNOWFLAKE_PAT",
+    "source": "SNOWFLAKE_EDA_PAT",
+    "kestra_execution": "3moOtWkTTlZ3MjLvTQoUyT",
+    "jdbc_select_one": "SUCCESS",
+    "dbt_connection": "SUCCESS",
+    "spark_connect_select_one": "SUCCESS",
+    "projects_updated": [
+      "pset_2",
+      "pset_4"
+    ],
+    "pset2_runtime_restarted": false,
+    "pset4_runtime_restarted": true
+  },
+  "dbt_ui_verified": {
+    "frontend_projects_http": 200,
+    "project": "ssd_failure_prediction",
+    "models": 17,
+    "sources": 3,
+    "tests": 139,
+    "browser_checked": true
+  }
+}

@@ -1,0 +1,17 @@
+id: verificar_snowflake
+namespace: ssd_failure_prediction
+description: Read-only JDBC authentication check using the configured programmatic access token.
+tasks:
+  - id: authenticate_with_pat
+    type: io.kestra.plugin.jdbc.snowflake.Query
+    url: "jdbc:snowflake://{{ secret('SNOWFLAKE_ACCOUNT') }}.snowflakecomputing.com"
+    username: "{{ secret('SNOWFLAKE_USER') }}"
+    password: "{{ secret('SNOWFLAKE_PAT') }}"
+    role: "{{ secret('SNOWFLAKE_ROLE') }}"
+    warehouse: "{{ secret('SNOWFLAKE_WAREHOUSE') }}"
+    database: S_CDATOS_PSET2
+    schema: S_CDATOS_PSET2_BRONZE
+    queryTag: "kestra-pat-check-{{ execution.id }}"
+    connectionPooling: false
+    fetchType: FETCH_ONE
+    sql: SELECT 1 AS AUTH_OK
