@@ -27,8 +27,8 @@ o `predicciones_replay.yml` | API publica JSONL durable; Kestra crea tablas, ded
 | §10, p7 | Proyecto único, Compose único, README fuente→retrain | directorio actual, Compose, README; [auditoría §10](evidencia/integracion_end_to_end.md) | Repositorio y README cumplen; Compose parcial: MLflow detrás de perfil y Snowpark Connect exige imagen previa |
 | §10 | Correcciones PSet 1–3, decisiones coherentes, predicción→Gold, pitch actualizado | `docs/cambios.md`, [trazabilidad](evidencia/trazabilidad.md), presentación | Observaciones del PSet 2 registradas (3 abiertas; PSet 1 sin observaciones, PSet 3 sin calificar); decisiones y compromisos del pitch registrados; cifras del pitch a reemplazar identificadas; trazabilidad en 4 de 5 eslabones |
 | §11, p7–8 | 10–12 slides, problema/decisión/valor/riesgos/recomendación, diagrama simple | `docs/presentacion/` | Reservado |
-| p8 | Video <=7 min con infraestructura, ingesta/OBT, API, rollback, deriva, pausa, fallback | `docs/evidencia/`, enlace en memo | Reservado |
-| p8–9 | Memo <=12 páginas sin anexos, 10 secciones de decisiones/evidencia | `docs/memo/`, checklist entrega | Reservado |
+| p8 | Video <=7 min con infraestructura, ingesta/OBT, API, rollback, deriva, pausa, fallback | `docs/evidencia/`, enlace en memo | Video publicado: https://www.youtube.com/watch?v=TDwT9RTv42I; enlace en el memo |
+| p8–9 | Memo <=12 páginas sin anexos, 10 secciones de decisiones/evidencia | `docs/memo/`, `docs/PSet4_memo_Arellano_Guaman_Perla_Teran.pdf` | Memo generado (9 páginas de cuerpo); falta la captura de CI |
 | p9–11 | Estructura repositorio, historial memos/pitch, notebooks con salidas | equivalencias abajo; histórico PSet 1–3 copiado | Memos PSet 1–3 y pitch PSet 1 presentes |
 | p11 | CSV predicciones/monitoreo/alertas/corridas/reentrenamientos | `docs/`; exportar desde fuentes reales | No se crean CSV falsos |
 | p12 | Rúbrica completa, nombres PDF y entregables | `docs/04_entrega.md` | Checklist |

@@ -20,7 +20,7 @@ Estado al 2026-12-10. El enunciado (p. 8) pide un video de máximo 7 minutos con
 | 5 | El lote con deriva dispara una alerta | 🟡 | Equipo + Snowflake | La alerta de edad sale solo en el lote 5. Los lotes limpios tienen alertas de otras features: resolverlas o presentarlas como falsas alarmas documentadas. `monitoreo.yml` escribe en `MONITOREO` de Snowflake |
 | 6 | Reentrenamiento con pausa de aprobación y decisión | 🔴 | Equipo + fteran | Ver [Reentrenamiento](#reentrenamiento). Nunca corrió por Kestra con la pausa real |
 | 7 | Interruptor de respaldo | 🟡 | Equipo + fteran | Exportar la regla `regla_R_198` y montarla en la API. Sin ella, el respaldo de la imagen (`pset3-dummy-prior`) emite cero alertas. El switch (`FORCE_FALLBACK`) y `demo_respaldo.sh` ya existen |
-| — | Enlace del video en el memo | 🔴 | Equipo | Después de grabar. El memo técnico tampoco está empezado |
+| — | Enlace del video en el memo | 🟢 | Equipo | https://www.youtube.com/watch?v=TDwT9RTv42I, en el encabezado del memo |
 
 ## Reentrenamiento
 
