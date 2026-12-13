@@ -451,7 +451,7 @@ Xu et al., DSN 2021) se reemplazan por las propias, por evento: 11,9 % de precis
    era nuevo, así que la generalización a discos no vistos no está evaluada.
 5. **Integración.** MLflow de producción vive en el H200 (el del Compose arranca vacío). La imagen de Snowpark
    Connect debe existir antes del `up` (se construye una vez con `Dockerfile.pset2.snowpark`). La cadena
-   `datos_end_to_end` se validó sin escribir en Snowflake; falta una corrida completa registrada. La ingesta Bronze tiene trigger manual. La trazabilidad predicción → Gold se
+   `datos_end_to_end` se validó sin escribir en Snowflake; falta una corrida completa registrada. El trigger diario de Bronze está desactivado porque la fuente es un histórico cerrado. La trazabilidad predicción → Gold se
    cierra por fecha entre el manifiesto y `OBT_MC1_RUN_AUDIT` (`docs/evidencia/trazabilidad.md`). El interruptor de respaldo
    está probado, pero responde con el dummy del PSet #3: la regla R_198 no está exportada ni montada en la API. La regla R_198 se evaluó
    fuera del flujo de Kestra, con la caché del PSet 3 y la cohorte exacta de Snowflake; falta instalar su bundle para que
