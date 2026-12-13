@@ -4,9 +4,24 @@ Hay evidencia de simulación, registro, rollback y monitoreo en `docs/evidencia/
 
 ## Exportaciones y archivos
 
-- `docs/corridas.csv`: mlflow.search_runs, todas las fases incluidas las nuevas.
-- `docs/reentrenamientos.csv`: filtro fase=reentrenamiento.
-- `docs/predicciones.csv`, `monitoreo.csv`, `alertas.csv`: exportaciones reales con lote, versión y timestamps.
+- `docs/corridas.csv`: mlflow.search_runs, todas las fases incluidas las nuevas. **Exportado** el 13-12-2026 del MLflow del H200 (193 corridas: 172 tuning, 11 candidato, 6 final, 3 baseline, 1 reentrenamiento).
+- `docs/reentrenamientos.csv`: filtro fase=reentrenamiento. **Exportado** (1 corrida, `b4eccefc3fd8439cb1f98b3711446e64`).
+- `docs/predicciones.csv`, `monitoreo.csv`, `alertas.csv`: exportaciones reales con lote, versión y timestamps. **Pendientes**: viven en `S_CDATOS_PSET4.S_CDATOS_OPERACIONES`, que solo es accesible con la cuenta que corrió la simulación.
+
+Todas salen de [scripts/exportar_evidencia.py](../scripts/exportar_evidencia.py), sin datos generados. Desde `src/main/psets/pset_4`, con `PYTHONPATH=src/main/python` y las variables `SNOWFLAKE_*` del `.env`:
+
+```bash
+# corridas.csv y reentrenamientos.csv (misma lógica que `python -m retraining.reentrenar export`)
+MLFLOW_TRACKING_URI=http://172.28.230.10:5050 python scripts/exportar_evidencia.py mlflow
+
+# predicciones.csv (AUDITORIA_CLASIFICACIONES), monitoreo.csv y alertas.csv (MONITOREO.REPORT:alerts)
+python scripts/exportar_evidencia.py snowflake --simulation-id nov2019_2048ssd_20261202
+
+# alternativa para alertas.csv sin Snowflake: informes del store del worker
+python scripts/exportar_evidencia.py alertas-store --store src/res/operational/simulations/nov2019_2048ssd_20261202
+```
+
+`alertas.csv` tiene una fila por alerta activa: lote, escenario, métrica, feature, valor, umbral, severidad, receptor y acción. `docs/evidencia/alert_lifecycle_live.json` no basta para derivarlo: solo guarda conteos (32 alertas activas por escenario en el lote 1, 1114 identidades en el ledger), no el detalle de cada alerta. Sirve como control: el CSV debe dar 32 filas para cada escenario del lote 1.
 - `docs/arquitectura.png`, `modelo_dimensional.png`: diagramas finales verificados.
 - `docs/evidencia/`: CI verde/publicación, rollback, aprobación/rechazo, fallback, deriva y efectos de retrain.
 - `docs/historial/`: memos PSet 1–3 presentes; pitch PSet 1 pendiente de localizar.
