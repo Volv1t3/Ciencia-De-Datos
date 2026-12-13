@@ -68,19 +68,30 @@ def test_compose_shares_pset2_raw_without_empty_directory_fallback():
     volume=next(v for v in compose['services']['kestra']['volumes'] if isinstance(v,dict) and v['target']=='/usr/data/landing')
     assert volume['source']=='${PSET2_RAW_DIR:-../pset_2/src/res/data/raw}'
     assert volume['read_only'] and volume['bind']['create_host_path'] is False
+    kestra=compose['services']['kestra']
+    assert 'build' not in kestra
+    assert './src/main/kestra/flows:/workspace/kestra/flows:ro' in kestra['volumes']
+    assert './src/res/logs/kestra:/tmp/kestra-wd' in kestra['volumes']
+    flow=yaml.safe_load((ROOT/'src/main/kestra/flows/datos_end_to_end.yml').read_text())
+    assert flow['tasks'][0]['env']['DEMO_PLAN_DIR']=='/tmp/kestra-wd'
     for service in ('kestra','dbt-ui-backend','snowpark-connect'):
         assert './src/main/python/data_demo:/workspace/data_demo:ro' in compose['services'][service]['volumes']
 
 
 def test_archive_preflight_checks_all_three_inputs_before_subflows(tmp_path,monkeypatch):
     monkeypatch.setenv('LANDING_DIR',str(tmp_path))
+    work=tmp_path/'work'
+    work.mkdir()
+    monkeypatch.setenv('DEMO_PLAN_DIR',str(work))
     monkeypatch.setenv('DEMO_PUBLISH_OBT','true')
     calls=[]
     def plan(args,**kwargs):
+        assert Path(args[-1]).parent.parent==work
         calls.append(kwargs['env'])
         Path(args[-1]).write_text('[]')
     monkeypatch.setattr(run.subprocess,'run',plan)
     run.preflight()
+    assert not list(work.iterdir())
     assert [e['DATASET'] for e in calls]==['failure_labels','smart_2018','smart_2019']
     assert all(e['LANDING_DIR']==str(tmp_path) for e in calls)
 

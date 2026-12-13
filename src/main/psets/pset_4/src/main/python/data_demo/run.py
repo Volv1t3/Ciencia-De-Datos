@@ -72,7 +72,7 @@ def preflight():
     landing=Path(os.getenv('LANDING_DIR','/usr/data/landing'))
     prepare=Path('/workspace/kestra/flows/prepare_bronze.py')
     if not landing.is_dir():raise FileNotFoundError(landing)
-    with tempfile.TemporaryDirectory(prefix='pset4-demo-plan-') as directory:
+    with tempfile.TemporaryDirectory(prefix='pset4-demo-plan-',dir=os.getenv('DEMO_PLAN_DIR')) as directory:
         for dataset in ('failure_labels','smart_2018','smart_2019'):
             year='2018' if dataset=='smart_2018' else '2019'
             env={**os.environ,'DATASET':dataset,'LANDING_DIR':str(landing),

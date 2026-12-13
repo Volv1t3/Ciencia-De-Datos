@@ -19,6 +19,7 @@ src/main/mlflow/*
 src/main/dbt/**/target/
 src/main/dbt/**/dbt_packages/
 src/main/dbt/**/logs/
+src/res/config/dbt/profiles/.user.yml
 
 # Runtime transaction journals: persisted on host, never versioned.
 src/res/operational/transactions/**

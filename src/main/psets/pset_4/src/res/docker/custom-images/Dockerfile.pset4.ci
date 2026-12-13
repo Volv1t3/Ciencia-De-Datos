@@ -12,10 +12,11 @@ COPY tests /app/tests
 COPY src/main/grafana/dashboards/batch-monitoring.json /app/dashboard.json
 COPY src/main/python/kestra_ingestion /app/kestra_ingestion
 COPY src/main/python/simulacion /app/simulacion
-COPY src/main/python/data_demo /app/data_demo
+# Only Python helpers for pytest. Kestra mounts these scripts at runtime.
+COPY src/main/python/data_demo/*.py /app/data_demo/
 COPY docker-compose.yml /app/docker-compose.yml
 COPY src/res/docker/custom-images/dbt-ui.nginx.conf /app/src/res/docker/custom-images/dbt-ui.nginx.conf
-COPY src/main/kestra/flows /app/src/main/kestra/flows
+COPY src/main/kestra/flows/*.yml /app/src/main/kestra/flows/
 COPY src/main/python/monitoreo /app/monitoreo
 COPY src/main/python/retraining /app/retraining
 COPY src/main/python/registry /app/registry

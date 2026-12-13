@@ -57,6 +57,7 @@ tasks:
       KESTRA_EXECUTION_ID: '{{ execution.id }}'
       KESTRA_FLOW_ID: '{{ flow.id }}'
       KESTRA_TASK_ID: verify_source_archives
+      DEMO_PLAN_DIR: /tmp/kestra-wd
     commands:
       - python3 /workspace/data_demo/run.py preflight
   - id: verify_dbt_and_spark_runtimes

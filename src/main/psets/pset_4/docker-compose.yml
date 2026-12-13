@@ -89,7 +89,7 @@ services:
       - ./src/res/logs/kestra:/var/log/pset4/kestra
       #? Carpeta de flows: de aqui el flow ejecuta prepare_bronze.py en cada corrida (por eso un
       #? cambio al .py no requiere reimportar el flow; un cambio al .yml si).
-      - ./src/main/kestra/flows:/workspace/kestra/flows
+      - ./src/main/kestra/flows:/workspace/kestra/flows:ro
       #? Reutilizar los ZIP originales de PSet 2 sin copiarlos a PSet 4.
       #? Ruta relativa al directorio de este Compose, no al working directory de la tarea.
       - type: bind
