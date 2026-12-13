@@ -1,0 +1,123 @@
+{
+ "simulation_id": "nov2019_2048ssd_20261202",
+ "k": 20,
+ "budget_per_1000": 3.4608330698690866,
+ "tau": Infinity,
+ "fit_rows": 18455547,
+ "validacion": [
+  {
+   "batch_id": 1,
+   "filas_etiquetadas_modelo": 7266,
+   "filas_etiquetadas_regla": 7266
+  },
+  {
+   "batch_id": 2,
+   "filas_etiquetadas_modelo": 7490,
+   "filas_etiquetadas_regla": 7490
+  },
+  {
+   "batch_id": 3,
+   "filas_etiquetadas_modelo": 5658,
+   "filas_etiquetadas_regla": 5658
+  },
+  {
+   "batch_id": 4,
+   "filas_etiquetadas_modelo": 5590,
+   "filas_etiquetadas_regla": 5590
+  },
+  {
+   "batch_id": 5,
+   "filas_etiquetadas_modelo": 5458,
+   "filas_etiquetadas_regla": 5458
+  },
+  {
+   "batch_id": 6,
+   "filas_etiquetadas_modelo": 5448,
+   "filas_etiquetadas_regla": 5448
+  },
+  {
+   "batch_id": 7,
+   "filas_etiquetadas_modelo": 5484,
+   "filas_etiquetadas_regla": 5484
+  },
+  {
+   "batch_id": 8,
+   "filas_etiquetadas_modelo": 5647,
+   "filas_etiquetadas_regla": 5647
+  }
+ ],
+ "regla_por_prefijo": {
+  "1": {
+   "precision_evento": 0.0,
+   "recall_evento": 0.0,
+   "f05_evento": 0.0,
+   "alertas": 0,
+   "aciertos": 0,
+   "eventos": 8,
+   "alertas_tardias": 0
+  },
+  "2": {
+   "precision_evento": 0.0,
+   "recall_evento": 0.0,
+   "f05_evento": 0.0,
+   "alertas": 0,
+   "aciertos": 0,
+   "eventos": 8,
+   "alertas_tardias": 0
+  },
+  "3": {
+   "precision_evento": 0.0,
+   "recall_evento": 0.0,
+   "f05_evento": 0.0,
+   "alertas": 0,
+   "aciertos": 0,
+   "eventos": 8,
+   "alertas_tardias": 0
+  },
+  "4": {
+   "precision_evento": 0.0,
+   "recall_evento": 0.0,
+   "f05_evento": 0.0,
+   "alertas": 0,
+   "aciertos": 0,
+   "eventos": 8,
+   "alertas_tardias": 0
+  },
+  "5": {
+   "precision_evento": 0.0,
+   "recall_evento": 0.0,
+   "f05_evento": 0.0,
+   "alertas": 0,
+   "aciertos": 0,
+   "eventos": 8,
+   "alertas_tardias": 0
+  },
+  "6": {
+   "precision_evento": 0.0,
+   "recall_evento": 0.0,
+   "f05_evento": 0.0,
+   "alertas": 0,
+   "aciertos": 0,
+   "eventos": 8,
+   "alertas_tardias": 0
+  },
+  "7": {
+   "precision_evento": 0.0,
+   "recall_evento": 0.0,
+   "f05_evento": 0.0,
+   "alertas": 0,
+   "aciertos": 0,
+   "eventos": 10,
+   "alertas_tardias": 0
+  },
+  "8": {
+   "precision_evento": 0.0,
+   "recall_evento": 0.0,
+   "f05_evento": 0.0,
+   "alertas": 0,
+   "aciertos": 0,
+   "eventos": 10,
+   "alertas_tardias": 0
+  }
+ }
+}
