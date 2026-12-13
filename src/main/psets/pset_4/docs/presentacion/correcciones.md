@@ -7,8 +7,8 @@ alinea con lo que muestra el video.
 
 Fuente: el artefacto de claude.ai "Antes de que falle – Presentación ejecutiva" (no hay fuente
 en el repositorio). Los cambios ya están aplicados en el artefacto (versión `1797201713-2d26`).
-**Pendiente:** volver a exportar el PDF desde el artefacto y reemplazar
-`docs/PSet4_presentacion_Arellano_Guaman_Perla_Teran.pdf`, con ese mismo nombre.
+El PDF se volvió a exportar desde el artefacto y reemplazó
+`docs/PSet4_presentacion_Arellano_Guaman_Perla_Teran.pdf` el 13-12-2026, con el mismo nombre.
 
 | Diapositiva | Antes | Después |
 |---|---|---|
