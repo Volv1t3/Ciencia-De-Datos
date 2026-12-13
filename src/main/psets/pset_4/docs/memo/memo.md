@@ -278,7 +278,8 @@ revisión en Kestra recalcula esta comparación y se detiene en la pausa. El dic
 sigue sirviendo v5. Dos límites:
 
 - El entrenamiento se lanzó a mano en el H200 y no desde Kestra con el ejecutor SSH. El flujo de revisión que usa el
-  video (`revision_reentrenamiento`) no está versionado en el repositorio.
+  video (`revision_reentrenamiento`) es un flujo de demo: recalcula la comparación archivada, sin reentrenar, y su
+  equivalente de producción es `reentrenamiento.yml`. Ambos están versionados en `src/main/kestra/flows/`.
 - Con un perfil de CV compartido, el margen es la desviación del costo del champion entre pliegues. Ni 41 aciertos en
   41 alertas habrían mejorado más de 53,32, así que ningún reentrenamiento de esta configuración podía ser elegible. La
   regla no se cambió después de ver el resultado; su revisión queda pendiente.
@@ -439,8 +440,8 @@ Xu et al., DSN 2021) se reemplazan por las propias, por evento: 11,9 % de precis
 2. **Selectividad del monitoreo.** Solo la edad tiene calibración validada. Las otras 418 features alertan en lotes
    limpios; la política por grupo está implementada, pero falta volver a correr los 16 informes con ella.
 3. **Ciclo de reentrenamiento incompleto en una sola ejecución.** El entrenamiento real se lanzó a mano. La regla de
-   promoción, con perfil de CV compartido, no podía aprobar ningún challenger. El flujo de revisión del video no está
-   versionado.
+   promoción, con perfil de CV compartido, no podía aprobar ningún challenger. El flujo de revisión del video es de demo
+   (recalcula la comparación archivada); el de producción, `reentrenamiento.yml`, no se ha corrido de punta a punta.
 4. **Protocolo.** Julio de 2019 entró al ajuste pese a ser embargo en el PSet #2. Ningún disco que falla en la prueba
    era nuevo, así que la generalización a discos no vistos no está evaluada.
 5. **Integración.** MLflow de producción vive en el H200 (el del Compose está detrás de un perfil). La imagen de Snowpark

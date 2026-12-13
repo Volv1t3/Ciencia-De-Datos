@@ -1,0 +1,60 @@
+# FLUJO DE DEMO (escena 5 del video). No es el monitoreo de producción.
+# Muestra el contraste de deriva de edad en el lote 5 (clean sin alerta, drift con alerta) a partir de la
+# evidencia archivada docs/evidencia/psi_live.json, montada como /psi.json en el worker de reentrenamiento.
+# No recalcula PSI, no escribe en Snowflake y no reserva ni envía notificaciones.
+# Equivalente de producción: monitoreo.yml (python -m monitoreo.cli batch), llamado por produccion_lotes.yml,
+# que calcula el informe, lo persiste en MONITOREO y alimenta el diario de alertas.
+# Reconstruido el 13-12-2026 desde demo.py (tareas evaluar_lote5 -> mostrar_contraste -> emitir_alerta) y
+# los montajes del worker del H200; el YAML importado en el Kestra del H200 no estaba versionado.
+id: alerta_deriva_lote5
+namespace: ssd_failure_prediction.pset4
+description: Demo. Contraste de la alerta de edad en el lote 5, clean frente a drift, desde la evidencia archivada.
+inputs:
+- id: runtime_container
+  type: STRING
+  defaults: pset4-retraining-worker
+- id: psi_evidence
+  type: STRING
+  defaults: /psi.json
+tasks:
+- id: evaluar_lote5
+  type: io.kestra.plugin.scripts.shell.Commands
+  taskRunner:
+    type: io.kestra.plugin.scripts.runner.docker.Docker
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+  containerImage: docker:27-cli
+  env:
+    RUNTIME_CONTAINER: '{{ inputs.runtime_container }}'
+    PSI_EVIDENCE: '{{ inputs.psi_evidence }}'
+  commands:
+  - |
+    docker exec -i -e PSI_EVIDENCE "$RUNTIME_CONTAINER" python - <<'EOF'
+    import json, os
+    proof = json.load(open(os.environ['PSI_EVIDENCE']))
+    rows = {r['scenario']: r for r in proof['summary'] if r['batch_id'] == 5}
+    out = {'simulation_id': proof['simulation_id'], 'feature': 'DAYS_SINCE_FIRST_SEEN', 'batch_id': 5,
+           'source_execution': proof.get('kestra_batch5_execution')}
+    for scenario in ('clean', 'drift'):
+        out[scenario] = {'decision_age_psi': rows[scenario]['decision_age_psi'],
+                         'age_alerts': rows[scenario]['age_alerts']}
+    out['contrast_ok'] = out['clean']['age_alerts'] == 0 and out['drift']['age_alerts'] > 0
+    print('::' + json.dumps({'outputs': out}) + '::')
+    EOF
+- id: mostrar_contraste
+  type: io.kestra.plugin.core.log.Log
+  message: >-
+    Lote 5, {{ outputs.evaluar_lote5.vars.feature }}.
+    clean: PSI ajustado {{ outputs.evaluar_lote5.vars.clean.decision_age_psi }}, alertas de edad {{ outputs.evaluar_lote5.vars.clean.age_alerts }}.
+    drift: PSI ajustado {{ outputs.evaluar_lote5.vars.drift.decision_age_psi }}, alertas de edad {{ outputs.evaluar_lote5.vars.drift.age_alerts }}.
+- id: si_hay_deriva
+  type: io.kestra.plugin.core.flow.If
+  condition: '{{ outputs.evaluar_lote5.vars.drift.age_alerts > 0 }}'
+  then:
+  - id: emitir_alerta
+    type: io.kestra.plugin.core.log.Log
+    level: WARN
+    message: >-
+      ALERTA de deriva en {{ outputs.evaluar_lote5.vars.feature }}, lote 5, escenario drift
+      (PSI ajustado {{ outputs.evaluar_lote5.vars.drift.decision_age_psi }}). Receptor: equipo_datos_modelo.
+      Acción: revisar el lote y evaluar reentrenamiento (revision_reentrenamiento / reentrenamiento).
