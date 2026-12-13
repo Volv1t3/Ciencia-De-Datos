@@ -1,7 +1,7 @@
 o `predicciones_replay.yml` | API publica JSONL durable; Kestra crea tablas, deduplica e ingiere; logs MDC persistidos por servicio |
 | §3, p2 | pytest contrato 200/422; métrica reproducida; >=2 pruebas negocio; fallback | `tests/` y `tests/fixtures/` | Contrato/negocio/fallback y auditoría probados; regresión real de probabilidades; PR-AUC del fixture etiquetado reproducida offline y registrada en experimento MLflow separado |
 | §3 | Fixture save_model para CI sin MLflow; muestra fija y tolerancia justificada | `tests/fixtures/champion`, `src/res/models/fallback` | save_model real exportado; inferencia offline probada; fixture etiquetado extraído |
-| §3 | pset4-ci.yml push/PR instala, construye y ejecuta pytest | raíz Git `.github/workflows/pset4-ci.yml` | Implementado: Python 3.12, builds limpios, pytest host y contenedor offline, JUnit |
+| §3 | ci.yml push/PR instala, construye y ejecuta pytest | raíz Git `.github/workflows/ci.yml` | Implementado: Python 3.12, builds limpios, pytest host y contenedor offline, JUnit |
 | §4, p3 | Regla de promoción usa negocio y variación CV, misma ventana | `retraining/promocion.py`, `03_operacion.md` | Implementado, std económica pareada desde CSV CV, misma ventana/política y k explícito |
 | §4 | Rollback alias, /modelo refleja cambio sin rebuild; linaje en cada fila | `registry/`, journal durable y evidencia live | Demostrado alias aislado 5→6→5 sin rebuild; linaje SQL verificado |
 | §5, p3 | >=8 lotes sucesivos de datos posteriores o test cronológico | `simulacion/batches.py`, notebook 06, `produccion_lotes.yml` | Implementado, ocho períodos no vacíos con huecos conservados |
@@ -50,6 +50,6 @@ o `predicciones_replay.yml` | API publica JSONL durable; Kestra crea tablas, ded
 | api/Dockerfile | src/res/docker/custom-images/Dockerfile.pset4.api |
 | monitoreo/ | src/main/python/monitoreo/ |
 | tests/, docs/ | tests/, docs/ |
-| .github/workflows/ | raíz Git real con pset4-ci.yml y cd.yml, guía en src/main/github/workflows/ |
+| .github/workflows/ | raíz Git real con ci.yml y cd.yml, guía en src/main/github/workflows/ |
 
 Las diferencias de ubicación son deliberadas por la solicitud del equipo. No confundir cumplimiento funcional con nombre de carpeta.

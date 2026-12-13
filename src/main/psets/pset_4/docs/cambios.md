@@ -7,7 +7,7 @@ y en qué archivo, y cada decisión de un PSet anterior que cambió. Las rutas s
 
 - **PSet #1:** el equipo no recibió observaciones escritas. No hay correcciones que registrar; los cambios de
   decisión respecto al pitch y al memo del PSet #1 están en la §2.
-- **PSet #3:** todavía no está calificado. Esta sección se completa cuando llegue la calificación.
+- **PSet #3:** todavía no está calificado (al 13-12-2026). Esta sección se completa cuando llegue la calificación.
 - **PSet #2:** se recibieron observaciones por rúbrica. La tabla registra cada una en su estado actual. **Abierta**
   significa que el PSet #4 todavía no la corrige; no se registra un cambio que no se hizo.
 
@@ -18,7 +18,7 @@ y en qué archivo, y cada decisión de un PSet anterior que cambió. Las rutas s
 | dbt (15/15) | "Silver es incremental con MERGE y tiene tests de partición sin pérdida." | Sin cambios | — | `src/main/dbt/ssd_failure_prediction/` |
 | Star schema (14/15) | "Duplicar cada hecho en las versiones ALL y MC1 introduce redundancia que un filtro sobre la dimensión resolvería." | **Abierta** | Siguen los cuatro hechos `fct_smart_daily_{all,mc1}` y `fct_failure_event_{all,mc1}`. Las tablas MC1 alimentan la OBT del champion, así que cambiarlas a una vista filtrada por `DIM_SSD` obliga a reconstruir la OBT y a revisar su auditoría; se deja documentado como deuda en lugar de tocar el linaje del modelo en producción | `src/main/dbt/ssd_failure_prediction/models/gold/facts/` |
 | Spark y OBT (13/15) | "La OBT se calcula con Snowpark Connect, por lo que el plan se ejecuta en Snowflake y no en el clúster de Spark de Compose." | **Abierta** | La OBT del champion (`OBT_MC1_RN`, 110.091.780 filas) es la construida en el PSet #2 con Snowpark Connect. Rehacerla en el clúster local cambiaría el snapshot con el que se entrenó y registró el modelo. Se declara como limitación en el memo final | `src/main/python/spark/jobs/build_mc1_obt.py`; servicio `snowpark-connect` de `docker-compose.yml` |
-| Infraestructura (8/10) | "Hay que importar los flows manualmente y ejecutar las etapas por separado. Además, subieron la carpeta .idea al repo." | **Parcial** | `src/main/python/data_demo/manage.py run` valida e importa los flows por la API de Kestra y lanza la cadena completa con un solo comando; las etapas ya no se ejecutan por separado. Kestra no carga los flows solo al arrancar. `.idea/` sigue versionada en la raíz Git (8 archivos) | `src/main/python/data_demo/manage.py`, `docker-compose.yml`; pendiente: `.idea/` y `.gitignore` en la raíz Git |
+| Infraestructura (8/10) | "Hay que importar los flows manualmente y ejecutar las etapas por separado. Además, subieron la carpeta .idea al repo." | **Hecho** | `src/main/python/data_demo/manage.py run` valida e importa los flows por la API de Kestra y lanza la cadena completa con un solo comando; las etapas ya no se ejecutan por separado. Kestra no carga los flows solo al arrancar. `.idea/` se quitó del índice (8 archivos) y quedó en el `.gitignore` de la raíz Git | `src/main/python/data_demo/manage.py`, `docker-compose.yml`, `.gitignore` (raíz Git) |
 | Documento (9/10) | "Varias figuras quedaron en el anexo, por lo que el cuerpo del doc depende de ellas." | Corregida en el memo del PSet #4 | Las figuras que sostienen el argumento (arquitectura, monitoreo lote por lote, negocio lote por lote, costo por k) van en el cuerpo; los anexos solo traen los memos anteriores y este registro | `docs/memo/memo.md`, `docs/PSet4_memo_Arellano_Guaman_Perla_Teran.pdf` |
 
 ## 2. Decisiones que cambiaron desde un PSet anterior

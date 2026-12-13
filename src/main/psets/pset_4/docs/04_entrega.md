@@ -22,7 +22,7 @@ python scripts/exportar_evidencia.py alertas-store --store src/res/operational/s
 ```
 
 `alertas.csv` tiene una fila por alerta activa: lote, escenario, métrica, feature, valor, umbral, severidad, receptor y acción. `docs/evidencia/alert_lifecycle_live.json` no basta para derivarlo: solo guarda conteos (32 alertas activas por escenario en el lote 1, 1114 identidades en el ledger), no el detalle de cada alerta. Sirve como control: el CSV debe dar 32 filas para cada escenario del lote 1.
-- `docs/arquitectura.png`, `modelo_dimensional.png`: diagramas finales verificados.
+- `docs/arquitectura.png`, `modelo_dimensional.png`: diagramas finales. **Hechos** el 13-12-2026 con `python docs/memo/figuras.py` (la arquitectura es la misma figura del memo; el modelo dimensional sale de los modelos Gold de dbt).
 - `docs/evidencia/`: CI verde/publicación, rollback, aprobación/rechazo, fallback, deriva y efectos de retrain.
 - `docs/historial/`: memos PSet 1–3 presentes; pitch PSet 1 pendiente de localizar.
 - `docs/cambios.md`: observaciones docentes, corrección, archivo y validación; faltan comentarios docentes originales.

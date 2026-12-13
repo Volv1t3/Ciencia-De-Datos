@@ -160,7 +160,7 @@ Kestra ejecuta `predicciones_replay.yml` cada 5 minutos: primero provisiona el e
 
 ## Integración continua PSet 4
 
-El workflow de la raíz Git `.github/workflows/pset4-ci.yml` se llama **PSET 4 CI** y corre en cada push/PR. Instala dependencias, ejecuta `pytest tests/`, construye API e ingesta desde cero, y vuelve a ejecutar todos los tests en el contenedor derivado del API sin networking. Usa fixtures locales: no necesita VPN, servidores MLflow/Snowflake, `.env` ni secrets. Publica reportes JUnit. Ver [validación del CI](docs/evidencia/pset4_ci.md).
+El workflow de la raíz Git `.github/workflows/ci.yml` se llama **PSET 4 CI** y corre en cada push/PR. Instala dependencias, ejecuta `pytest tests/`, construye API e ingesta desde cero, y vuelve a ejecutar todos los tests en el contenedor derivado del API sin networking. Usa fixtures locales: no necesita VPN, servidores MLflow/Snowflake, `.env` ni secrets. Publica reportes JUnit. Ver [validación del CI](docs/evidencia/pset4_ci.md).
 
 ## Demo de ingesta → dbt → Spark
 
