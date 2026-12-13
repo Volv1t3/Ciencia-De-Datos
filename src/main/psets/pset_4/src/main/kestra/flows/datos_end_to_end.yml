@@ -1,0 +1,138 @@
+id: datos_end_to_end
+namespace: ssd_failure_prediction.pset4
+description: Replay PSet2 source archives, build the complete dbt DAG, then validate/build MC1 OBT with Spark.
+concurrency:
+  limit: 1
+inputs:
+  - id: replay_all_archives
+    type: BOOLEAN
+    defaults: true
+    description: Replay every dated CSV in both SMART ZIPs. Disable for a short replay over existing Bronze.
+  - id: smart_2018_start
+    type: STRING
+    defaults: '2018-01-03'
+  - id: smart_2018_end
+    type: STRING
+    defaults: '2018-01-03'
+  - id: smart_2019_start
+    type: STRING
+    defaults: '2019-11-01'
+  - id: smart_2019_end
+    type: STRING
+    defaults: '2019-11-01'
+  - id: obt_start
+    type: STRING
+    defaults: '2019-11-01'
+  - id: obt_end
+    type: STRING
+    defaults: '2019-11-04'
+  - id: ssd_limit
+    type: INT
+    defaults: 100
+  - id: publish_obt
+    type: BOOLEAN
+    defaults: true
+    description: Full OBT publication by default. Ignores OBT scope inputs and replaces canonical RN/R/N tables after validation.
+  - id: dbt_container
+    type: STRING
+    defaults: pset_4-dbt-ui-backend-1
+  - id: snowpark_container
+    type: STRING
+    defaults: pset_4-snowpark-connect-1
+tasks:
+  - id: verify_source_archives
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    env:
+      LANDING_DIR: /usr/data/landing
+      DEMO_2018_START: "{% if not inputs.replay_all_archives %}{{ inputs.smart_2018_start }}{% endif %}"
+      DEMO_2018_END: "{% if not inputs.replay_all_archives %}{{ inputs.smart_2018_end }}{% endif %}"
+      DEMO_2019_START: "{% if not inputs.replay_all_archives %}{{ inputs.smart_2019_start }}{% endif %}"
+      DEMO_2019_END: "{% if not inputs.replay_all_archives %}{{ inputs.smart_2019_end }}{% endif %}"
+      DEMO_OBT_START: '{{ inputs.obt_start }}'
+      DEMO_OBT_END: '{{ inputs.obt_end }}'
+      DEMO_SSD_LIMIT: '{{ inputs.ssd_limit }}'
+      DEMO_PUBLISH_OBT: '{{ inputs.publish_obt }}'
+      KESTRA_EXECUTION_ID: '{{ execution.id }}'
+      KESTRA_FLOW_ID: '{{ flow.id }}'
+      KESTRA_TASK_ID: verify_source_archives
+      DEMO_PLAN_DIR: /tmp/kestra-wd
+    commands:
+      - python3 /workspace/data_demo/run.py preflight
+  - id: verify_dbt_and_spark_runtimes
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+    containerImage: docker:27-cli
+    env:
+      DBT_CONTAINER: '{{ inputs.dbt_container }}'
+      SNOWPARK_CONTAINER: '{{ inputs.snowpark_container }}'
+      KESTRA_EXECUTION_ID: '{{ execution.id }}'
+      KESTRA_FLOW_ID: '{{ flow.id }}'
+      KESTRA_TASK_ID: verify_dbt_and_spark_runtimes
+    commands:
+      - docker exec -e KESTRA_EXECUTION_ID -e KESTRA_FLOW_ID -e KESTRA_TASK_ID "$DBT_CONTAINER" python /workspace/data_demo/run.py check-dbt
+      - docker exec -e KESTRA_EXECUTION_ID -e KESTRA_FLOW_ID -e KESTRA_TASK_ID "$SNOWPARK_CONTAINER" python /workspace/data_demo/run.py check-obt
+  - id: ingest_failure_labels
+    type: io.kestra.plugin.core.flow.Subflow
+    namespace: ssd_failure_prediction.pset4
+    flowId: bronze_ingestion
+    wait: true
+    transmitFailed: true
+    inputs:
+      dataset: failure_labels
+  - id: replay_smart_2018
+    type: io.kestra.plugin.core.flow.Subflow
+    namespace: ssd_failure_prediction.pset4
+    flowId: bronze_ingestion
+    wait: true
+    transmitFailed: true
+    inputs:
+      dataset: smart_2018
+      requested_start_date: "{% if not inputs.replay_all_archives %}{{ inputs.smart_2018_start }}{% endif %}"
+      requested_end_date: "{% if not inputs.replay_all_archives %}{{ inputs.smart_2018_end }}{% endif %}"
+  - id: replay_smart_2019
+    type: io.kestra.plugin.core.flow.Subflow
+    namespace: ssd_failure_prediction.pset4
+    flowId: bronze_ingestion
+    wait: true
+    transmitFailed: true
+    inputs:
+      dataset: smart_2019
+      requested_start_date: "{% if not inputs.replay_all_archives %}{{ inputs.smart_2019_start }}{% endif %}"
+      requested_end_date: "{% if not inputs.replay_all_archives %}{{ inputs.smart_2019_end }}{% endif %}"
+  - id: build_and_test_complete_dbt_project
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+    containerImage: docker:27-cli
+    env:
+      DBT_CONTAINER: '{{ inputs.dbt_container }}'
+      KESTRA_EXECUTION_ID: '{{ execution.id }}'
+      KESTRA_FLOW_ID: '{{ flow.id }}'
+      KESTRA_TASK_ID: build_and_test_complete_dbt_project
+    commands:
+      - docker exec -e KESTRA_EXECUTION_ID -e KESTRA_FLOW_ID -e KESTRA_TASK_ID "$DBT_CONTAINER" python /workspace/data_demo/run.py dbt
+  - id: build_and_validate_spark_obt
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+    containerImage: docker:27-cli
+    env:
+      SNOWPARK_CONTAINER: '{{ inputs.snowpark_container }}'
+      DEMO_OBT_START: '{{ inputs.obt_start }}'
+      DEMO_OBT_END: '{{ inputs.obt_end }}'
+      DEMO_SSD_LIMIT: '{{ inputs.ssd_limit }}'
+      DEMO_PUBLISH_OBT: '{{ inputs.publish_obt }}'
+      KESTRA_EXECUTION_ID: '{{ execution.id }}'
+      KESTRA_FLOW_ID: '{{ flow.id }}'
+      KESTRA_TASK_ID: build_and_validate_spark_obt
+    commands:
+      - docker exec -e DEMO_OBT_START -e DEMO_OBT_END -e DEMO_SSD_LIMIT -e DEMO_PUBLISH_OBT -e KESTRA_EXECUTION_ID -e KESTRA_FLOW_ID -e KESTRA_TASK_ID "$SNOWPARK_CONTAINER" python /workspace/data_demo/run.py obt

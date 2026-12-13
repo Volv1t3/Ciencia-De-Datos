@@ -75,6 +75,7 @@ services:
       SECRET_SNOWFLAKE_ACCOUNT: ${SECRET_SNOWFLAKE_ACCOUNT:?set base64-encoded SECRET_SNOWFLAKE_ACCOUNT in .env}
       SECRET_SNOWFLAKE_USER: ${SECRET_SNOWFLAKE_USER:?set base64-encoded SECRET_SNOWFLAKE_USER in .env}
       SECRET_SNOWFLAKE_PASSWORD: ${SECRET_SNOWFLAKE_PASSWORD:?set base64-encoded SECRET_SNOWFLAKE_PASSWORD in .env}
+      SECRET_SNOWFLAKE_PAT: ${SECRET_SNOWFLAKE_PAT:?set base64-encoded SECRET_SNOWFLAKE_PAT in .env}
       SECRET_SNOWFLAKE_ROLE: ${SECRET_SNOWFLAKE_ROLE:?set base64-encoded SECRET_SNOWFLAKE_ROLE in .env}
       SECRET_SNOWFLAKE_WAREHOUSE: ${SECRET_SNOWFLAKE_WAREHOUSE:?set base64-encoded SECRET_SNOWFLAKE_WAREHOUSE in .env}
     #? 8080 = UI/API de Kestra; 8081 = endpoint de management (/health para el healthcheck).
@@ -88,10 +89,16 @@ services:
       - ./src/res/logs/kestra:/var/log/pset4/kestra
       #? Carpeta de flows: de aqui el flow ejecuta prepare_bronze.py en cada corrida (por eso un
       #? cambio al .py no requiere reimportar el flow; un cambio al .yml si).
-      - ./src/main/kestra/flows:/workspace/kestra/flows
-      #? LANDING ZONE: aqui se copian los 3 ZIP de Tianchi. :ro = solo lectura -> la fuente
-      #? original no puede ser modificada por el pipeline.
-      - ./src/res/data/raw:/usr/data/landing:ro
+      - ./src/main/kestra/flows:/workspace/kestra/flows:ro
+      #? Reutilizar los ZIP originales de PSet 2 sin copiarlos a PSet 4.
+      #? Ruta relativa al directorio de este Compose, no al working directory de la tarea.
+      - type: bind
+        source: ${PSET2_RAW_DIR:-../pset_2/src/res/data/raw}
+        target: /usr/data/landing
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./src/main/python/data_demo:/workspace/data_demo:ro
       #? Storage interno de Kestra (outputs de tareas como partitions.json).
       - kestra_internal_storage:/app/storage
       #? Directorio de trabajo temporal: aqui se escriben los CSV diarios antes del PUT.
@@ -127,10 +134,11 @@ services:
         DBT_DUCKDB_VERSION: "1.11.0"
         DBT_SNOWFLAKE_VERSION: "1.12.1"
     environment:
-      DBT_UI_HOST: 0.0.0.0
-      DBT_UI_PORT: "8001"
-      DBT_UI_PROJECTS_PATH: /workspace/dbt-projects
-      DBT_UI_DATA_DIR: /var/lib/dbt-ui
+      WICKD_HOST: 0.0.0.0
+      WICKD_PORT: "8001"
+      WICKD_DBT_PROJECTS_PATH: /workspace/dbt-projects
+      WICKD_DATA_DIR: /var/lib/dbt-ui
+      WICKD_DBT_VENV_DIR: /opt/dbt-ui/backend/.venv
       #? dbt busca profiles.yml en esta carpeta (montada desde src/res/config/dbt/profiles).
       DBT_PROFILES_DIR: /home/dbtui/.dbt
       DBT_LOG_PATH: /var/log/dbt
@@ -138,7 +146,7 @@ services:
       #? Nota: a diferencia de Kestra, aqui van en texto plano (no base64).
       DBT_SNOWFLAKE_ACCOUNT: ${SNOWFLAKE_ACCOUNT:? set SNOWFLAKE_ACCOUNT in .env}
       DBT_SNOWFLAKE_USER: ${SNOWFLAKE_USER:? set SNOWFLAKE_USER in .env}
-      DBT_SNOWFLAKE_PASSWORD: ${SNOWFLAKE_PASSWORD:? set SNOWFLAKE_PASSWORD in .env}
+      DBT_SNOWFLAKE_PASSWORD: ${SNOWFLAKE_EDA_PAT:-${SNOWFLAKE_PASSWORD:? set SNOWFLAKE_EDA_PAT or SNOWFLAKE_PASSWORD in .env}}
       DBT_SNOWFLAKE_ROLE: ${SNOWFLAKE_ROLE:-}
       DBT_SNOWFLAKE_WAREHOUSE: ${SNOWFLAKE_WAREHOUSE:? set SNOWFLAKE_WAREHOUSE in .env}
       DBT_SNOWFLAKE_DATABASE: ${SNOWFLAKE_DATABASE:? set SNOWFLAKE_DATABASE in .env}
@@ -147,6 +155,7 @@ services:
       DBT_SNOWFLAKE_THREADS: ${DBT_SNOWFLAKE_THREADS:-4}
     volumes:
       #? El proyecto dbt del repo se monta en vivo: editar un .sql y volver a correr dbt basta.
+      - ./src/main/python/data_demo:/workspace/data_demo:ro
       - ./src/main/dbt:/workspace/dbt-projects
       - ./src/res/config/dbt/profiles:/home/dbtui/.dbt
       - dbt_ui_data:/var/lib/dbt-ui
@@ -170,11 +179,13 @@ services:
         DBT_UI_COMMIT: ${DBT_UI_COMMIT:-8697ee3f287a40605accb7e57ca6a1d2e4a9f976}
     ports:
       - "127.0.0.1:${DBT_UI_PORT}:8080"
+    volumes:
+      - ./src/res/docker/custom-images/dbt-ui.nginx.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       dbt-ui-backend:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:8080/"]
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:8080/api/health"]
       interval: 10s
       timeout: 5s
       retries: 12
@@ -224,6 +235,9 @@ services:
       #? Codigo versionado en solo lectura; notebooks en lectura/escritura.
       - ./src/main/python/spark/jobs:/opt/spark/jobs:ro
       - ./src/main/python/spark/lib:/opt/spark/lib:ro
+      - ./src/main/python/data_demo:/workspace/data_demo:ro
+      - ./src/test/python/spark:/workspace/src/test/python/spark:ro
+      - ./src/main/python/spark/jobs:/workspace/src/main/python/spark/jobs:ro
       - ./src/main/python/spark/notebooks:/opt/spark/notebooks
       - ./src/main/notebooks:/opt/spark/notebooks/production
       - ./src/main/python/simulacion:/opt/spark/simulacion:ro
@@ -309,7 +323,7 @@ services:
       SF_TEMPORARY_CREDENTIAL_CACHE_DIR: /tmp/snowflake-credential-cache
       SNOWFLAKE_ACCOUNT: ${SNOWFLAKE_ACCOUNT:? set SNOWFLAKE_ACCOUNT in .env}
       SNOWFLAKE_USER: ${SNOWFLAKE_USER:? set SNOWFLAKE_USER in .env}
-      SNOWFLAKE_PASSWORD: ${SNOWFLAKE_PASSWORD:? set SNOWFLAKE_PASSWORD in .env}
+      SNOWFLAKE_PASSWORD: ${SNOWFLAKE_EDA_PAT:-${SNOWFLAKE_PASSWORD:? set SNOWFLAKE_EDA_PAT or SNOWFLAKE_PASSWORD in .env}}
       SNOWFLAKE_ROLE: ${SNOWFLAKE_ROLE:-}
       SNOWFLAKE_WAREHOUSE: ${SNOWFLAKE_WAREHOUSE_HIGH_COMPUTE:? set SNOWFLAKE_WAREHOUSE_HIGH_COMPUTE in .env}
       SNOWFLAKE_DATABASE: ${SNOWFLAKE_DATABASE:? set SNOWFLAKE_DATABASE in .env}
@@ -322,6 +336,9 @@ services:
     volumes:
       - ./src/main/python/spark/jobs:/opt/spark/jobs:ro
       - ./src/main/python/spark/lib:/opt/spark/lib:ro
+      - ./src/main/python/data_demo:/workspace/data_demo:ro
+      - ./src/test/python/spark:/workspace/src/test/python/spark:ro
+      - ./src/main/python/spark/jobs:/workspace/src/main/python/spark/jobs:ro
       - ./src/res/logs/spark:/opt/spark/logs
     working_dir: /opt/spark/work
     #? Solo verifica que las librerias importen; NO prueba la conexion a Snowflake.

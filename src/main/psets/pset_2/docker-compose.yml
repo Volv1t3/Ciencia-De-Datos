@@ -74,6 +74,7 @@ services:
       SECRET_SNOWFLAKE_ACCOUNT: ${SECRET_SNOWFLAKE_ACCOUNT:?set base64-encoded SECRET_SNOWFLAKE_ACCOUNT in .env}
       SECRET_SNOWFLAKE_USER: ${SECRET_SNOWFLAKE_USER:?set base64-encoded SECRET_SNOWFLAKE_USER in .env}
       SECRET_SNOWFLAKE_PASSWORD: ${SECRET_SNOWFLAKE_PASSWORD:?set base64-encoded SECRET_SNOWFLAKE_PASSWORD in .env}
+      SECRET_SNOWFLAKE_PAT: ${SECRET_SNOWFLAKE_PAT:?set base64-encoded SECRET_SNOWFLAKE_PAT in .env}
       SECRET_SNOWFLAKE_ROLE: ${SECRET_SNOWFLAKE_ROLE:?set base64-encoded SECRET_SNOWFLAKE_ROLE in .env}
       SECRET_SNOWFLAKE_WAREHOUSE: ${SECRET_SNOWFLAKE_WAREHOUSE:?set base64-encoded SECRET_SNOWFLAKE_WAREHOUSE in .env}
     #? 8080 = UI/API de Kestra; 8081 = endpoint de management (/health para el healthcheck).
@@ -135,7 +136,7 @@ services:
       #? Nota: a diferencia de Kestra, aqui van en texto plano (no base64).
       DBT_SNOWFLAKE_ACCOUNT: ${SNOWFLAKE_ACCOUNT:? set SNOWFLAKE_ACCOUNT in .env}
       DBT_SNOWFLAKE_USER: ${SNOWFLAKE_USER:? set SNOWFLAKE_USER in .env}
-      DBT_SNOWFLAKE_PASSWORD: ${SNOWFLAKE_PASSWORD:? set SNOWFLAKE_PASSWORD in .env}
+      DBT_SNOWFLAKE_PASSWORD: ${SNOWFLAKE_EDA_PAT:-${SNOWFLAKE_PASSWORD:? set SNOWFLAKE_EDA_PAT or SNOWFLAKE_PASSWORD in .env}}
       DBT_SNOWFLAKE_ROLE: ${SNOWFLAKE_ROLE:-}
       DBT_SNOWFLAKE_WAREHOUSE: ${SNOWFLAKE_WAREHOUSE:? set SNOWFLAKE_WAREHOUSE in .env}
       DBT_SNOWFLAKE_DATABASE: ${SNOWFLAKE_DATABASE:? set SNOWFLAKE_DATABASE in .env}
@@ -257,7 +258,7 @@ services:
   #? HTTP para que los notebooks no necesiten acceso directo al directorio del servidor.
   #? ----------------------------------------------------------------------------------------
   mlflow:
-    image: ghcr.io/mlflow/mlflow:v2.17.2
+    image: ghcr.io/mlflow/mlflow:v3.18.0-full
     command:
       - mlflow
       - server
@@ -305,7 +306,7 @@ services:
       SF_TEMPORARY_CREDENTIAL_CACHE_DIR: /tmp/snowflake-credential-cache
       SNOWFLAKE_ACCOUNT: ${SNOWFLAKE_ACCOUNT:? set SNOWFLAKE_ACCOUNT in .env}
       SNOWFLAKE_USER: ${SNOWFLAKE_USER:? set SNOWFLAKE_USER in .env}
-      SNOWFLAKE_PASSWORD: ${SNOWFLAKE_PASSWORD:? set SNOWFLAKE_PASSWORD in .env}
+      SNOWFLAKE_PASSWORD: ${SNOWFLAKE_EDA_PAT:-${SNOWFLAKE_PASSWORD:? set SNOWFLAKE_EDA_PAT or SNOWFLAKE_PASSWORD in .env}}
       SNOWFLAKE_ROLE: ${SNOWFLAKE_ROLE:-}
       SNOWFLAKE_WAREHOUSE: ${SNOWFLAKE_WAREHOUSE_HIGH_COMPUTE:? set SNOWFLAKE_WAREHOUSE_HIGH_COMPUTE in .env}
       SNOWFLAKE_DATABASE: ${SNOWFLAKE_DATABASE:? set SNOWFLAKE_DATABASE in .env}
