@@ -8,6 +8,9 @@ lang: es
 
 **Video de la demostración:** <https://www.youtube.com/watch?v=TDwT9RTv42I>
 
+Las escenas 3 a 7 (predicción y error 422, rollback del champion, alerta de deriva, revisión del reentrenamiento y
+`FORCE_FALLBACK`) se reproducen con `python3 demo.py <escena>`; la cadena de datos, con `src/main/python/data_demo/manage.py run`.
+
 **Repositorio:** `src/main/psets/pset_4/` (equivale a `proyecto_final/`; tabla de equivalencias en `docs/01_requisitos.md`).
 Las cifras salen de los archivos de `docs/evidencia/`, de los notebooks `06`–`08` y de las salidas guardadas del PSet #3.
 Cuando un resultado no se pudo producir, el texto lo dice.
@@ -57,6 +60,12 @@ MLflow de producción vive en el H200 (Postgres y artefactos del PSet #3), porqu
 El Compose incluye un MLflow local vacío detrás del perfil `local-mlflow`. Para la demostración, la API también corre en el
 H200 junto al registro (`docker-compose.api.yml`), con acceso por túnel SSH.
 
+**Credenciales.** Ninguna credencial vive en el repositorio: el `.env` es privado y la plantilla solo tiene marcadores.
+Kestra, dbt y Snowpark Connect se autentican con el mismo *programmatic access token* (PAT) de Snowflake, que también se
+usa como password JDBC. El flujo `verificar_snowflake` (`SELECT 1 AS AUTH_OK`, ejecución `3moOtWkTTlZ3MjLvTQoUyT`) comprueba
+la conexión sin escribir. Se cambió porque Bronze todavía usaba el password humano y fallaba con MFA
+(`docs/evidencia/pat_ingestion.md`).
+
 # 3. Datos
 
 **Ingesta, retries y backfill.** La fuente son tres ZIP de Tianchi (135,8 M filas SMART en 2018, 137,3 M en 2019 y
@@ -65,10 +74,26 @@ de dos meses (6 en paralelo, días en secuencia, un CSV en disco por *worker*) y
 `(SOURCE_ARCHIVE, SOURCE_FILE, SOURCE_ROW)` con `SOURCE_SHA256`. Al final reconcilia stage contra Bronze y falla si falta una
 fila. Los errores transitorios de Snowflake tienen *retry* exponencial (3–4 intentos, hasta 5 min de espera) y
 `warningOnRetry`; los deterministas de la fuente no se reintentan. El *backfill* usa `requested_start_date/end_date` y es
-idempotente. **Corrección del PSet #2:** la observación fue que Kestra no encadenaba dbt ni Spark. Ahora
-`datos_end_to_end` encadena Bronze → dbt → OBT y el runner `data_demo/manage.py` importa los flows por la API de Kestra.
-El trigger de Bronze sigue manual: la fuente es un histórico cerrado sin endpoint de descarga. La frecuencia propuesta,
-si la fuente fuera viva, es un `Schedule` diario que cargue el día anterior.
+idempotente.
+
+**Corrección del PSet #2 (orquestación e infraestructura).** Las observaciones fueron que los ZIP se dejaban a mano, que
+Kestra no encadenaba dbt ni Spark y que los flows se importaban a mano. Ahora:
+
+- `datos_end_to_end` ejecuta, en una sola ejecución padre, las tres ingestas Bronze como subflows, después `dbt deps` y
+  `dbt build` del proyecto completo con sus tests, y por último `build_mc1_obt.py` en `snowpark-connect`. Cada subflow
+  espera a que termine el anterior y propaga sus fallos: si falla dbt, Spark no arranca. No hay *retries* alrededor de los
+  *rebuilds* completos; Bronze conserva los suyos.
+- Los ZIP ya no se copian: Kestra lee los del PSet #2 por un *bind mount* de solo lectura (`PSET2_RAW_DIR`), y si la ruta
+  no existe el arranque falla en vez de crear una carpeta vacía.
+- `python3 src/main/python/data_demo/manage.py run` valida los YAML contra el servidor de Kestra, los importa y lanza la
+  cadena; devuelve el `EXECUTION_ID`. Con `--sample-ingestion` repite un día de cada año en Bronze y sigue reconstruyendo
+  el dbt completo y la OBT; es el modo del video, porque la carga completa no cabe en 7 minutos.
+
+Comprobado sin escribir en Snowflake: el planificador encontró 361 + 355 CSV SMART y uno de etiquetas, Kestra validó e
+importó los flows, y `dbt parse` pasó (17 modelos, 139 tests, 3 *sources*). La reingesta completa, `dbt build` y la
+publicación de la OBT no se ejecutaron en esas comprobaciones (`docs/06_demo_datos.md`). El trigger de Bronze sigue
+manual porque la fuente es un histórico cerrado sin endpoint de descarga. Si la fuente fuera viva, la frecuencia sería un
+`Schedule` diario que cargue el día anterior.
 
 **Calidad.** Las decisiones salen de métricas medidas sobre Silver base:
 
@@ -96,7 +121,9 @@ sin duplicados ni huérfanos (`left_anti`) y **conteo antes del join = conteo de
 registra cada intento en `OBT_MC1_RUN_AUDIT`. El job es PySpark sobre **Snowpark Connect**: el plan se ejecuta en
 Snowflake y no en el clúster de Compose (observación del PSet #2). Se mantiene así porque la OBT del champion
 (`OBT_MC1_RN`, 110.091.780 filas) es la del snapshot con el que se entrenó; rehacerla en el clúster local rompería esa
-trazabilidad.
+trazabilidad. La lógica sí se prueba sin Snowflake: `test_build_mc1_obt_contract.py` corre el job en PySpark `local[1]`
+sobre un *fixture* sintético. Comprueba 847 columnas en RN y 429 en R y N, ventanas por días de calendario, contadores de
+inconsistencia en cero y paridad R/N.
 
 **Batch frente a streaming.** La fuente llega como un archivo diario, las features son ventanas de días y la acción se
 planifica con semanas de margen. Streaming añadiría broker, estado por disco y datos tardíos sin cambiar ninguna decisión.
@@ -178,7 +205,7 @@ por UUID con probabilidad, umbral, decisión, versión, `run_id`, `DATASET_SHA25
 `AUDITORIA_CLASIFICACIONES` une ambas. La latencia de inferencia registrada fue de 9,4 ms; por el túnel al H200, de
 46–109 ms ida y vuelta.
 
-**Pruebas.** `tests/` tiene 102 pruebas.
+**Pruebas.** `tests/` tiene 105 pruebas, todas en verde en la imagen de CI (Python 3.12, sin red).
 
 - Contrato: 200, y 422 por campo faltante, tipo incorrecto, columna extra o *flag* fuera de vocabulario.
 - Modelo: el modelo exportado con `save_model` reproduce la PR-AUC por evento de una muestra fija etiquetada de 32 SSD
@@ -190,6 +217,8 @@ por UUID con probabilidad, umbral, decisión, versión, `run_id`, `DATASET_SHA25
   restricción.
 - Respaldo: si falla la carga, o con `FORCE_FALLBACK=true`, responde la línea base con `fallback: true`.
 - Auditoría, idempotencia del consumidor y rollback.
+- Orquestación de datos: el runner respeta el orden Bronze → dbt → OBT, propaga fallos, distingue los modos completo y
+  acotado, monta la *landing* de solo lectura y elige el PAT como credencial.
 
 **Fuera de CI:** el servidor MLflow, Snowflake, Kestra, el H200 y Grafana. CI usa fixtures versionados y dirige MLflow a
 un puerto cerrado.
@@ -378,6 +407,7 @@ En la operación simulada el champion emitió 3 alertas y ninguna acertó. Al lo
 para esta cohorte, así que su columna queda sin datos en lugar de estimarse. El reentrenamiento no cambió la serie, porque
 se rechazó.
 
+\needspace{10\baselineskip}
 **Mes completo de prueba (noviembre de 2019, ≈142.000 SSD, 990 fallas, presupuestos de la CV):**
 
 | k = 20 | Champion | Regla R_198 | No actuar |
@@ -407,7 +437,8 @@ pitch (49 % de precisión y 18 % de recall del estado del arte) se reemplazan po
 4. **Protocolo.** Julio de 2019 entró al ajuste pese a ser embargo en el PSet #2. Ningún disco que falla en la prueba
    era nuevo, así que la generalización a discos no vistos no está evaluada.
 5. **Integración.** MLflow de producción vive en el H200 (el del Compose está detrás de un perfil). La imagen de Snowpark
-   Connect debe existir antes del `up`. La ingesta Bronze tiene trigger manual. La trazabilidad predicción → Gold se
+   Connect debe existir antes del `up` (se construye una vez con `Dockerfile.pset2.snowpark`). La cadena
+   `datos_end_to_end` se validó sin escribir en Snowflake; falta una corrida completa registrada. La ingesta Bronze tiene trigger manual. La trazabilidad predicción → Gold se
    cierra por fecha entre el manifiesto y `OBT_MC1_RUN_AUDIT` (`docs/evidencia/trazabilidad.md`). La regla R_198 no tiene
    costos en el replay.
 
