@@ -57,7 +57,7 @@ challenger y se detiene en una pausa de 24 h hasta el dictamen humano.
 
 **Dónde corre cada parte.** Kestra, dbt, Spark, la API, Prometheus y Grafana están en `docker-compose.yml`. El registro
 MLflow de producción vive en el H200 (Postgres y artefactos del PSet #3), porque migrarlo cambiaría versiones y `run_id`.
-El Compose incluye un MLflow local vacío detrás del perfil `local-mlflow`. Para la demostración, la API también corre en el
+El Compose levanta además un MLflow local vacío con el mismo comando. Para la demostración, la API también corre en el
 H200 junto al registro (`docker-compose.api.yml`), con acceso por túnel SSH.
 
 **Credenciales.** Ninguna credencial vive en el repositorio: el `.env` es privado y la plantilla solo tiene marcadores.
@@ -444,7 +444,7 @@ Xu et al., DSN 2021) se reemplazan por las propias, por evento: 11,9 % de precis
    (recalcula la comparación archivada); el de producción, `reentrenamiento.yml`, no se ha corrido de punta a punta.
 4. **Protocolo.** Julio de 2019 entró al ajuste pese a ser embargo en el PSet #2. Ningún disco que falla en la prueba
    era nuevo, así que la generalización a discos no vistos no está evaluada.
-5. **Integración.** MLflow de producción vive en el H200 (el del Compose está detrás de un perfil). La imagen de Snowpark
+5. **Integración.** MLflow de producción vive en el H200 (el del Compose arranca vacío). La imagen de Snowpark
    Connect debe existir antes del `up` (se construye una vez con `Dockerfile.pset2.snowpark`). La cadena
    `datos_end_to_end` se validó sin escribir en Snowflake; falta una corrida completa registrada. La ingesta Bronze tiene trigger manual. La trazabilidad predicción → Gold se
    cierra por fecha entre el manifiesto y `OBT_MC1_RUN_AUDIT` (`docs/evidencia/trazabilidad.md`). El interruptor de respaldo

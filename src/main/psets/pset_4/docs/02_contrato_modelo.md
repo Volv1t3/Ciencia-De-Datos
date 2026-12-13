@@ -35,7 +35,7 @@ No se dispone aquí de los pesos, firma completa exportada ni registry remoto. C
 
 ## Conexión y persistencia
 
-El perfil opcional `local-mlflow` arranca MLflow **3.1.1** (misma versión que PSet 3) usando el Dockerfile heredado y SQLite local como patrón de PSet 2.
+El servicio `mlflow` del Compose arranca con el resto MLflow **3.1.1** (misma versión que PSet 3) usando el Dockerfile heredado y SQLite local como patrón de PSet 2.
 El H200 usaba Postgres y volumen de artefactos. La base nueva está VACÍA; un bind mount vacío no migra Postgres ni los aliases.
 La fuente elegida es H200: `MLFLOW_TRACKING_URI` y `MLFLOW_REGISTRY_URI` apuntan a `http://172.28.230.10:5050`. No se migra el registro.
 `MLFLOW_MODEL_NAME=ssd-failure-modelo` y `MLFLOW_MODEL_ALIAS=champion` construyen `MODEL_URI` en Compose.
