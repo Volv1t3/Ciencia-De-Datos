@@ -6,7 +6,7 @@ Hay evidencia de simulación, registro, rollback y monitoreo en `docs/evidencia/
 
 - `docs/corridas.csv`: mlflow.search_runs, todas las fases incluidas las nuevas. **Exportado** el 13-12-2026 del MLflow del H200 (193 corridas: 172 tuning, 11 candidato, 6 final, 3 baseline, 1 reentrenamiento).
 - `docs/reentrenamientos.csv`: filtro fase=reentrenamiento. **Exportado** (1 corrida, `b4eccefc3fd8439cb1f98b3711446e64`).
-- `docs/predicciones.csv`, `monitoreo.csv`, `alertas.csv`: exportaciones reales con lote, versión y timestamps. **Pendientes**: viven en `S_CDATOS_PSET4.S_CDATOS_OPERACIONES`, que solo es accesible con la cuenta que corrió la simulación.
+- [predicciones.csv.gz](predicciones.csv.gz), [monitoreo.csv](monitoreo.csv) y [alertas.csv](alertas.csv): exportaciones de Snowflake de la simulación `nov2019_2048ssd_20261202`. Solo las predicciones se entregan comprimidas. Desde la carpeta del PSet 4, ejecute `gzip -dk docs/predicciones.csv.gz` para recuperar el CSV.
 
 Todas salen de [scripts/exportar_evidencia.py](../scripts/exportar_evidencia.py), sin datos generados. Desde `src/main/psets/pset_4`, con `PYTHONPATH=src/main/python` y las variables `SNOWFLAKE_*` del `.env`:
 

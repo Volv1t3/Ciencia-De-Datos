@@ -308,6 +308,11 @@ datos del 9 al 12 de noviembre). Cada lote se puntúa con el reloj al final de s
 fin + 30 días (`SIMULACION_LOTES.available_on`). Snowflake registró **0 evaluaciones prematuras**. Las métricas por evento
 usan el prefijo maduro acumulado, para no cortar episodios de 30 días.
 
+**Evidencia en el repositorio.** Las 100.408 predicciones de ambos escenarios se entregan en
+`docs/predicciones.csv.gz`, comprimidas con gzip (51,68 MB en lugar de 1,15 GB). Para recuperar el CSV sin borrar el
+archivo comprimido, ejecute `gzip -dk docs/predicciones.csv.gz` desde la carpeta del PSet 4. Los 16 reportes de
+monitoreo y las 1.531 alertas se entregan sin comprimir en `docs/monitoreo.csv` y `docs/alertas.csv`.
+
 **Alteración exacta.** En el escenario `drift` se sumaron **+365,0 días a `DAYS_SINCE_FIRST_SEEN` en el 100 % de las
 5.823 filas del lote 5**, la feature de mayor \|SHAP\|. La comparación pareada de entradas auditadas confirmó 0 cambios en
 las otras 418 features y en los otros lotes.
